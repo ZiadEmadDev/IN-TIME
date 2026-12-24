@@ -10,17 +10,26 @@ import com.ziademad.in_time.network.auth.SessionManager
 import com.ziademad.in_time.ui.auth.SigningPage
 
 class OnBoardingPage : AppCompatActivity() {
+
     private lateinit var binding: ActivityOnBoardingPageBinding
-    private val sessionManager: SessionManager by lazy { SessionManager(applicationContext) }
+    private val sessionManager: SessionManager by lazy {
+        SessionManager(applicationContext)
+    }
+
+    private val pageChangeCallback = object : ViewPager2.OnPageChangeCallback() {
+        override fun onPageSelected(position: Int) {
+            updatePageContent(position)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         binding = ActivityOnBoardingPageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         setupStatusBar()
         setupViewPager()
-        setupPagesDescriptions()
         setupNextButton()
     }
 
@@ -30,57 +39,50 @@ class OnBoardingPage : AppCompatActivity() {
     }
 
     private fun setupViewPager() {
-        val fragmentList = arrayListOf(
-            OnBoardingPageOne(),
-            OnBoardingPageTwo(),
-            OnBoardingPageThree()
-        )
-
-        binding.onBoardingViewPager.adapter =
-            OnBoardingAdapter(fragmentList, supportFragmentManager, lifecycle)
+        binding.onBoardingViewPager.adapter = OnBoardingAdapter(this)
+        binding.onBoardingViewPager.registerOnPageChangeCallback(pageChangeCallback)
         binding.dotsIndicator.attachTo(binding.onBoardingViewPager)
+
+        updatePageContent(binding.onBoardingViewPager.currentItem)
     }
 
-    private fun setupPagesDescriptions() {
-        binding.onBoardingViewPager.registerOnPageChangeCallback(object :
-            ViewPager2.OnPageChangeCallback() {
-            override fun onPageSelected(position: Int) {
-                when (position) {
-                    0 -> {
-                        binding.nextButton.text = getString(R.string.next)
-                        binding.appDesc.text =
-                            getString(R.string.create_a_unique_emotional_story_that_n_describes_better_than_words)
-                    }
+    private fun updatePageContent(position: Int) {
+        val isLastPage = position == OnBoardingAdapter.PAGE_COUNT - 1
 
-                    1 -> {
-                        binding.nextButton.text = getString(R.string.next)
-                        binding.appDesc.text =
-                            getString(R.string.Craft_a_seamless_timeline_of_productivity_where_actions_speak_louder_than_schedules)
-                    }
+        binding.nextButton.setText(
+            if (isLastPage) R.string.get_started else R.string.next
+        )
 
-                    else -> {
-                        binding.nextButton.text = getString(R.string.get_started)
-                        binding.appDesc.text =
-                            getString(R.string.Promote_teamwork_among_managers_and_team_members_Facilitate_communication)
-                    }
-                }
-            }
-        })
+        val descriptionResId = when (position) {
+            0 -> R.string.create_a_unique_emotional_story_that_n_describes_better_than_words
+            1 -> R.string.Craft_a_seamless_timeline_of_productivity_where_actions_speak_louder_than_schedules
+            else -> R.string.Promote_teamwork_among_managers_and_team_members_Facilitate_communication
+        }
+
+        binding.appDesc.setText(descriptionResId)
     }
 
     private fun setupNextButton() {
         binding.nextButton.setOnClickListener {
             val currentItem = binding.onBoardingViewPager.currentItem
-            val totalItems = binding.onBoardingViewPager.adapter?.itemCount ?: 0
+            val lastItem = OnBoardingAdapter.PAGE_COUNT - 1
 
-            if (currentItem == totalItems - 1) {
-                sessionManager.markOnboardingCompleted()
-                val intent = Intent(this, SigningPage::class.java)
-                startActivity(intent)
-                finish()
-            } else {
+            if (currentItem < lastItem) {
                 binding.onBoardingViewPager.currentItem = currentItem + 1
+            } else {
+                completeOnboarding()
             }
         }
+    }
+
+    private fun completeOnboarding() {
+        sessionManager.markOnboardingCompleted()
+        startActivity(Intent(this, SigningPage::class.java))
+        finish()
+    }
+
+    override fun onDestroy() {
+        binding.onBoardingViewPager.unregisterOnPageChangeCallback(pageChangeCallback)
+        super.onDestroy()
     }
 }
