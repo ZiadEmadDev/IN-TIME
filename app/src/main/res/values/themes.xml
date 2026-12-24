@@ -9,4 +9,10 @@
 
     <style name="Theme.InTime" parent="Base.Theme.InTime" />
 
+    <style name="Theme.InTime.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/color_container</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.InTime</item>
+    </style>
+
 </resources>
