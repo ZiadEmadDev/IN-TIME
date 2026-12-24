@@ -39,14 +39,17 @@ class SessionManager(context: Context) {
     fun isSessionEmpty(): Boolean = fetchAccessToken().isNullOrEmpty()
 
     fun logout() {
-        sharedPreferences.edit { clear() }
+        sharedPreferences.edit {
+            remove(ACCESS_TOKEN)
+            remove(REFRESH_TOKEN)
+        }
     }
 
     fun isFirstTimeUse(): Boolean {
         return sharedPreferences.getBoolean(IS_FIRST_TIME, true)
     }
 
-    fun setOnBoardingSkipped() {
+    fun markOnboardingCompleted() {
         sharedPreferences.edit { putBoolean(IS_FIRST_TIME, false) }
     }
 }
