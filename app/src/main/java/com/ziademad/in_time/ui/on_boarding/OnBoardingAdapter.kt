@@ -1,18 +1,22 @@
 package com.ziademad.in_time.ui.on_boarding
 
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentManager
-import androidx.lifecycle.Lifecycle
 import androidx.viewpager2.adapter.FragmentStateAdapter
 
-class OnBoardingAdapter(
-    private val fragmentList: ArrayList<Fragment>,
-    fragmentManager: FragmentManager,
-    lifecycle: Lifecycle
-) :
-    FragmentStateAdapter(fragmentManager, lifecycle) {
+class OnBoardingAdapter(activity: OnBoardingPage) : FragmentStateAdapter(activity) {
 
-    override fun getItemCount(): Int = fragmentList.size
+    override fun getItemCount(): Int = PAGE_COUNT
 
-    override fun createFragment(position: Int): Fragment = fragmentList[position]
+    override fun createFragment(position: Int): Fragment {
+        return when (position) {
+            0 -> OnBoardingPageOne()
+            1 -> OnBoardingPageTwo()
+            2 -> OnBoardingPageThree()
+            else -> throw IndexOutOfBoundsException("Invalid onboarding page: $position")
+        }
+    }
+
+    companion object {
+        const val PAGE_COUNT = 3
+    }
 }
