@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.appbar.MaterialToolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/profileAvatar"
+        android:layout_width="@dimen/dimen_48"
+        android:layout_height="@dimen/dimen_48"
+        android:background="@color/transparent"
+        android:padding="@dimen/dimen_4"
+        app:civ_border_color="@color/color_primary"
+        app:civ_border_width="@dimen/Circular_border_1"
+        tools:ignore="ImageContrastCheck"
+        tools:src="@drawable/ic_profile_default" />
+
+    <TextView
+        android:id="@+id/toolbarTitle"
+        style="@style/TextView.Text4.InTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:ellipsize="end"
+        android:lines="1"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/notificationButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginEnd="@dimen/dimen_16"
+        android:background="@color/transparent"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/dimen_8"
+        android:src="@drawable/ic_notification"
+        tools:ignore="TouchTargetSizeCheck" />
+
+</com.google.android.material.appbar.MaterialToolbar>

@@ -1,0 +1,331 @@
+package com.ziademad.in_time.ui.my_project.project_task
+
+import android.content.Intent
+import android.graphics.Paint
+import android.os.Bundle
+import android.text.Editable
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.PopupMenu
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.bumptech.glide.Glide
+import com.ziademad.in_time.R
+import com.ziademad.in_time.databinding.ActivityMemberProjectTaskBinding
+import com.ziademad.in_time.network.project.tasks.Record
+import com.ziademad.in_time.network.tasks.Step
+import com.ziademad.in_time.network.tasks.Task
+import com.ziademad.in_time.viewmodels.TaskViewModel
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
+
+@Suppress("DEPRECATION")
+class MemberProjectTask : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMemberProjectTaskBinding
+
+    private val viewModel by lazy {
+        TaskViewModel(this)
+    }
+
+    data class StepItem(
+        val stepName: String,
+        var completed: Boolean
+    )
+
+    private var stepsList = mutableListOf<StepItem>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMemberProjectTaskBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        window.statusBarColor = ContextCompat.getColor(this, R.color.color_create_background)
+
+        val task: Record = intent.getParcelableExtra("projectTask")!!
+
+        if (task.completed) {
+            binding.updateTaskButtonContainer.visibility = View.GONE
+            binding.completeTaskButton.visibility = View.GONE
+        } else {
+            for (step in task.steps) {
+                if (!step.completed) {
+                    binding.updateTaskButtonContainer.visibility = View.VISIBLE
+                }
+                break
+            }
+        }
+
+        window.statusBarColor = ContextCompat.getColor(this, R.color.color_create_background)
+
+        if (task.completed) {
+            binding.updateTaskButtonContainer.visibility = View.GONE
+            binding.completeTaskButton.visibility = View.GONE
+            binding.toolbar.menu.visibility = View.GONE
+        } else {
+            if (task.steps.isEmpty()) {
+                binding.updateTaskButtonContainer.visibility = View.GONE
+            }
+        }
+
+        myToolbar(task.name)
+
+        getTask(task.id)
+        completeTask(task.id)
+
+        completeSteps()
+    }
+
+    private fun myToolbar(taskName: String) {
+        binding.toolbar.root.background =
+            ContextCompat.getDrawable(this, R.color.color_create_background)
+        binding.toolbar.toolbarTitle.text = taskName
+        binding.toolbar.back.setOnClickListener {
+            finish()
+        }
+        binding.toolbar.menu.setImageResource(R.drawable.ic_menu)
+        binding.toolbar.menu.setOnClickListener {
+            showPopupMenu(it)
+        }
+    }
+
+    private fun showPopupMenu(view: View) {
+        val popupMenu = PopupMenu(this, view, 0, 0, R.style.PopupMenuStyle)
+        popupMenu.menuInflater.inflate(R.menu.project_task_member_menu, popupMenu.menu)
+        popupMenu.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.editTask -> {
+                    editTask()
+                    true
+                }
+
+                else -> false
+            }
+        }
+        popupMenu.show()
+    }
+
+    private fun getTask(id: String) {
+        viewModel.getTask(id)
+        viewModel.getTaskMessage.observe(this) { message ->
+            if (message == "true") {
+                viewModel.getTask.observe(this) { task ->
+                    setTask(task)
+                }
+            } else {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+            stopLoading(message)
+        }
+    }
+
+    private fun setTask(task: Task) {
+        Glide.with(this)
+            .load("https://intime-9hga.onrender.com/api/v1/images/${task.image}")
+            .error(R.drawable.asset_project_cover)
+            .into(binding.taskCover)
+
+        binding.taskDescription.text = task.disc.ifEmpty { "No Description" }
+
+        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+        val outputFormat = SimpleDateFormat("HH:mm dd MMM yyyy", Locale.getDefault())
+        val startDate = inputFormat.parse(task.startAt)
+        val endDate = inputFormat.parse(task.endAt)
+
+        val calendarStart = Calendar.getInstance()
+        calendarStart.time = startDate!!
+        calendarStart.add(Calendar.HOUR_OF_DAY, 3)
+        val newStartDate = calendarStart.time
+
+        val calendarEnd = Calendar.getInstance()
+        calendarEnd.time = endDate!!
+        calendarEnd.add(Calendar.HOUR_OF_DAY, 3)
+        val newEndDate = calendarEnd.time
+
+        binding.taskDuration.text = getString(R.string.from_date, outputFormat.format(newStartDate))
+
+        val priority = when (task.priority) {
+            0 -> R.drawable.circle_red
+            1 -> R.drawable.circle_orange
+            2 -> R.drawable.circle_yellow
+            else -> R.drawable.circle_gray
+        }
+        binding.taskPriority.setImageResource(priority)
+
+        if (task.steps.isEmpty()) {
+            binding.noSteps.visibility = View.VISIBLE
+        } else {
+            binding.noSteps.visibility = View.GONE
+            showSteps(task.steps)
+        }
+    }
+
+    private fun showSteps(steps: List<Step>) {
+        binding.stepsLayout.removeAllViews()
+        stepsList.clear()
+        for (step in steps) {
+            stepsList.add(StepItem(step.stepDisc, step.completed))
+            val textView = TextView(this)
+            textView.text = Editable.Factory.getInstance().newEditable(step.stepDisc)
+            textView.setPadding(
+                resources.getDimensionPixelSize(R.dimen.standard_20),
+                resources.getDimensionPixelSize(R.dimen.standard_20),
+                resources.getDimensionPixelSize(R.dimen.standard_20),
+                resources.getDimensionPixelSize(R.dimen.standard_20)
+            )
+            textView.maxLines = 3
+            textView.elevation = 5f
+            textView.textSize = 16f
+
+            var icon = R.drawable.ic_task_time_status
+            var color = R.color.black_2
+            var container = R.drawable.background_step
+
+            if (step.completed) {
+                icon = R.drawable.ic_done
+                color = R.color.green
+                container = R.drawable.background_completed_step
+                textView.paintFlags = textView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+            }
+
+            textView.background = ContextCompat.getDrawable(this, container)
+
+            textView.setTextColor(ContextCompat.getColor(this, color))
+
+            val drawable = ContextCompat.getDrawable(this, icon)
+            drawable?.setBounds(0, 0, drawable.intrinsicWidth, drawable.intrinsicHeight)
+            textView.setCompoundDrawables(null, null, drawable, null)
+
+            val layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            val marginHorizontal = resources.getDimensionPixelSize(R.dimen.standard_10)
+            val marginVertical = resources.getDimensionPixelSize(R.dimen.standard_10)
+            layoutParams.setMargins(
+                marginHorizontal,
+                marginVertical,
+                marginHorizontal,
+                marginVertical
+            )
+            textView.layoutParams = layoutParams
+
+            textView.setOnLongClickListener {
+
+                val index = stepsList.indexOfFirst { it.stepName == step.stepDisc }
+                if (index != -1) {
+                    stepsList[index].completed = true
+                    textView.paintFlags = textView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+                }
+
+                icon = R.drawable.ic_done
+                color = R.color.green
+                container = R.drawable.background_completed_step
+                textView.paintFlags = textView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+                textView.background = ContextCompat.getDrawable(this, container)
+                textView.setTextColor(ContextCompat.getColor(this, color))
+                val drawableClicked = ContextCompat.getDrawable(this, icon)
+                drawableClicked?.setBounds(
+                    0,
+                    0,
+                    drawableClicked.intrinsicWidth,
+                    drawableClicked.intrinsicHeight
+                )
+                textView.setCompoundDrawables(null, null, drawableClicked, null)
+                true
+            }
+            binding.stepsLayout.addView(textView)
+        }
+    }
+
+    private fun completeTask(id: String) {
+        binding.completeTaskButton.setOnClickListener {
+            startLoadingToComplete()
+            viewModel.completeTask(id)
+            viewModel.completeTaskMessage.observe(this) { message ->
+                stopLoadingCompleting()
+                if (message == "true") {
+                    Toast.makeText(this, "Task Completed Successfully", Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    private fun stopLoading(message: String) {
+        if (message == "true") {
+            binding.blockingView.visibility = View.GONE
+        } else {
+            binding.blockingView.visibility = View.GONE
+            binding.progressCircular.visibility = View.GONE
+            binding.noConnection.visibility = View.VISIBLE
+
+            binding.noConnection.setOnClickListener {
+                binding.noConnection.visibility = View.GONE
+                binding.progressCircular.visibility = View.VISIBLE
+                val task: Task = intent.getParcelableExtra("projectTask")!!
+                getTask(task.id)
+            }
+        }
+    }
+
+    private fun startLoadingToComplete() {
+        binding.blockingView.visibility = View.VISIBLE
+        binding.blockingView.setBackgroundColor(getColor(R.color.transparent))
+        binding.noConnection.visibility = View.GONE
+        binding.progressCircular.visibility = View.GONE
+        binding.completeTaskButton.text = null
+//        binding.completeProgressCircular.visibility = View.VISIBLE
+    }
+
+    private fun stopLoadingCompleting() {
+//        binding.completeProgressCircular.visibility = View.GONE
+        binding.blockingView.setBackgroundColor(getColor(R.color.color_container))
+        binding.completeTaskButton.text = getString(R.string.complete)
+        binding.blockingView.visibility = View.GONE
+    }
+
+    private fun editTask() {
+        val task: Record = intent.getParcelableExtra("projectTask")!!
+        val intent = Intent(this, MemberEditProjectTask::class.java)
+        intent.putExtra("projectTask", task)
+        startActivity(intent)
+    }
+
+    private fun completeSteps() {
+        binding.updateTaskButtonContainer.setOnClickListener {
+            val stepsName = stepsList.map { it.stepName }
+            val stepsCompleted = stepsList.map { it.completed }
+            val task: Record = intent.getParcelableExtra("projectTask")!!
+            viewModel.completeStep(task.id, stepsName, stepsCompleted)
+            viewModel.completeStepsMessage.observe(this) { message ->
+                if (message == "true") {
+                    Toast.makeText(this, "Steps Completed Successfully", Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val task: Record = intent.getParcelableExtra("projectTask")!!
+        myToolbar(task.name)
+        getTask(task.id)
+    }
+//
+//    @Deprecated("This method has been deprecated in favor of using the\n" +
+//            "{@link OnBackPressedDispatcher} via {@link #getOnBackPressedDispatcher()}.\n" +
+//            "The OnBackPressedDispatcher controls how back button events are dispatched\n" +
+//            "to one or more {@link OnBackPressedCallback} objects.")
+//    override fun onBackPressed() {
+//        super.onBackPressed()
+//        finish()
+//    }
+}

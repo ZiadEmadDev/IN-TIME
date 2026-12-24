@@ -1,0 +1,106 @@
+package com.ziademad.in_time.ui.auth
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.ziademad.in_time.R
+import com.ziademad.in_time.databinding.FragmentForgetPasswordBinding
+import com.ziademad.in_time.ui.auth.utils.AuthValidator
+import com.ziademad.in_time.viewmodels.AuthViewModel
+
+class ForgetPasswordFragment : Fragment() {
+    private var _binding: FragmentForgetPasswordBinding? = null
+    private val binding get() = _binding!!
+    private val viewModel by lazy { AuthViewModel(requireContext()) }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentForgetPasswordBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        sendOTPButton()
+    }
+
+    private fun sendOTPButton() {
+        binding.sendOTPButton.setOnClickListener {
+
+            val email = binding.emailEditText.text.toString().trim()
+
+            binding.emailTextInputLayout.error = null
+
+            if (!validateInput(email)) {
+                return@setOnClickListener
+            }
+
+            setLoading(true)
+
+            viewModel.checkEmail(email)
+
+            waitingForResponse()
+        }
+    }
+
+    private fun waitingForResponse() {
+        viewModel.message.observe(viewLifecycleOwner) { message ->
+
+            setLoading(false)
+
+            when (message) {
+                "true" -> {
+                    val email = binding.emailEditText.text.toString().trim()
+                    findNavController().navigate(
+                        ForgetPasswordFragmentDirections.actionForgetPasswordFragmentToResetPasswordFragment(
+                            email
+                        )
+                    )
+                }
+
+                "false" -> {
+                    binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
+                }
+
+                else -> {
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    private fun validateInput(email: String): Boolean {
+
+        val emailValidationResult = AuthValidator.validateEmail(email)
+
+        if (emailValidationResult != AuthValidator.VALIDATED) {
+            binding.emailTextInputLayout.error = emailValidationResult
+            return false
+        }
+
+        return true
+    }
+
+    private fun setLoading(isLoading: Boolean) {
+        binding.sendOTPButton.isEnabled = !isLoading
+        binding.progressBar.isVisible = isLoading
+        binding.touchOverlay.isVisible = isLoading
+        binding.sendOTPButton.text = when {
+            isLoading -> ""
+            else -> getString(R.string.send_otp)
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

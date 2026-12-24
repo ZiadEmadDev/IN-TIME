@@ -1,0 +1,132 @@
+package com.ziademad.in_time.ui.auth
+
+import android.graphics.Color
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.ziademad.in_time.R
+import com.ziademad.in_time.databinding.FragmentAccountActivationBinding
+import com.ziademad.in_time.ui.auth.utils.AuthValidator
+import com.ziademad.in_time.viewmodels.AuthViewModel
+
+class AccountActivationFragment : Fragment() {
+    private var _binding: FragmentAccountActivationBinding? = null
+    private val binding get() = _binding!!
+    private val viewModel by lazy { AuthViewModel(requireContext()) }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentAccountActivationBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        setTimer()
+        resendOTP()
+
+        activeAccountButton()
+    }
+
+    private fun activeAccountButton() {
+        binding.activeAccountButton.setOnClickListener {
+
+            val email = requireArguments().getString("email").toString()
+            val otpCode = binding.otpPin.text.toString()
+
+            if (!validateInput(otpCode)) {
+                return@setOnClickListener
+            }
+
+            setLoading(true)
+
+            viewModel.activateAccount(otpCode, email)
+
+            waitingForResponse()
+        }
+    }
+
+    private fun waitingForResponse() {
+        viewModel.message.observe(viewLifecycleOwner) { message ->
+
+            setLoading(false)
+
+            when (message) {
+                "true" -> {
+                    binding.otpPin.setLineColor(Color.GREEN)
+                    showMessage("This account is active now, Sign In")
+                    findNavController().navigate(AccountActivationFragmentDirections.actionAccountActivationFragmentToSignInFragment())
+                }
+
+                "Invalid OTP" -> {
+                    binding.otpPin.setLineColor(Color.RED)
+                    showMessage("Invalid Code, Try again")
+                }
+
+                else -> {
+                    showMessage(message)
+                }
+            }
+        }
+    }
+
+    private fun setTimer() {
+        AuthValidator.startTimer()
+        AuthValidator.timer.observe(viewLifecycleOwner) { timer ->
+            binding.otpTimer.text = timer
+        }
+    }
+
+    private fun resendOTP() {
+        binding.otpTimer.setOnClickListener {
+            if (binding.otpTimer.text == "Now") {
+                val email = requireArguments().getString("email").toString()
+                viewModel.resendActivationCode(email)
+                viewModel.message.observe(viewLifecycleOwner) { message ->
+                    showMessage(message)
+                }
+                setTimer()
+            }
+        }
+    }
+
+    private fun validateInput(otpCode: String): Boolean {
+
+        val otpCodeValidationResult = AuthValidator.validateOTPCode(otpCode)
+
+        if (otpCodeValidationResult != AuthValidator.VALIDATED) {
+            binding.otpPin.setLineColor(Color.RED)
+            showMessage(otpCodeValidationResult)
+            return false
+        }
+
+        return true
+    }
+
+    private fun setLoading(isLoading: Boolean) {
+        binding.activeAccountButton.isEnabled = !isLoading
+        binding.progressBar.isVisible = isLoading
+        binding.touchOverlay.isVisible = isLoading
+        binding.activeAccountButton.text = when {
+            isLoading -> ""
+            else -> getString(R.string.active_account)
+        }
+    }
+
+    private fun showMessage(message: String) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

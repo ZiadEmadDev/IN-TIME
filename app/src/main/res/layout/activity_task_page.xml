@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.tasks.task.TaskPage">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_app" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
+            android:id="@+id/taskPageLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/color_create_background"
+                    android:orientation="vertical"
+                    android:padding="@dimen/dimen_16">
+
+                    <include
+                        android:id="@+id/coverContainer"
+                        layout="@layout/layout_cover"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_16"
+                        android:gravity="center"
+                        tools:ignore="UseCompoundDrawables">
+
+                        <include
+                            android:id="@+id/prioritySelector"
+                            layout="@layout/priority_circle"
+                            android:layout_width="@dimen/dimen_32"
+                            android:layout_height="@dimen/dimen_32"
+                            android:layout_marginHorizontal="@dimen/dimen_8" />
+
+                        <TextView
+                            android:id="@+id/taskDuration"
+                            style="@style/TextView.Text4.InTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            tools:text="From  09:00 12 - 6 - 2024\nTo 09:00 13 - 2024" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/taskDescription"
+                    style="@style/TextView.Text11.InTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/dimen_16"
+                    tools:text="I'm Mobile Engineer, I Work on Android Studio, Postman, and VsCode" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="@dimen/dimen_16"
+                    android:layout_weight="1">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/stepsRecyclerView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone" />
+
+                    <include
+                        android:id="@+id/emptyStepsLayout"
+                        layout="@layout/layout_empty_steps"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/dimen_16"
+                    android:baselineAligned="false">
+
+                    <FrameLayout
+                        android:id="@+id/updateTaskButtonContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:visibility="gone">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/updateStepsButton"
+                            style="@style/MaterialButton.White.InTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/dimen_4"
+                            android:text="@string/update_steps" />
+
+                        <ProgressBar
+                            android:id="@+id/updateStepsProgressBar"
+                            style="@style/ProgressBar.WhiteButtons.InTime"
+                            android:layout_width="@dimen/dimen_24"
+                            android:layout_height="@dimen/dimen_24" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/completeTaskButton"
+                            style="@style/MaterialButton.Purple.InTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/dimen_4"
+                            android:text="@string/complete_task" />
+
+                        <ProgressBar
+                            android:id="@+id/completeProgressBar"
+                            style="@style/ProgressBar.PurpleButtons.InTime"
+                            android:layout_width="@dimen/dimen_24"
+                            android:layout_height="@dimen/dimen_24" />
+
+                    </FrameLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <View
+            android:id="@+id/touchOverlay"
+            style="@style/TouchOverlay.InTime"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <include
+            android:id="@+id/error404Layout"
+            layout="@layout/layout_error_404"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/taskLoadingLayout"
+            layout="@layout/layout_loading"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </FrameLayout>
+
+</LinearLayout>

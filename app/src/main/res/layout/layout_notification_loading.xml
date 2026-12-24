@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.shimmer.ShimmerFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/notificationShimmer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_container"
+    app:shimmer_auto_start="true"
+    app:shimmer_base_color="@color/color_shimmer_base"
+    app:shimmer_direction="left_to_right"
+    app:shimmer_duration="1000"
+    app:shimmer_highlight_color="@color/color_shimmer_highlight">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+        <include layout="@layout/layout_notification_skeleton" />
+
+    </LinearLayout>
+
+</com.facebook.shimmer.ShimmerFrameLayout>

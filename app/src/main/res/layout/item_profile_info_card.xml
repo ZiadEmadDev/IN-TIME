@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/CardView.InTime"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:ignore="VisualLintCardBackgroundColor">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/usernameRow"
+            layout="@layout/item_profile_info" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/view_height_1"
+            android:background="@color/color_card_outline" />
+
+        <include
+            android:id="@+id/titleRow"
+            layout="@layout/item_profile_info" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/view_height_1"
+            android:background="@color/color_card_outline" />
+
+        <include
+            android:id="@+id/emailRow"
+            layout="@layout/item_profile_info" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/view_height_1"
+            android:background="@color/color_card_outline" />
+
+        <include
+            android:id="@+id/phoneRow"
+            layout="@layout/item_profile_info" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/view_height_1"
+            android:background="@color/color_card_outline" />
+
+        <include
+            android:id="@+id/aboutRow"
+            layout="@layout/item_profile_info" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

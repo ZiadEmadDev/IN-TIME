@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.shimmer.ShimmerFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/pageShimmer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_container"
+    app:shimmer_auto_start="true"
+    app:shimmer_base_color="@color/color_shimmer_base"
+    app:shimmer_direction="left_to_right"
+    app:shimmer_duration="1000"
+    app:shimmer_highlight_color="@color/color_shimmer_highlight">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:padding="@dimen/page_padding_24">
+
+        <View
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:background="@drawable/background_skeleton" />
+
+        <View
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:layout_marginStart="@dimen/dimen_8"
+            android:background="@drawable/background_skeleton" />
+
+        <View
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:layout_marginStart="@dimen/dimen_8"
+            android:background="@drawable/background_skeleton" />
+
+        <View
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:layout_marginStart="@dimen/dimen_8"
+            android:background="@drawable/background_skeleton" />
+
+        <View
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:layout_marginStart="@dimen/dimen_8"
+            android:background="@drawable/background_skeleton" />
+
+        <View
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:layout_marginStart="@dimen/dimen_8"
+            android:background="@drawable/background_skeleton" />
+
+        <View
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:layout_marginStart="@dimen/dimen_8"
+            android:background="@drawable/background_skeleton" />
+
+    </LinearLayout>
+
+</com.facebook.shimmer.ShimmerFrameLayout>

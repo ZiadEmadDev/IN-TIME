@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.projects.members.MemberPage">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_app"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/dimen_24">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/profileAvatar"
+                    android:layout_width="@dimen/dimen_128"
+                    android:layout_height="@dimen/dimen_128"
+                    app:civ_border_color="@color/color_primary"
+                    app:civ_border_width="@dimen/Circular_border_3"
+                    tools:ignore="ImageContrastCheck"
+                    tools:src="@drawable/ic_profile_default" />
+
+                <include
+                    android:id="@+id/profileAchievementsCard"
+                    layout="@layout/item_profile_achievements_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/dimen_4"
+                    android:layout_marginTop="@dimen/dimen_32" />
+
+                <include
+                    android:id="@+id/profileInfoCard"
+                    layout="@layout/item_profile_info_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/dimen_4"
+                    android:layout_marginTop="@dimen/dimen_32"
+                    android:layout_marginBottom="@dimen/dimen_4" />
+
+                <FrameLayout
+                    android:id="@+id/addTaskButtonContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_24"
+                    android:visibility="gone">
+
+                    <Button
+                        android:id="@+id/sendTaskButton"
+                        style="@style/MaterialButton.Purple.InTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/dimen_4"
+                        android:text="@string/send_task" />
+
+                    <ProgressBar
+                        android:id="@+id/progressBar"
+                        style="@style/ProgressBar.PurpleButtons.InTime"
+                        android:layout_width="@dimen/dimen_24"
+                        android:layout_height="@dimen/dimen_24"
+                        android:visibility="gone" />
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <View
+            android:id="@+id/touchOverlay"
+            style="@style/TouchOverlay.InTime"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

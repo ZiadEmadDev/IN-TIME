@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/taskCard"
+    style="@style/CardView.Task.InTime"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            android:id="@+id/taskIndicator"
+            android:layout_width="@dimen/dimen_4"
+            android:layout_height="match_parent"
+            android:background="@color/color_card_task_outline" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="@dimen/dimen_16">
+
+            <TextView
+                android:id="@+id/taskEndDate"
+                style="@style/TextView.Text9.InTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_box"
+                android:drawablePadding="@dimen/dimen_16"
+                tools:ignore="UseCompatTextViewDrawableXml"
+                tools:text="End At: 12.30 28 Oct 2026" />
+
+            <TextView
+                android:id="@+id/taskName"
+                style="@style/TextView.Text4.InTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_16"
+                android:gravity="center"
+                android:textStyle="bold"
+                tools:text="Geometry" />
+
+            <TextView
+                android:id="@+id/taskTag"
+                style="@style/TextView.Text1.InTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_8"
+                android:gravity="center"
+                android:textStyle="bold"
+                tools:text="Geometry" />
+
+            <TextView
+                android:id="@+id/taskDescription"
+                style="@style/TextView.Text3.InTime1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_8"
+                tools:text="Create a unique emotional story that describes better than words" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

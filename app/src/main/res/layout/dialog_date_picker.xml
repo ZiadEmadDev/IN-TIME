@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/CardView.InTime"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/dimen_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/background_date_picker_dialog"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/dimen_8"
+                    android:src="@drawable/ic_date_picker" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_16"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TextView.Text4.InTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/select_date_and_time"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_4"
+                        android:text="@string/choose_your_preferred_date" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="@dimen/dimen_8"
+                android:background="@color/color_divider" />
+
+            <com.applandeo.materialcalendarview.CalendarView
+                android:id="@+id/calendarView"
+                style="@style/CalendarView.InTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_8"
+                android:background="@drawable/background_date_picker_dialog"
+                android:orientation="horizontal"
+                android:padding="@dimen/dimen_8">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|top"
+                    android:layout_marginTop="@dimen/dimen_8"
+                    android:drawablePadding="@dimen/dimen_4"
+                    android:text="@string/select_time"
+                    android:textColor="@color/color_text_primary"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_clock"
+                    app:drawableTint="@color/color_text_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dimen_4"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <NumberPicker
+                        android:id="@+id/hourPicker"
+                        android:layout_width="@dimen/dimen_48"
+                        android:layout_height="@dimen/dimen_72"
+                        android:background="@drawable/background_time_picker_column"
+                        android:selectionDividerHeight="0dp"
+                        tools:targetApi="29" />
+
+                    <TextView
+                        style="@style/TextView.Text2.InTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/dimen_4"
+                        android:text="@string/colon" />
+
+                    <NumberPicker
+                        android:id="@+id/minutePicker"
+                        android:layout_width="@dimen/dimen_48"
+                        android:layout_height="@dimen/dimen_72"
+                        android:background="@drawable/background_time_picker_column"
+                        android:selectionDividerHeight="0dp"
+                        tools:targetApi="29" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/dimen_4"
+                        android:background="@drawable/background_time_picker_column"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/dimen_4">
+
+                        <TextView
+                            android:id="@+id/am"
+                            style="@style/TextView.AmPm.InTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/am" />
+
+                        <TextView
+                            android:id="@+id/pm"
+                            style="@style/TextView.AmPm.InTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/dimen_4"
+                            android:text="@string/pm" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_4"
+                android:gravity="end"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cancelButton"
+                    style="@style/MaterialButton.White.InTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/dimen_4"
+                    android:paddingHorizontal="@dimen/dimen_24"
+                    android:text="@string/cancel" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/confirmButton"
+                    style="@style/MaterialButton.Purple.InTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/dimen_4"
+                    android:paddingHorizontal="@dimen/dimen_24"
+                    android:text="@string/confirm" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.cardview.widget.CardView>

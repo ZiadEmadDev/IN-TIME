@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.profile.ProfilePage">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_app"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/page_padding_24">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/profileAvatar"
+                    android:layout_width="@dimen/dimen_200"
+                    android:layout_height="@dimen/dimen_200"
+                    app:civ_border_color="@color/color_primary"
+                    app:civ_border_width="@dimen/Circular_border_3"
+                    tools:ignore="ImageContrastCheck"
+                    tools:src="@drawable/ic_profile_default" />
+
+                <TextView
+                    android:id="@+id/profileName"
+                    style="@style/TextView.Text6.InTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_16"
+                    tools:text="Ziad Emad" />
+
+                <TextView
+                    android:id="@+id/profileTitle"
+                    style="@style/TextView.Text3.InTime1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_8"
+                    android:textAlignment="center"
+                    android:textStyle="bold"
+                    tools:text="Software Engineer" />
+
+                <include
+                    android:id="@+id/profileAchievements"
+                    layout="@layout/item_profile_achievements_card" />
+
+                <TextView
+                    android:id="@+id/profileAbout"
+                    style="@style/TextView.Text3.InTime1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_24"
+                    android:textAlignment="center"
+                    tools:text="Software Engineer" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/deleteAccountButton"
+                style="@style/MaterialButton.Purple.InTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/dimen_4"
+                android:backgroundTint="@color/red"
+                android:text="@string/delete_account" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <View
+        android:id="@+id/touchOverlay"
+        style="@style/TouchOverlay.InTime"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

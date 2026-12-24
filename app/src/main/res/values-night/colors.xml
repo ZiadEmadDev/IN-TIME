@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--    Brand       -->
+    <color name="color_primary">#5468E7</color>
+    <color name="color_on_primary">#585A66</color>
+    <color name="color_secondary">#8c9eff</color>
+    <color name="color_on_secondary">#4062ed</color>
+
+    <color name="color_container">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+
+</resources>

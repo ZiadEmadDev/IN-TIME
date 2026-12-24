@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/CardView.InTime"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardElevation="@dimen/card_elevation">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="@dimen/dimen_8">
+
+        <View
+            android:layout_width="@dimen/dimen_32"
+            android:layout_height="@dimen/dimen_32"
+            android:background="@drawable/background_skeleton"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/ic_in_progress" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_8"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="@dimen/dimen_80"
+                android:layout_height="@dimen/dimen_12"
+                android:background="@drawable/background_skeleton" />
+
+            <View
+                android:layout_width="@dimen/dimen_8"
+                android:layout_height="@dimen/dimen_32"
+                android:layout_marginTop="@dimen/dimen_8"
+                android:background="@drawable/background_skeleton" />
+
+            <View
+                android:layout_width="@dimen/dimen_56"
+                android:layout_height="@dimen/dimen_12"
+                android:layout_marginTop="@dimen/dimen_8"
+                android:background="@drawable/background_skeleton" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
