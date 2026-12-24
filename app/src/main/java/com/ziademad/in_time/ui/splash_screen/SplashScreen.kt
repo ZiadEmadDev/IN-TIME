@@ -26,14 +26,11 @@ class SplashScreen : AppCompatActivity() {
     private fun startApp() {
         binding.root.post {
             if (sessionManager.isFirstTimeUse()) {
-                sessionManager.setOnBoardingSkipped()
                 navigateTo(OnBoardingPage::class.java)
+            } else if (sessionManager.isSessionEmpty()) {
+                navigateTo(SigningPage::class.java)
             } else {
-                if (sessionManager.isSessionEmpty()) {
-                    navigateTo(SigningPage::class.java)
-                } else {
-                    navigateTo(HomePage::class.java)
-                }
+                navigateTo(HomePage::class.java)
             }
         }
     }
