@@ -5,8 +5,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 
-private const val DATASTORE_NAME = "in_time_preferences"
+private const val DATASTORE_NAME = "in_time_datastore"
 
-val Context.inTimeDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = DATASTORE_NAME
-)
+val Context.inTimeDataStore: DataStore<Preferences> by preferencesDataStore(DATASTORE_NAME)

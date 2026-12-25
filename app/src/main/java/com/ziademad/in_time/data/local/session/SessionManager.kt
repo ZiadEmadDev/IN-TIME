@@ -4,41 +4,41 @@ import android.content.Context
 
 class SessionManager(context: Context) {
 
-    private val tokenStorage = SecureTokenStorage(context.applicationContext)
+    private val secureTokenStorage = SecureTokenStorage(context.applicationContext)
 
     suspend fun saveAccessToken(token: String) {
-        tokenStorage.saveAccessToken(token)
+        secureTokenStorage.saveAccessToken(token)
     }
 
-    suspend fun fetchAccessToken(): String? {
-        return tokenStorage.getAccessToken()
+    suspend fun getAccessToken(): String? {
+        return secureTokenStorage.getAccessToken()
     }
 
     suspend fun clearAccessToken() {
-        tokenStorage.clearAccessToken()
+        secureTokenStorage.clearAccessToken()
     }
 
     suspend fun saveRefreshToken(token: String) {
-        tokenStorage.saveRefreshToken(token)
+        secureTokenStorage.saveRefreshToken(token)
     }
 
-    suspend fun fetchRefreshToken(): String? {
-        return tokenStorage.getRefreshToken()
+    suspend fun getRefreshToken(): String? {
+        return secureTokenStorage.getRefreshToken()
     }
 
     suspend fun clearRefreshToken() {
-        tokenStorage.clearRefreshToken()
+        secureTokenStorage.clearRefreshToken()
     }
 
     suspend fun saveTokens(accessToken: String, refreshToken: String) {
-        tokenStorage.saveTokens(accessToken, refreshToken)
+        secureTokenStorage.saveTokens(accessToken, refreshToken)
     }
 
     suspend fun isSessionEmpty(): Boolean {
-        return fetchAccessToken().isNullOrEmpty()
+        return getAccessToken() != null
     }
 
-    suspend fun logout() {
-        tokenStorage.clearTokens()
+    suspend fun clearTokens() {
+        secureTokenStorage.clearTokens()
     }
 }
