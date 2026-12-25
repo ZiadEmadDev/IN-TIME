@@ -59,12 +59,13 @@ class OnBoardingPage : AppCompatActivity() {
             if (isLastPage) R.string.get_started else R.string.next
         )
 
-        val descriptionResId = when (position) {
-            0 -> R.string.create_a_unique_emotional_story_that_n_describes_better_than_words
-            1 -> R.string.Craft_a_seamless_timeline_of_productivity_where_actions_speak_louder_than_schedules
-            else -> R.string.Promote_teamwork_among_managers_and_team_members_Facilitate_communication
+        val (titleResId, descriptionResId) = when (position) {
+            0 -> R.string.onboarding_title_one to R.string.onboarding_description_one
+            1 -> R.string.onboarding_title_two to R.string.onboarding_description_two
+            else -> R.string.onboarding_title_three to R.string.onboarding_description_three
         }
 
+        binding.appTitle.setText(titleResId)
         binding.appDesc.setText(descriptionResId)
     }
 
