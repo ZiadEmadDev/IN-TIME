@@ -45,7 +45,7 @@ class AuthViewModel(context: Context) : ViewModel() {
                     val accessToken = signInResponse?.accessToken
                     val refreshToken = signInResponse?.refreshToken
 
-                    if (!accessToken.isNullOrBlank() && !refreshToken.isNullOrBlank()) {
+                    if (signInResponse?.success == true && !accessToken.isNullOrBlank() && !refreshToken.isNullOrBlank()) {
                         sessionManager.saveTokens(accessToken, refreshToken)
                         _signInMessage.value = signInResponse?.success.toString()
                     } else {
