@@ -64,6 +64,20 @@ class OnBoardingPage : AppCompatActivity() {
         )
         binding.skipButton.visibility = if (isLastPage) View.GONE else View.VISIBLE
 
+        val nextButtonParams = binding.nextButton.layoutParams as android.widget.LinearLayout.LayoutParams
+        nextButtonParams.width = if (isLastPage) {
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT
+        } else {
+            0
+        }
+        nextButtonParams.weight = if (isLastPage) 0f else 1f
+        nextButtonParams.marginEnd = if (isLastPage) {
+            0
+        } else {
+            resources.getDimensionPixelSize(R.dimen.dimen_16)
+        }
+        binding.nextButton.layoutParams = nextButtonParams
+
         val (titleResId, descriptionResId) = when (position) {
             0 -> R.string.onboarding_title_one to R.string.onboarding_description_one
             1 -> R.string.onboarding_title_two to R.string.onboarding_description_two
