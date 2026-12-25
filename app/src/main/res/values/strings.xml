@@ -16,7 +16,7 @@
     <string name="skip">Skip</string>
     <string name="onboarding_page_counter">%1$02d/%2$02d</string>
     <string name="onboarding_page_counter_preview">01/03</string>
-    <string name="get_started">Let&apos;s Start</string>
+    <string name="get_started">s Start</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="forget_password">Forget password ?</string>
@@ -90,9 +90,9 @@
     <string name="cancel">Cancel</string>
     <string name="signup"> <u>Sign up</u> </string>
     <string name="upload_cover">upload cover</string>
-    <string name="add_new_step">Add New Step Hekko</string>
+    <string name="add_new_step">Add New Step Hello</string>
     <string name="task_progress">%s completed</string>
-    <string name="task_points">%s / %s</string>
+    <string name="task_points" formatted="false">Points: 50% bonus</string>
     <string name="ongoing">Ongoing</string>
     <string name="view_tasks">View Tasks</string>
     <string name="wait_to_start">Wait To Start</string>
