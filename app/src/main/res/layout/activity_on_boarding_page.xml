@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/color_onboarding_background"
     android:orientation="vertical"
     tools:context=".ui.on_boarding.OnBoardingPage">
 
@@ -10,73 +12,64 @@
         android:id="@+id/onBoardingViewPager"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1.5" />
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never" />
 
     <com.google.android.material.card.MaterialCardView
         style="@style/CardView.InTime"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen_16"
+        android:layout_marginEnd="@dimen/dimen_16"
+        android:layout_marginBottom="@dimen/dimen_16"
+        app:cardElevation="@dimen/card_elevation">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="@dimen/page_padding_24">
+            android:paddingStart="@dimen/page_padding_24"
+            android:paddingTop="@dimen/dimen_20"
+            android:paddingEnd="@dimen/page_padding_24"
+            android:paddingBottom="@dimen/page_padding_24">
 
             <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
                 android:id="@+id/dotsIndicator"
                 style="@style/DotsIndicator.InTime"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center">
+                android:contentDescription="@string/onboarding_progress" />
 
-                <TextView
-                    style="@style/TextView.AppName1.InTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/in" />
-
-                <TextView
-                    style="@style/TextView.AppName2.InTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/time" />
-
-            </LinearLayout>
-
-            <Space
+            <TextView
+                android:id="@+id/appTitle"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_20"
+                android:gravity="center"
+                android:text="@string/onboarding_title_one"
+                android:textColor="@color/color_text_fifty"
+                android:textSize="@dimen/text_24"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/appDesc"
                 style="@style/TextView.AppDesc.InTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/create_a_unique_emotional_story_that_n_describes_better_than_words" />
-
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
+                android:layout_marginTop="@dimen/dimen_8"
+                android:lineSpacingExtra="@dimen/dimen_4"
+                android:text="@string/onboarding_description_one"
+                android:textSize="@dimen/text_16" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/nextButton"
                 style="@style/MaterialButton.Purple.InTime"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/dimen_56"
+                android:layout_marginTop="@dimen/dimen_24"
+                android:minHeight="@dimen/dimen_56"
                 android:text="@string/next" />
 
         </LinearLayout>
