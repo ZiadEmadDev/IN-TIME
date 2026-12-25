@@ -52,6 +52,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.androidx.core.splashscreen)
+    //    DataSore
     implementation(libs.androidx.datastore.preferences)
     //    Indicator
     implementation(libs.dotsindicator)
@@ -59,38 +60,38 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.livedata.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
-//    Navigation
+    //    Navigation
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
-//    OTP
+    //    OTP
     implementation(libs.pinview)
-//    Circle Image View
+    //    Circle Image View
     implementation(libs.circleimageview)
-//    Retrofit
+    //    Retrofit
     implementation(libs.retrofit)
-//    Moshi
+    //    Moshi
     implementation(libs.moshi.kotlin)
-//    Converters
+    //    Converters
     implementation(libs.converter.gson)
     implementation(libs.converter.scalars)
     implementation(libs.converter.moshi)
-//    OkHttp
+    //    OkHttp
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
-//    Coil
+    //    Coil
     implementation(libs.coil)
-//    Glide
+    //    Glide
     implementation(libs.glide)
-//    Socket
+    //    Socket
     implementation(libs.socket.io.client)
     implementation(libs.kotlinx.coroutines.core)
-//    Crop
+    //    Crop
     implementation(libs.ucrop)
-//    Calender
+    //    Calender
     implementation(libs.material.calendar.view) {
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-android-extensions-runtime")
     }
     implementation(libs.material.calendarview)
-//    shimmer
+    //    shimmer
     implementation(libs.facebook.shimmer)
 }

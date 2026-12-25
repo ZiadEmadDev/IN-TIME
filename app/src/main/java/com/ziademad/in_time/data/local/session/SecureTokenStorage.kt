@@ -22,8 +22,8 @@ class SecureTokenStorage(context: Context) {
     private val dataStore = context.applicationContext.inTimeDataStore
 
     private companion object {
-        val ACCESS_TOKEN_KEY = stringPreferencesKey("encrypted_access_token")
-        val REFRESH_TOKEN_KEY = stringPreferencesKey("encrypted_refresh_token")
+        val ACCESS_TOKEN_KEY = stringPreferencesKey("EncryptedAccessToken")
+        val REFRESH_TOKEN_KEY = stringPreferencesKey("EncryptedRefreshToken")
     }
 
     suspend fun saveAccessToken(token: String) {
@@ -53,13 +53,8 @@ class SecureTokenStorage(context: Context) {
     }
 
     suspend fun saveTokens(accessToken: String, refreshToken: String) {
-        val encryptedAccessToken = TokenCipher.encrypt(accessToken)
-        val encryptedRefreshToken = TokenCipher.encrypt(refreshToken)
-
-        dataStore.edit { preferences ->
-            preferences[ACCESS_TOKEN_KEY] = encryptedAccessToken
-            preferences[REFRESH_TOKEN_KEY] = encryptedRefreshToken
-        }
+        saveAccessToken(accessToken)
+        saveRefreshToken(refreshToken)
     }
 
     private suspend fun getToken(key: Preferences.Key<String>): String? {
@@ -77,17 +72,15 @@ class SecureTokenStorage(context: Context) {
     }
 
     suspend fun clearTokens() {
-        dataStore.edit { preferences ->
-            preferences.remove(ACCESS_TOKEN_KEY)
-            preferences.remove(REFRESH_TOKEN_KEY)
-        }
+        clearAccessToken()
+        clearRefreshToken()
     }
 }
 
 private object TokenCipher {
 
     private const val ANDROID_KEY_STORE = "AndroidKeyStore"
-    private const val KEY_ALIAS = "in_time_token_encryption_key"
+    private const val KEY_ALIAS = "InTimeTokenEncryptionKey"
     private const val TRANSFORMATION = "AES/GCM/NoPadding"
     private const val KEY_SIZE_BITS = 256
     private const val IV_LENGTH_BYTES = 12
