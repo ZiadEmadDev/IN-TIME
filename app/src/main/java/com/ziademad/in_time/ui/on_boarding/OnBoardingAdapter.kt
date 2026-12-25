@@ -1,18 +1,33 @@
 package com.ziademad.in_time.ui.on_boarding
 
-import androidx.fragment.app.Fragment
-import androidx.viewpager2.adapter.FragmentStateAdapter
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import androidx.recyclerview.widget.RecyclerView
+import com.ziademad.in_time.R
 
-class OnBoardingAdapter(activity: OnBoardingPage) : FragmentStateAdapter(activity) {
+class OnBoardingAdapter(
+    private val imageResources: List<Int>
+) : RecyclerView.Adapter<OnBoardingAdapter.OnBoardingViewHolder>() {
 
-    override fun getItemCount(): Int = PAGE_COUNT
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OnBoardingViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_onboarding_page, parent, false)
+        return OnBoardingViewHolder(view)
+    }
 
-    override fun createFragment(position: Int): Fragment {
-        return when (position) {
-            0 -> OnBoardingPageOne()
-            1 -> OnBoardingPageTwo()
-            2 -> OnBoardingPageThree()
-            else -> throw IndexOutOfBoundsException("Invalid onboarding page: $position")
+    override fun onBindViewHolder(holder: OnBoardingViewHolder, position: Int) {
+        holder.bind(imageResources[position])
+    }
+
+    override fun getItemCount(): Int = imageResources.size
+
+    class OnBoardingViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val image: ImageView = itemView.findViewById(R.id.onboardingImage)
+
+        fun bind(imageResource: Int) {
+            image.setImageResource(imageResource)
         }
     }
 

@@ -46,7 +46,13 @@ class OnBoardingPage : AppCompatActivity() {
     }
 
     private fun setupViewPager() {
-        binding.onBoardingViewPager.adapter = OnBoardingAdapter(this)
+        binding.onBoardingViewPager.adapter = OnBoardingAdapter(
+            listOf(
+                R.drawable.asset_onboarding_1,
+                R.drawable.asset_onboarding_2,
+                R.drawable.asset_onboarding_3
+            )
+        )
         binding.onBoardingViewPager.registerOnPageChangeCallback(pageChangeCallback)
         updatePageContent(binding.onBoardingViewPager.currentItem)
     }
