@@ -5,6 +5,13 @@
     <string name="create_a_unique_emotional_story_that_n_describes_better_than_words">Create a unique emotional story that\n describes better than words.</string>
     <string name="Craft_a_seamless_timeline_of_productivity_where_actions_speak_louder_than_schedules">"Craft a seamless timeline of productivity,\n where actions speak louder than schedules."</string>
     <string name="Promote_teamwork_among_managers_and_team_members_Facilitate_communication">"Promote teamwork among managers and\n team members, Facilitate communication."</string>
+    <string name="onboarding_progress">Onboarding progress</string>
+    <string name="onboarding_title_one">Make every moment count</string>
+    <string name="onboarding_description_one">Turn your ideas into clear goals and meaningful progress.</string>
+    <string name="onboarding_title_two">Bring your day into focus</string>
+    <string name="onboarding_description_two">Plan your time, organize your tasks, and stay on track.</string>
+    <string name="onboarding_title_three">Achieve more, together</string>
+    <string name="onboarding_description_three">Keep your team connected and move every project forward.</string>
     <string name="next">Next</string>
     <string name="get_started">Get Started</string>
     <string name="email">Email</string>
