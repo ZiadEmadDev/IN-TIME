@@ -77,8 +77,10 @@ class SecureTokenStorage(context: Context) {
     }
 
     suspend fun clearTokens() {
-        clearAccessToken()
-        clearRefreshToken()
+        dataStore.edit { preferences ->
+            preferences.remove(ACCESS_TOKEN_KEY)
+            preferences.remove(REFRESH_TOKEN_KEY)
+        }
     }
 }
 
