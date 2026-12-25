@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_onboarding_background"
+    android:background="@color/color_container"
     tools:context=".ui.on_boarding.OnBoardingPageTwo">
 
     <ImageView
@@ -14,12 +14,13 @@
         android:importantForAccessibility="no"
         android:maxWidth="@dimen/dimen_240"
         android:maxHeight="@dimen/dimen_240"
+        android:scaleType="fitCenter"
         android:src="@drawable/asset_onboarding_2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.8"
+        app:layout_constraintHeight_percent="0.92"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.8" />
+        app:layout_constraintWidth_percent="0.92" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

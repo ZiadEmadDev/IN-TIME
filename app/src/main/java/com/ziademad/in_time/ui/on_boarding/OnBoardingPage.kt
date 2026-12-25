@@ -2,6 +2,7 @@ package com.ziademad.in_time.ui.on_boarding
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -36,7 +37,7 @@ class OnBoardingPage : AppCompatActivity() {
 
         setupStatusBar()
         setupViewPager()
-        setupNextButton()
+        setupNavigationButtons()
     }
 
     @Suppress("DEPRECATION")
@@ -47,17 +48,35 @@ class OnBoardingPage : AppCompatActivity() {
     private fun setupViewPager() {
         binding.onBoardingViewPager.adapter = OnBoardingAdapter(this)
         binding.onBoardingViewPager.registerOnPageChangeCallback(pageChangeCallback)
-        binding.dotsIndicator.attachTo(binding.onBoardingViewPager)
-
         updatePageContent(binding.onBoardingViewPager.currentItem)
     }
 
     private fun updatePageContent(position: Int) {
         val isLastPage = position == OnBoardingAdapter.PAGE_COUNT - 1
 
+        binding.pageCounter.text = getString(
+            R.string.onboarding_page_counter,
+            position + 1,
+            OnBoardingAdapter.PAGE_COUNT
+        )
         binding.nextButton.setText(
             if (isLastPage) R.string.get_started else R.string.next
         )
+        binding.skipButton.visibility = if (isLastPage) View.GONE else View.VISIBLE
+
+        val nextButtonParams = binding.nextButton.layoutParams as android.widget.LinearLayout.LayoutParams
+        nextButtonParams.width = if (isLastPage) {
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT
+        } else {
+            0
+        }
+        nextButtonParams.weight = if (isLastPage) 0f else 1f
+        nextButtonParams.marginEnd = if (isLastPage) {
+            0
+        } else {
+            resources.getDimensionPixelSize(R.dimen.dimen_16)
+        }
+        binding.nextButton.layoutParams = nextButtonParams
 
         val (titleResId, descriptionResId) = when (position) {
             0 -> R.string.onboarding_title_one to R.string.onboarding_description_one
@@ -69,7 +88,7 @@ class OnBoardingPage : AppCompatActivity() {
         binding.appDesc.setText(descriptionResId)
     }
 
-    private fun setupNextButton() {
+    private fun setupNavigationButtons() {
         binding.nextButton.setOnClickListener {
             val currentItem = binding.onBoardingViewPager.currentItem
             val lastItem = OnBoardingAdapter.PAGE_COUNT - 1
@@ -80,6 +99,10 @@ class OnBoardingPage : AppCompatActivity() {
                 completeOnboarding()
             }
         }
+
+        binding.skipButton.setOnClickListener {
+            completeOnboarding()
+        }
     }
 
     private fun completeOnboarding() {
@@ -87,6 +110,7 @@ class OnBoardingPage : AppCompatActivity() {
 
         isCompletingOnboarding = true
         binding.nextButton.isEnabled = false
+        binding.skipButton.isEnabled = false
 
         lifecycleScope.launch {
             try {
@@ -97,6 +121,7 @@ class OnBoardingPage : AppCompatActivity() {
             } catch (_: IOException) {
                 isCompletingOnboarding = false
                 binding.nextButton.isEnabled = true
+                binding.skipButton.isEnabled = true
                 Toast.makeText(
                     this@OnBoardingPage,
                     getString(R.string.onboarding_save_error),
