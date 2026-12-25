@@ -5,8 +5,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
-import com.ziademad.in_time.network.InTimeApi
 import com.ziademad.in_time.data.local.session.SessionManager
+import com.ziademad.in_time.network.InTimeApi
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountRequest
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountResponse
 import com.ziademad.in_time.network.auth.check_email.CheckEmailRequest
@@ -47,7 +47,7 @@ class AuthViewModel(context: Context) : ViewModel() {
 
                     if (!accessToken.isNullOrBlank() && !refreshToken.isNullOrBlank()) {
                         sessionManager.saveTokens(accessToken, refreshToken)
-                        _signInMessage.value = signInResponse.success.toString()
+                        _signInMessage.value = signInResponse?.success.toString()
                     } else {
                         _signInMessage.value = signInResponse?.message ?: FAILED_CONNECT
                     }
@@ -182,7 +182,10 @@ class AuthViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val request = ChangePasswordRequest(currentPassword, newPassword, confirmPassword)
-                val response = InTimeApi.retrofitService.changePassword("Bearer ${sessionManager.getAccessToken().orEmpty()}", request)
+                val response = InTimeApi.retrofitService.changePassword(
+                    "Bearer ${sessionManager.getAccessToken().orEmpty()}",
+                    request
+                )
 
                 if (response.isSuccessful) {
                     _changePasswordMessage.value = response.body()?.success.toString()
