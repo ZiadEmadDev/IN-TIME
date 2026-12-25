@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.network.InTimeApi
-import com.ziademad.in_time.network.auth.SessionManager
+import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountRequest
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountResponse
 import com.ziademad.in_time.network.auth.check_email.CheckEmailRequest
@@ -41,9 +41,16 @@ class AuthViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.signIn(request)
                 if (response.isSuccessful) {
-                    sessionManager.saveAccessToken(response.body()?.accessToken.toString())
-                    sessionManager.saveRefreshToken(response.body()?.refreshToken.toString())
-                    _signInMessage.value = response.body()?.success.toString()
+                    val signInResponse = response.body()
+                    val accessToken = signInResponse?.accessToken
+                    val refreshToken = signInResponse?.refreshToken
+
+                    if (!accessToken.isNullOrBlank() && !refreshToken.isNullOrBlank()) {
+                        sessionManager.saveTokens(accessToken, refreshToken)
+                        _signInMessage.value = signInResponse.success.toString()
+                    } else {
+                        _signInMessage.value = signInResponse?.message ?: FAILED_CONNECT
+                    }
                 } else {
                     val errorResponse = response.errorBody()?.string()
                     val errorSignInResponse =
@@ -173,14 +180,10 @@ class AuthViewModel(context: Context) : ViewModel() {
     fun changePassword(currentPassword: String, newPassword: String, confirmPassword: String) {
 
         viewModelScope.launch {
-            val request = ChangePasswordRequest(currentPassword, newPassword, confirmPassword)
-            val response = InTimeApi.retrofitService.changePassword(
-                "Bearer ${
-                    sessionManager.fetchAccessToken().toString()
-                }", request
-            )
-
             try {
+                val request = ChangePasswordRequest(currentPassword, newPassword, confirmPassword)
+                val response = InTimeApi.retrofitService.changePassword("Bearer ${sessionManager.getAccessToken().orEmpty()}", request)
+
                 if (response.isSuccessful) {
                     _changePasswordMessage.value = response.body()?.success.toString()
                 } else {
