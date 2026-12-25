@@ -53,8 +53,13 @@ class SecureTokenStorage(context: Context) {
     }
 
     suspend fun saveTokens(accessToken: String, refreshToken: String) {
-        saveAccessToken(accessToken)
-        saveRefreshToken(refreshToken)
+        val encryptedAccessToken = TokenCipher.encrypt(accessToken)
+        val encryptedRefreshToken = TokenCipher.encrypt(refreshToken)
+
+        dataStore.edit { preferences ->
+            preferences[ACCESS_TOKEN_KEY] = encryptedAccessToken
+            preferences[REFRESH_TOKEN_KEY] = encryptedRefreshToken
+        }
     }
 
     private suspend fun getToken(key: Preferences.Key<String>): String? {
