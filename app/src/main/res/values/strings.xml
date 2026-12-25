@@ -90,7 +90,7 @@
     <string name="cancel">Cancel</string>
     <string name="signup"> <u>Sign up</u> </string>
     <string name="upload_cover">upload cover</string>
-    <string name="add_new_step">Add New Step</string>
+    <string name="add_new_step">Add New Step Hekko</string>
     <string name="task_progress">%s completed</string>
     <string name="task_points">%s / %s</string>
     <string name="ongoing">Ongoing</string>
@@ -160,5 +160,5 @@
     <string name="startup_storage_error_message">Your saved app data could not be read. Please try again.</string>
     <string name="retry">Retry</string>
     <string name="close">Close</string>
-    <string name="onboarding_save_error">Couldn't save your progress. Please try again.</string>
+    <string name="onboarding_save_error">Couldn\'t save your progress. Please try again.</string>
 </resources>

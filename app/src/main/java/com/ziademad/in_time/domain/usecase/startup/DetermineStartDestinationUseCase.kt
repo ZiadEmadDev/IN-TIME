@@ -4,16 +4,11 @@ import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.data.local.session.SessionManager
 import kotlinx.coroutines.flow.first
 
-enum class StartDestination {
-    ONBOARDING,
-    SIGN_IN,
-    HOME
-}
+enum class StartDestination { ONBOARDING, SINGING, HOME }
 
 class DetermineStartDestinationUseCase(
     private val onboardingPreferences: OnboardingPreferences,
-    private val sessionManager: SessionManager
-) {
+    private val sessionManager: SessionManager) {
 
     suspend operator fun invoke(): StartDestination {
         val isOnboardingCompleted = onboardingPreferences.isOnboardingCompleted.first()
@@ -23,7 +18,7 @@ class DetermineStartDestinationUseCase(
         }
 
         return if (sessionManager.isSessionEmpty()) {
-            StartDestination.SIGN_IN
+            StartDestination.SINGING
         } else {
             StartDestination.HOME
         }

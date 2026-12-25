@@ -34,11 +34,11 @@ class SessionManager(context: Context) {
         secureTokenStorage.saveTokens(accessToken, refreshToken)
     }
 
-    suspend fun isSessionEmpty(): Boolean {
-        return getAccessToken().isNullOrEmpty()
-    }
-
     suspend fun clearTokens() {
         secureTokenStorage.clearTokens()
+    }
+
+    suspend fun isSessionEmpty(): Boolean {
+        return getAccessToken().isNullOrEmpty()
     }
 }

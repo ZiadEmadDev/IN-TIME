@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.splash_screen
+package com.ziademad.in_time.ui.startup_screen
 
 import android.app.Activity
 import android.content.Intent
@@ -18,7 +18,7 @@ import com.ziademad.in_time.ui.on_boarding.OnBoardingPage
 import kotlinx.coroutines.launch
 import java.io.IOException
 
-class SplashScreen : AppCompatActivity() {
+class StartupScreen : AppCompatActivity() {
 
     private val determineStartDestination by lazy {
         DetermineStartDestinationUseCase(
@@ -41,7 +41,7 @@ class SplashScreen : AppCompatActivity() {
 
                 when (destination) {
                     StartDestination.ONBOARDING -> navigateTo(OnBoardingPage::class.java)
-                    StartDestination.SIGN_IN -> navigateTo(SigningPage::class.java)
+                    StartDestination.SINGING -> navigateTo(SigningPage::class.java)
                     StartDestination.HOME -> navigateTo(HomePage::class.java)
                 }
             } catch (_: IOException) {
@@ -53,13 +53,10 @@ class SplashScreen : AppCompatActivity() {
     private fun showStorageErrorDialog() {
         if (isFinishing || isDestroyed) return
 
-        AlertDialog.Builder(this)
-            .setTitle(R.string.startup_storage_error_title)
-            .setMessage(R.string.startup_storage_error_message)
-            .setCancelable(false)
+        AlertDialog.Builder(this).setTitle(R.string.startup_storage_error_title)
+            .setMessage(R.string.startup_storage_error_message).setCancelable(false)
             .setPositiveButton(R.string.retry) { _, _ -> resolveStartDestination() }
-            .setNegativeButton(R.string.close) { _, _ -> finish() }
-            .show()
+            .setNegativeButton(R.string.close) { _, _ -> finish() }.show()
     }
 
     private fun navigateTo(destination: Class<out Activity>) {
