@@ -7,6 +7,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
+import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.domain.usecase.startup.DetermineStartDestinationUseCase
@@ -53,11 +54,11 @@ class SplashScreen : AppCompatActivity() {
         if (isFinishing || isDestroyed) return
 
         AlertDialog.Builder(this)
-            .setTitle("Unable to load app data")
-            .setMessage("Your saved app data could not be read. Please try again.")
+            .setTitle(R.string.startup_storage_error_title)
+            .setMessage(R.string.startup_storage_error_message)
             .setCancelable(false)
-            .setPositiveButton("Retry") { _, _ -> resolveStartDestination() }
-            .setNegativeButton("Close") { _, _ -> finish() }
+            .setPositiveButton(R.string.retry) { _, _ -> resolveStartDestination() }
+            .setNegativeButton(R.string.close) { _, _ -> finish() }
             .show()
     }
 

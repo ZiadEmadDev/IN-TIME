@@ -98,7 +98,7 @@ class OnBoardingPage : AppCompatActivity() {
                 binding.nextButton.isEnabled = true
                 Toast.makeText(
                     this@OnBoardingPage,
-                    "Couldn't save your progress. Please try again.",
+                    getString(R.string.onboarding_save_error),
                     Toast.LENGTH_LONG
                 ).show()
             }

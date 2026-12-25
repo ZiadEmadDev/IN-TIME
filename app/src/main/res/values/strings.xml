@@ -146,4 +146,9 @@
     <string name="send_task">Send Task</string>
     <string name="remove_this_member">Remove This Member</string>
     <string name="are_you_sure_you_want_to_remove_this_member">Are you sure you want to remove this member</string>
+    <string name="startup_storage_error_title">Unable to load app data</string>
+    <string name="startup_storage_error_message">Your saved app data could not be read. Please try again.</string>
+    <string name="retry">Retry</string>
+    <string name="close">Close</string>
+    <string name="onboarding_save_error">Couldn't save your progress. Please try again.</string>
 </resources>
