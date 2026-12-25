@@ -3,37 +3,62 @@ package com.ziademad.in_time.ui.splash_screen
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.lifecycleScope
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.data.local.session.SessionManager
-import com.ziademad.in_time.ui.on_boarding.OnBoardingPage
+import com.ziademad.in_time.domain.usecase.startup.DetermineStartDestinationUseCase
+import com.ziademad.in_time.domain.usecase.startup.StartDestination
 import com.ziademad.in_time.ui.auth.SigningPage
 import com.ziademad.in_time.ui.home.HomePage
+import com.ziademad.in_time.ui.on_boarding.OnBoardingPage
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 class SplashScreen : AppCompatActivity() {
 
-    private val sessionManager: SessionManager by lazy { SessionManager(applicationContext) }
-    private val onboardingPreferences: OnboardingPreferences by lazy { OnboardingPreferences(this) }
+    private val determineStartDestination by lazy {
+        DetermineStartDestinationUseCase(
+            onboardingPreferences = OnboardingPreferences(applicationContext),
+            sessionManager = SessionManager(applicationContext)
+        )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
 
-        coroutineContext.apply {
-            navigateToStartDestination()
+        resolveStartDestination()
+    }
+
+    private fun resolveStartDestination() {
+        lifecycleScope.launch {
+            try {
+                val destination = determineStartDestination()
+
+                when (destination) {
+                    StartDestination.ONBOARDING -> navigateTo(OnBoardingPage::class.java)
+                    StartDestination.SIGN_IN -> navigateTo(SigningPage::class.java)
+                    StartDestination.HOME -> navigateTo(HomePage::class.java)
+                }
+            } catch (_: IOException) {
+                showStorageErrorDialog()
+            }
         }
     }
 
-    private suspend fun navigateToStartDestination() {
-        val destination = when {
-            onboardingPreferences.isOnboardingCompleted -> OnBoardingPage::class.java
-            sessionManager.isSessionEmpty() -> SigningPage::class.java
-            else -> HomePage::class.java
-        }
+    private fun showStorageErrorDialog() {
+        if (isFinishing || isDestroyed) return
 
-        navigateTo(destination)
+        AlertDialog.Builder(this)
+            .setTitle("Unable to load app data")
+            .setMessage("Your saved app data could not be read. Please try again.")
+            .setCancelable(false)
+            .setPositiveButton("Retry") { _, _ -> resolveStartDestination() }
+            .setNegativeButton("Close") { _, _ -> finish() }
+            .show()
     }
 
     private fun navigateTo(destination: Class<out Activity>) {

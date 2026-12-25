@@ -2,19 +2,25 @@ package com.ziademad.in_time.ui.on_boarding
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.ziademad.in_time.R
+import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.databinding.ActivityOnBoardingPageBinding
-import com.ziademad.in_time.network.auth.SessionManager
 import com.ziademad.in_time.ui.auth.SigningPage
+import kotlinx.coroutines.launch
+import java.io.IOException
 
 class OnBoardingPage : AppCompatActivity() {
 
     private lateinit var binding: ActivityOnBoardingPageBinding
-    private val sessionManager: SessionManager by lazy {
-        SessionManager(applicationContext)
+    private val onboardingPreferences by lazy {
+        OnboardingPreferences(applicationContext)
     }
+
+    private var isCompletingOnboarding = false
 
     private val pageChangeCallback = object : ViewPager2.OnPageChangeCallback() {
         override fun onPageSelected(position: Int) {
@@ -76,9 +82,27 @@ class OnBoardingPage : AppCompatActivity() {
     }
 
     private fun completeOnboarding() {
-        sessionManager.markOnboardingCompleted()
-        startActivity(Intent(this, SigningPage::class.java))
-        finish()
+        if (isCompletingOnboarding) return
+
+        isCompletingOnboarding = true
+        binding.nextButton.isEnabled = false
+
+        lifecycleScope.launch {
+            try {
+                onboardingPreferences.markOnboardingCompleted()
+
+                startActivity(Intent(this@OnBoardingPage, SigningPage::class.java))
+                finish()
+            } catch (_: IOException) {
+                isCompletingOnboarding = false
+                binding.nextButton.isEnabled = true
+                Toast.makeText(
+                    this@OnBoardingPage,
+                    "Couldn't save your progress. Please try again.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
     }
 
     override fun onDestroy() {

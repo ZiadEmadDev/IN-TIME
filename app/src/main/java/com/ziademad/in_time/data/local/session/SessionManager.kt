@@ -35,7 +35,7 @@ class SessionManager(context: Context) {
     }
 
     suspend fun isSessionEmpty(): Boolean {
-        return getAccessToken() != null
+        return getAccessToken().isNullOrEmpty()
     }
 
     suspend fun clearTokens() {
