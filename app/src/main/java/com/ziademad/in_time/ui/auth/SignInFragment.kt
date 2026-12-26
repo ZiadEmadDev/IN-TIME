@@ -8,6 +8,8 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import com.ziademad.in_time.di.AuthViewModelFactory
 import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentSignInBinding
@@ -15,11 +17,12 @@ import com.ziademad.in_time.ui.auth.utils.AsteriskPasswordTransformation
 import com.ziademad.in_time.ui.auth.utils.AuthValidator
 import com.ziademad.in_time.ui.home.HomePage
 import com.ziademad.in_time.viewmodels.AuthViewModel
+import com.ziademad.in_time.ui.auth.SignInUiState
 
 class SignInFragment : Fragment() {
     private var _binding: FragmentSignInBinding? = null
     private val binding get() = _binding!!
-    private val viewModel by lazy { AuthViewModel(requireContext()) }
+    private val viewModel: AuthViewModel by viewModels { AuthViewModelFactory(requireContext()) }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -35,6 +38,7 @@ class SignInFragment : Fragment() {
         forgetPasswordButton()
         signUpButton()
         signInButton()
+        observeSignInState()
 
         binding.passwordEditText.transformationMethod = AsteriskPasswordTransformation()
     }
@@ -66,41 +70,36 @@ class SignInFragment : Fragment() {
             setLoading(true)
 
             viewModel.signIn(email, password)
-
-            waitingForResponse()
         }
     }
 
-    private fun waitingForResponse() {
-        viewModel.signInMessage.observe(viewLifecycleOwner) { message ->
-
-            setLoading(false)
-
-            when (message) {
-                "user not registered" -> {
-                    binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
-                }
-
-                "wrong password" -> {
-                    binding.passwordTextInputLayout.error = getString(R.string.wrong_password)
-                }
-
-                "you have to activate your account first" -> {
-                    val email = binding.emailEditText.text.toString().trim()
-                    viewModel.resendActivationCode(email)
-                    findNavController().navigate(
-                        SignInFragmentDirections.actionSignInFragmentToAccountActivationFragment(
-                            email
-                        )
-                    )
-                }
-
-                "true" -> {
+    private fun observeSignInState() {
+        viewModel.signInState.observe(viewLifecycleOwner) { state ->
+            when (state) {
+                SignInUiState.Idle -> Unit
+                SignInUiState.Loading -> setLoading(true)
+                is SignInUiState.Success -> {
+                    setLoading(false)
                     goToHomeActivity()
                 }
-
-                else -> {
-                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                is SignInUiState.Error -> {
+                    setLoading(false)
+                    when (state.message) {
+                        "user not registered" -> {
+                            binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
+                        }
+                        "wrong password" -> {
+                            binding.passwordTextInputLayout.error = getString(R.string.wrong_password)
+                        }
+                        "you have to activate your account first" -> {
+                            val email = binding.emailEditText.text.toString().trim()
+                            viewModel.resendActivationCode(email)
+                            findNavController().navigate(
+                                SignInFragmentDirections.actionSignInFragmentToAccountActivationFragment(email)
+                            )
+                        }
+                        else -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
         }
