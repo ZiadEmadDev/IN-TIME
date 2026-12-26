@@ -18,7 +18,6 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.ActivityHomePageBinding
-import com.ziademad.in_time.network.auth.SessionManager
 import com.ziademad.in_time.ui.auth.ChangePasswordPage
 import com.ziademad.in_time.ui.auth.SigningPage
 import com.ziademad.in_time.ui.bindAvatar
@@ -32,7 +31,6 @@ import com.ziademad.in_time.viewmodels.HomeViewModel
 class HomePage : AppCompatActivity() {
     private lateinit var binding: ActivityHomePageBinding
     private val homeModel by lazy { HomeViewModel(this) }
-    private val sessionManger by lazy { SessionManager(this) }
 
 //    private var pendingProjectId: String? = null
 //    private var pendingOtp: String? = null
@@ -323,7 +321,6 @@ class HomePage : AppCompatActivity() {
     }
 
     private fun finishSession() {
-        sessionManger.logout()
         val intent = Intent(this, SigningPage::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
         }
