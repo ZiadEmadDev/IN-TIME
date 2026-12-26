@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -81,11 +80,9 @@ class SignUpFragment : Fragment() {
                 }
 
                 is SignUpUiState.Error -> {
-                    binding.emailTextInputLayout.error =
-                        getString(R.string.this_email_already_exists)
+                    setLoading(false)
+                    binding.emailTextInputLayout.error = state.message
                 }
-
-                else -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
             }
         }
     }

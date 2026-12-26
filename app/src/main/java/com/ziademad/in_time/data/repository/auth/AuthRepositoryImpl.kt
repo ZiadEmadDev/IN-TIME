@@ -6,6 +6,7 @@ import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInResponseDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_in.toDomain
 import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpRequestDto
+import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpResponseDto
 import com.ziademad.in_time.domain.model.auth.AuthSession
 import com.ziademad.in_time.domain.repository.auth.AuthRepository
 import com.ziademad.in_time.network.InTimeApiServices
@@ -52,14 +53,14 @@ class AuthRepositoryImpl(
             if (response.isSuccessful) {
                 val body = response.body()
 
-                if (body == null) {
-                    Result.failure(Exception("Sign up failed"))
-                } else {
+                if (body?.message == "check your mail to activate your account") {
                     Result.success("Success")
+                } else {
+                    Result.failure(Exception("Sign up failed"))
                 }
             } else {
                 val errorBody = response.errorBody()?.string()?.let { json ->
-                    runCatching { gson.fromJson(json, SignInResponseDto::class.java) }.getOrNull()
+                    runCatching { gson.fromJson(json, SignUpResponseDto::class.java) }.getOrNull()
                 }
                 Result.failure(Exception(errorBody?.message ?: "HTTP ${response.code()}"))
             }
