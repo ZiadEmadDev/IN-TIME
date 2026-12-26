@@ -11,13 +11,14 @@ import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.databinding.ActivityOnBoardingPageBinding
 import com.ziademad.in_time.ui.auth.SigningPage
+import com.ziademad.in_time.ui.onboarding.content.OnboardingPageItems
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import java.io.IOException
 
 class OnboardingPage : AppCompatActivity() {
 
     private lateinit var binding: ActivityOnBoardingPageBinding
-    private val onboardingPreferences by lazy { OnboardingPreferences(applicationContext) }
+    private lateinit var onboardingPreferences: OnboardingPreferences
 
     private var isCompletingOnboarding = false
 
@@ -33,51 +34,35 @@ class OnboardingPage : AppCompatActivity() {
         binding = ActivityOnBoardingPageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        onboardingPreferences = OnboardingPreferences(applicationContext)
+
         setupViewPager()
         setupNavigationButtons()
     }
 
     private fun setupViewPager() {
-        binding.onboardingViewPager.adapter = OnBoardingAdapter(
-            listOf(
-                R.drawable.asset_onboarding_1,
-                R.drawable.asset_onboarding_2,
-                R.drawable.asset_onboarding_3
-            )
-        )
+        binding.onboardingViewPager.adapter = OnBoardingAdapter(OnboardingPageItems.pages.map { it.imageRes })
         binding.onboardingViewPager.registerOnPageChangeCallback(pageChangeCallback)
-        updatePageContent(binding.onboardingViewPager.currentItem)
         binding.onboardingDotsIndicator.attachTo(binding.onboardingViewPager)
+        updatePageContent(binding.onboardingViewPager.currentItem)
     }
 
     private fun updatePageContent(position: Int) {
-        val isLastPage = position == OnBoardingAdapter.PAGE_COUNT - 1
+        val safePosition = position.coerceIn(0, OnboardingPageItems.pages.lastIndex)
+        val page = OnboardingPageItems.pages[safePosition]
+        val isLastPage = safePosition == OnboardingPageItems.pages.lastIndex
+
+        binding.appTitle.setText(page.titleRes)
+        binding.appDesc.setText(page.descriptionRes)
 
         binding.nextButton.setText(if (isLastPage) R.string.get_started else R.string.next)
         binding.skipButton.visibility = if (isLastPage) View.GONE else View.VISIBLE
-
-        val nextButtonParams = binding.nextButton.layoutParams as android.widget.LinearLayout.LayoutParams
-        nextButtonParams.width = if (isLastPage) { android.view.ViewGroup.LayoutParams.MATCH_PARENT } else { 0 }
-        nextButtonParams.weight = if (isLastPage) 0f else 1f
-        nextButtonParams.marginEnd = if (isLastPage) { 0 } else { resources.getDimensionPixelSize(R.dimen.dimen_16) }
-        binding.nextButton.layoutParams = nextButtonParams
-
-        val (titleResId, descriptionResId) = when (position) {
-            0 -> R.string.onboarding_title_one to R.string.onboarding_description_one
-            1 -> R.string.onboarding_title_two to R.string.onboarding_description_two
-            else -> R.string.onboarding_title_three to R.string.onboarding_description_three
-        }
-
-        binding.appTitle.setText(titleResId)
-        binding.appDesc.setText(descriptionResId)
     }
 
     private fun setupNavigationButtons() {
         binding.nextButton.setOnClickListener {
             val currentItem = binding.onboardingViewPager.currentItem
-            val lastItem = OnBoardingAdapter.PAGE_COUNT - 1
-
-            if (currentItem < lastItem) {
+            if (currentItem < OnboardingPageItems.pages.lastIndex) {
                 binding.onboardingViewPager.currentItem = currentItem + 1
             } else {
                 completeOnboarding()
@@ -91,23 +76,30 @@ class OnboardingPage : AppCompatActivity() {
 
     private fun completeOnboarding() {
         if (isCompletingOnboarding) return
-
-        isCompletingOnboarding = true
-        binding.nextButton.isEnabled = false
-        binding.skipButton.isEnabled = false
+        setCompletingState(true)
 
         lifecycleScope.launch {
             try {
                 onboardingPreferences.markOnboardingCompleted()
-                startActivity(Intent(this@OnboardingPage, SigningPage::class.java))
-                finish()
-            } catch (_: IOException) {
-                isCompletingOnboarding = false
-                binding.nextButton.isEnabled = true
-                binding.skipButton.isEnabled = true
-                Toast.makeText(this@OnboardingPage, getString(R.string.onboarding_save_error), Toast.LENGTH_LONG).show()
+                navigateToSigningPage()
+            } catch (_: Exception) {
+                ensureActive()
+                setCompletingState(false)
+                Toast.makeText(this@OnboardingPage, getString(R.string.onboarding_save_error), Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun navigateToSigningPage() {
+        val intent = Intent(this, SigningPage::class.java)
+        startActivity(intent)
+        finish()
+    }
+
+    private fun setCompletingState(completing: Boolean) {
+        isCompletingOnboarding = completing
+        binding.nextButton.isEnabled = !completing
+        binding.skipButton.isEnabled = !completing
     }
 
     override fun onDestroy() {

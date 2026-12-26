@@ -12,7 +12,7 @@ class OnboardingPreferences(context: Context) {
     private val dataStore = context.applicationContext.inTimeDataStore
 
     private companion object {
-        val ONBOARDING_COMPLETED_KEY = booleanPreferencesKey("OnboardingCompleted")
+        val ONBOARDING_COMPLETED_KEY = booleanPreferencesKey("OnboardingCompletedKey")
     }
 
     val isOnboardingCompleted: Flow<Boolean> = dataStore.data.map { preferences ->
@@ -20,10 +20,10 @@ class OnboardingPreferences(context: Context) {
     }
 
     suspend fun markOnboardingCompleted() {
-        dataStore.edit { preferences -> preferences[ONBOARDING_COMPLETED_KEY] = true }
+        setOnboardingCompleted(true)
     }
 
-    suspend fun resetOnboarding() {
-        dataStore.edit { preferences -> preferences[ONBOARDING_COMPLETED_KEY] = false }
+    private suspend fun setOnboardingCompleted(completed: Boolean) {
+        dataStore.edit { preferences -> preferences[ONBOARDING_COMPLETED_KEY] = completed }
     }
 }

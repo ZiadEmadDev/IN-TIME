@@ -26,8 +26,4 @@ class OnBoardingAdapter(
     }
 
     override fun getItemCount(): Int = imageResources.size
-
-    companion object {
-        const val PAGE_COUNT = 3
-    }
 }

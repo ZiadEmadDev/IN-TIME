@@ -18,7 +18,7 @@
         android:theme="@style/Theme.InTime"
         tools:targetApi="31">
         <activity
-            android:name=".ui.startup_screen.StartupScreen"
+            android:name=".ui.startup.StartupScreen"
             android:exported="true"
             android:theme="@style/Theme.InTime.StartupScreen">
             <intent-filter>
