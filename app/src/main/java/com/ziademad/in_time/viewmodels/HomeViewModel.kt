@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.network.InTimeApi
-import com.ziademad.in_time.network.auth.SessionManager
+import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenRequest
 import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenResponse
 import com.ziademad.in_time.network.auth.sign_out.SignOutRequest
@@ -24,7 +24,7 @@ class HomeViewModel(context: Context) : ViewModel() {
         private const val IMAGES_URL = "https://intime-9hga.onrender.com/api/v1/images/"
     }
 
-    private val sessionManager = SessionManager(context)
+    private val sessionManager = SessionManager(context.applicationContext)
     private val profileManager = ProfileManager(context)
 
     private val _refreshTokenMessage = MutableLiveData<String>()
@@ -33,7 +33,7 @@ class HomeViewModel(context: Context) : ViewModel() {
     fun refreshToken() {
 
         viewModelScope.launch {
-            val request = RefreshTokenRequest(sessionManager.fetchRefreshToken().toString())
+            val request = RefreshTokenRequest(sessionManager.getRefreshToken().toString())
 
             try {
                 val response = InTimeApi.retrofitService.refreshToken(request)
@@ -63,7 +63,7 @@ class HomeViewModel(context: Context) : ViewModel() {
 
         viewModelScope.launch {
             val response =
-                InTimeApi.retrofitService.fetchUser("Bearer ${sessionManager.fetchAccessToken()}")
+                InTimeApi.retrofitService.fetchUser("Bearer ${sessionManager.getAccessToken()}")
 
             try {
                 if (response.isSuccessful) {
@@ -94,9 +94,8 @@ class HomeViewModel(context: Context) : ViewModel() {
     val logOutMessage get() = _signOutMessage
 
     fun logOut() {
-        val request = SignOutRequest(sessionManager.fetchRefreshToken().toString())
-
         viewModelScope.launch {
+            val request = SignOutRequest(sessionManager.getRefreshToken().orEmpty())
             try {
                 val response = InTimeApi.retrofitService.signOut(request)
                 if (response.isSuccessful) {
@@ -107,8 +106,7 @@ class HomeViewModel(context: Context) : ViewModel() {
             } catch (e: Exception) {
                 _signOutMessage.value = FAILED_CONNECT
             }
-            sessionManager.clearAccessToken()
-            sessionManager.clearRefreshToken()
+            sessionManager.clearTokens()
             profileManager.clearProfile()
         }
     }
@@ -138,7 +136,7 @@ class HomeViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.getTwoTasks(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                    "Bearer ${sessionManager.getAccessToken().toString()}",
                     -1, false, completed = false, sortBy = "createdAt"
                 )
                 if (response.isSuccessful) {
@@ -158,7 +156,7 @@ class HomeViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.joinProject(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", projectId, otp
                 )
                 if (response.isSuccessful) {
@@ -180,7 +178,7 @@ class HomeViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.searchTasks(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", taskName
                 )
                 if (response.isSuccessful) {
@@ -199,7 +197,7 @@ class HomeViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.getNotifications(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }"
                 )
                 if (response.isSuccessful) {
