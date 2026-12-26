@@ -15,14 +15,14 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            >
+            android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
+                android:paddingHorizontal="@dimen/page_padding_24"
                 android:paddingVertical="@dimen/dimen_24">
 
                 <ImageView
@@ -198,8 +198,6 @@
                 </LinearLayout>
 
             </LinearLayout>
-
-                    </LinearLayout>
 
                     <FrameLayout
                 android:layout_width="match_parent"
