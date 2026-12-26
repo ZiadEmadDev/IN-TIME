@@ -1,27 +1,25 @@
-package com.ziademad.in_time.ui.on_boarding
+package com.ziademad.in_time.ui.onboarding
 
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.widget.ViewPager2
 import com.ziademad.in_time.R
+import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.databinding.ActivityOnBoardingPageBinding
 import com.ziademad.in_time.ui.auth.SigningPage
-import com.ziademad.in_time.viewmodels.OnboardingViewModel
 import kotlinx.coroutines.launch
+import java.io.IOException
 
-class OnBoardingPage : AppCompatActivity() {
+class OnboardingPage : AppCompatActivity() {
 
     private lateinit var binding: ActivityOnBoardingPageBinding
-    private val onboardingViewModel: OnboardingViewModel by viewModels()
+    private val onboardingPreferences by lazy { OnboardingPreferences(applicationContext) }
 
-    private var hasNavigatedToSigningPage = false
+    private var isCompletingOnboarding = false
 
     private val pageChangeCallback = object : ViewPager2.OnPageChangeCallback() {
         override fun onPageSelected(position: Int) {
@@ -35,55 +33,33 @@ class OnBoardingPage : AppCompatActivity() {
         binding = ActivityOnBoardingPageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setupStatusBar()
         setupViewPager()
         setupNavigationButtons()
-        observeOnboardingCompletion()
-    }
-
-    @Suppress("DEPRECATION")
-    private fun setupStatusBar() {
-        window.statusBarColor = getColor(R.color.color_onboarding_background)
     }
 
     private fun setupViewPager() {
-        binding.onBoardingViewPager.adapter = OnBoardingAdapter(
+        binding.onboardingViewPager.adapter = OnBoardingAdapter(
             listOf(
                 R.drawable.asset_onboarding_1,
                 R.drawable.asset_onboarding_2,
                 R.drawable.asset_onboarding_3
             )
         )
-        binding.onBoardingViewPager.registerOnPageChangeCallback(pageChangeCallback)
-        updatePageContent(binding.onBoardingViewPager.currentItem)
+        binding.onboardingViewPager.registerOnPageChangeCallback(pageChangeCallback)
+        updatePageContent(binding.onboardingViewPager.currentItem)
+        binding.onboardingDotsIndicator.attachTo(binding.onboardingViewPager)
     }
 
     private fun updatePageContent(position: Int) {
         val isLastPage = position == OnBoardingAdapter.PAGE_COUNT - 1
 
-        binding.pageCounter.text = getString(
-            R.string.onboarding_page_counter,
-            position + 1,
-            OnBoardingAdapter.PAGE_COUNT
-        )
-        binding.nextButton.setText(
-            if (isLastPage) R.string.get_started else R.string.next
-        )
+        binding.nextButton.setText(if (isLastPage) R.string.get_started else R.string.next)
         binding.skipButton.visibility = if (isLastPage) View.GONE else View.VISIBLE
 
-        val nextButtonParams =
-            binding.nextButton.layoutParams as android.widget.LinearLayout.LayoutParams
-        nextButtonParams.width = if (isLastPage) {
-            android.view.ViewGroup.LayoutParams.MATCH_PARENT
-        } else {
-            0
-        }
+        val nextButtonParams = binding.nextButton.layoutParams as android.widget.LinearLayout.LayoutParams
+        nextButtonParams.width = if (isLastPage) { android.view.ViewGroup.LayoutParams.MATCH_PARENT } else { 0 }
         nextButtonParams.weight = if (isLastPage) 0f else 1f
-        nextButtonParams.marginEnd = if (isLastPage) {
-            0
-        } else {
-            resources.getDimensionPixelSize(R.dimen.dimen_16)
-        }
+        nextButtonParams.marginEnd = if (isLastPage) { 0 } else { resources.getDimensionPixelSize(R.dimen.dimen_16) }
         binding.nextButton.layoutParams = nextButtonParams
 
         val (titleResId, descriptionResId) = when (position) {
@@ -98,69 +74,44 @@ class OnBoardingPage : AppCompatActivity() {
 
     private fun setupNavigationButtons() {
         binding.nextButton.setOnClickListener {
-            val currentItem = binding.onBoardingViewPager.currentItem
+            val currentItem = binding.onboardingViewPager.currentItem
             val lastItem = OnBoardingAdapter.PAGE_COUNT - 1
 
             if (currentItem < lastItem) {
-                binding.onBoardingViewPager.currentItem = currentItem + 1
+                binding.onboardingViewPager.currentItem = currentItem + 1
             } else {
-                onboardingViewModel.completeOnboarding()
+                completeOnboarding()
             }
         }
 
         binding.skipButton.setOnClickListener {
-            onboardingViewModel.completeOnboarding()
+            completeOnboarding()
         }
     }
 
-    private fun observeOnboardingCompletion() {
+    private fun completeOnboarding() {
+        if (isCompletingOnboarding) return
+
+        isCompletingOnboarding = true
+        binding.nextButton.isEnabled = false
+        binding.skipButton.isEnabled = false
+
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                onboardingViewModel.completionState.collect { state ->
-                    when (state) {
-                        OnboardingViewModel.CompletionState.IDLE -> {
-                            setNavigationButtonsEnabled(true)
-                        }
-
-                        OnboardingViewModel.CompletionState.SAVING -> {
-                            setNavigationButtonsEnabled(false)
-                        }
-
-                        OnboardingViewModel.CompletionState.COMPLETED -> {
-                            setNavigationButtonsEnabled(false)
-                            navigateToSigningPage()
-                        }
-
-                        OnboardingViewModel.CompletionState.ERROR -> {
-                            setNavigationButtonsEnabled(true)
-                            Toast.makeText(
-                                this@OnBoardingPage,
-                                getString(R.string.onboarding_save_error),
-                                Toast.LENGTH_LONG
-                            ).show()
-                            onboardingViewModel.acknowledgeError()
-                        }
-                    }
-                }
+            try {
+                onboardingPreferences.markOnboardingCompleted()
+                startActivity(Intent(this@OnboardingPage, SigningPage::class.java))
+                finish()
+            } catch (_: IOException) {
+                isCompletingOnboarding = false
+                binding.nextButton.isEnabled = true
+                binding.skipButton.isEnabled = true
+                Toast.makeText(this@OnboardingPage, getString(R.string.onboarding_save_error), Toast.LENGTH_LONG).show()
             }
         }
     }
 
-    private fun setNavigationButtonsEnabled(isEnabled: Boolean) {
-        binding.nextButton.isEnabled = isEnabled
-        binding.skipButton.isEnabled = isEnabled
-    }
-
-    private fun navigateToSigningPage() {
-        if (hasNavigatedToSigningPage) return
-
-        hasNavigatedToSigningPage = true
-        startActivity(Intent(this, SigningPage::class.java))
-        finish()
-    }
-
     override fun onDestroy() {
-        binding.onBoardingViewPager.unregisterOnPageChangeCallback(pageChangeCallback)
+        binding.onboardingViewPager.unregisterOnPageChangeCallback(pageChangeCallback)
         super.onDestroy()
     }
 }

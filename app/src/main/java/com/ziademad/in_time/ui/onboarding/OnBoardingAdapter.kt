@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.on_boarding
+package com.ziademad.in_time.ui.onboarding
 
 import android.view.LayoutInflater
 import android.view.View
@@ -11,25 +11,21 @@ class OnBoardingAdapter(
     private val imageResources: List<Int>
 ) : RecyclerView.Adapter<OnBoardingAdapter.OnBoardingViewHolder>() {
 
+    class OnBoardingViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val image: ImageView = itemView.findViewById(R.id.onboardingImage)
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OnBoardingViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_onboarding_page, parent, false)
-        return OnBoardingViewHolder(view)
+        return OnBoardingViewHolder(
+            LayoutInflater.from(parent.context).inflate(R.layout.item_onboarding_page, parent, false)
+        )
     }
 
     override fun onBindViewHolder(holder: OnBoardingViewHolder, position: Int) {
-        holder.bind(imageResources[position])
+        holder.image.setImageResource(imageResources[position])
     }
 
     override fun getItemCount(): Int = imageResources.size
-
-    class OnBoardingViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val image: ImageView = itemView.findViewById(R.id.onboardingImage)
-
-        fun bind(imageResource: Int) {
-            image.setImageResource(imageResource)
-        }
-    }
 
     companion object {
         const val PAGE_COUNT = 3

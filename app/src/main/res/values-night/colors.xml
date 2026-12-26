@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!--    Onboarding Card View (Night)    -->
+
+    <color name="color_background_onboarding_page">#0B101B</color>
+    <color name="color_background_onboarding_card">#141C2E</color>
+    <color name="color_outline_onboarding_card">#25324D</color>
+
+    <!--    Buttons (Night)    -->
+    <color name="color_button_primary">#6B7EFF</color>
+    <color name="color_button_on_primary">#0B101B</color>
+
+    <color name="color_button_secondary">#1A243A</color>
+    <color name="color_button_on_secondary">#9AA8FF</color>
+    <color name="color_button_out_secondary">#2B3A5A</color>
+
     <!--    Brand       -->
     <color name="color_primary">#5468E7</color>
     <color name="color_on_primary">#585A66</color>

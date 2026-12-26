@@ -27,7 +27,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.on_boarding.OnBoardingPage"
+            android:name=".ui.onboarding.OnboardingPage"
             android:exported="false" />
         <activity
             android:name=".ui.auth.SigningPage"

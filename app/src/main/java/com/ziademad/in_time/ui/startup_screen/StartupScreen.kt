@@ -14,7 +14,7 @@ import com.ziademad.in_time.domain.usecase.startup.DetermineStartDestinationUseC
 import com.ziademad.in_time.domain.usecase.startup.StartDestination
 import com.ziademad.in_time.ui.auth.SigningPage
 import com.ziademad.in_time.ui.home.HomePage
-import com.ziademad.in_time.ui.on_boarding.OnBoardingPage
+import com.ziademad.in_time.ui.onboarding.OnboardingPage
 import kotlinx.coroutines.launch
 import java.io.IOException
 
@@ -40,7 +40,7 @@ class StartupScreen : AppCompatActivity() {
                 val destination = determineStartDestination()
 
                 when (destination) {
-                    StartDestination.ONBOARDING -> navigateTo(OnBoardingPage::class.java)
+                    StartDestination.ONBOARDING -> navigateTo(OnboardingPage::class.java)
                     StartDestination.SINGING -> navigateTo(SigningPage::class.java)
                     StartDestination.HOME -> navigateTo(HomePage::class.java)
                 }
