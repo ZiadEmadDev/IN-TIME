@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.network.InTimeApi
-import com.ziademad.in_time.network.auth.SessionManager
+import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.network.tasks.Tag
 import com.ziademad.in_time.network.tasks.Task
 import com.ziademad.in_time.network.tasks.create_task.CreateTaskResponse
@@ -98,7 +98,7 @@ class TaskViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.createTask(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                    "Bearer ${sessionManager.getAccessToken().toString()}",
                     myName,
                     myDescription,
                     myPriority,
@@ -128,7 +128,7 @@ class TaskViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.getAllTag(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }"
                 )
                 if (response.isSuccessful) {
@@ -148,7 +148,7 @@ class TaskViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.getTasks(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", 1, false
                 )
                 if (response.isSuccessful) {
@@ -168,7 +168,7 @@ class TaskViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.getTask(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", taskId
                 )
                 if (response.isSuccessful) {
@@ -188,7 +188,7 @@ class TaskViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.deleteTask(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", taskId
                 )
                 if (response.isSuccessful) {
@@ -238,7 +238,7 @@ class TaskViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.updateTask(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                    "Bearer ${sessionManager.getAccessToken().toString()}",
                     id,
                     myName,
                     myDescription,
@@ -293,7 +293,7 @@ class TaskViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.updateTask(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}", id,
+                    "Bearer ${sessionManager.getAccessToken().toString()}", id,
                     myDescription, myPriority, myTaskCoverFile, stepParts, tagName, tagColor
                 )
                 if (response.isSuccessful) {
@@ -315,7 +315,7 @@ class TaskViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.removeTaskCover(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", taskId
                 )
                 if (response.isSuccessful) {
@@ -334,7 +334,7 @@ class TaskViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.completeTask(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", taskId
                 )
                 if (response.isSuccessful) {
@@ -362,7 +362,7 @@ class TaskViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.updateSteps(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                    "Bearer ${sessionManager.getAccessToken().toString()}",
                     taskId,
                     stepNameParts,
                     stepCompletedParts
@@ -383,7 +383,7 @@ class TaskViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.getAllTag(
-                    "Bearer ${sessionManager.fetchAccessToken()}"
+                    "Bearer ${sessionManager.getAccessToken()}"
                 )
 
                 if (response.isSuccessful) {

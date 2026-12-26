@@ -3,6 +3,8 @@ package com.ziademad.in_time.ui.auth
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.viewModels
+import com.ziademad.in_time.di.AuthViewModelFactory
 import androidx.core.view.isVisible
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.ActivityChangePasswordBinding
@@ -12,7 +14,7 @@ import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class ChangePasswordPage : AppCompatActivity() {
     private lateinit var binding: ActivityChangePasswordBinding
-    private val viewModel by lazy { AuthViewModel(this) }
+    private val viewModel: AuthViewModel by viewModels { AuthViewModelFactory(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

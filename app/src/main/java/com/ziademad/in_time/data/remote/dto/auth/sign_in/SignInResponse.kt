@@ -13,6 +13,7 @@ data class SignInResponseDto(
 
 fun SignInResponseDto.toDomain(): AuthSession? {
     if (!success || accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) return null
+
     return AuthSession(
         email = email.orEmpty(),
         accessToken = accessToken,

@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.network.InTimeApi
-import com.ziademad.in_time.network.auth.SessionManager
+import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.network.project.Project
 import com.ziademad.in_time.network.project.create_project.CreateProjectResponse
 import com.ziademad.in_time.network.project.project_members.MemberRecord
@@ -90,7 +90,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.createProject(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                    "Bearer ${sessionManager.getAccessToken().toString()}",
                     myName, myProjectCoverFile
                 )
                 if (response.isSuccessful) {
@@ -112,7 +112,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.getProjects(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", role
                 )
                 if (response.isSuccessful) {
@@ -132,7 +132,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.getProject(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", projectId
                 )
                 if (response.isSuccessful) {
@@ -161,7 +161,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.editProject(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                    "Bearer ${sessionManager.getAccessToken().toString()}",
                     projectId, myName, myProjectCoverFile
                 )
                 if (response.isSuccessful) {
@@ -180,7 +180,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.removeProjectCover(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", projectId
                 )
                 if (response.isSuccessful) {
@@ -199,7 +199,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.shareProject(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", projectId
                 )
                 if (response.isSuccessful) {
@@ -219,7 +219,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.getProjectMembers(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", projectId
                 )
                 if (response.isSuccessful) {
@@ -238,7 +238,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.removeProjectMember(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                    "Bearer ${sessionManager.getAccessToken().toString()}",
                     projectId, memberId
                 )
                 if (response.isSuccessful) {
@@ -257,7 +257,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.deleteProject(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", projectId
                 )
                 if (response.isSuccessful) {
@@ -288,7 +288,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
                 val myEndAt = endAt.toRequestBody("text/plain".toMediaTypeOrNull())
 
                 val response = InTimeApi.retrofitService.createProjectTask(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}", projectId, memberId,
+                    "Bearer ${sessionManager.getAccessToken().toString()}", projectId, memberId,
                     myName, myDescription, myStartAt, myEndAt
                 )
                 if (response.isSuccessful) {
@@ -310,7 +310,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
             try {
                 val response = InTimeApi.retrofitService.getProjectTasks(
                     "Bearer ${
-                        sessionManager.fetchAccessToken().toString()
+                        sessionManager.getAccessToken().toString()
                     }", projectId
                 )
                 if (response.isSuccessful) {
@@ -342,7 +342,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
                 val myEndAt = endAt.toRequestBody("text/plain".toMediaTypeOrNull())
 
                 val response = InTimeApi.retrofitService.editProjectTaskAdmin(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}", projectId, taskId,
+                    "Bearer ${sessionManager.getAccessToken().toString()}", projectId, taskId,
                     myName, myDescription, myStartAt, myEndAt
                 )
                 if (response.isSuccessful) {
@@ -363,7 +363,7 @@ class ProjectViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = InTimeApi.retrofitService.deleteProjectTask(
-                    "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                    "Bearer ${sessionManager.getAccessToken().toString()}",
                     projectId, taskId
                 )
                 if (response.isSuccessful) {

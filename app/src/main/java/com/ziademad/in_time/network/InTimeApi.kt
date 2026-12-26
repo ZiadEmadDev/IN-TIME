@@ -1,6 +1,7 @@
 package com.ziademad.in_time.network
 
 import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInRequestDto
+import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInResponseDto
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountRequest
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountResponse
 import com.ziademad.in_time.network.auth.check_email.CheckEmailRequest
@@ -125,7 +126,7 @@ interface InTimeApiServices {
 //  Auth
 
     @POST(SIGNIN_URL)
-    suspend fun signIn(@Body request: SignInRequestDto): Response<SignInRequestDto>
+    suspend fun signIn(@Body request: SignInRequestDto): Response<SignInResponseDto>
 
     @POST(SIGNUP_URL)
     suspend fun signUp(@Body request: SignUpRequest): Response<SignUpResponse>

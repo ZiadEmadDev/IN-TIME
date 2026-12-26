@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.network.InTimeApi
-import com.ziademad.in_time.network.auth.SessionManager
+import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.network.profile.ProfileManager
 import com.ziademad.in_time.network.profile.edit_profile.EditProfileResponse
 import com.ziademad.in_time.network.profile.rank.RankedUser
@@ -41,7 +41,7 @@ class ProfileViewModel(context: Context) : ViewModel() {
 
         viewModelScope.launch {
             val response =
-                InTimeApi.retrofitService.fetchUserRank("Bearer ${sessionManager.fetchAccessToken()}")
+                InTimeApi.retrofitService.fetchUserRank("Bearer ${sessionManager.getAccessToken()}")
 
             try {
                 if (response.isSuccessful) {
@@ -66,14 +66,13 @@ class ProfileViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             val response = InTimeApi.retrofitService.deleteAccount(
                 "Bearer ${
-                    sessionManager.fetchAccessToken().toString()
+                    sessionManager.getAccessToken().toString()
                 }"
             )
 
             try {
                 if (response.isSuccessful) {
-                    sessionManager.clearAccessToken()
-                    sessionManager.clearRefreshToken()
+                    sessionManager.clearTokens()
                     profileManager.clearProfile()
                     _deleteAccountMessage.value = response.body()?.success.toString()
                 } else {
@@ -102,7 +101,7 @@ class ProfileViewModel(context: Context) : ViewModel() {
 
         viewModelScope.launch {
             val response = InTimeApi.retrofitService.editProfile(
-                "Bearer ${sessionManager.fetchAccessToken().toString()}",
+                "Bearer ${sessionManager.getAccessToken().toString()}",
                 myName,
                 myTitle,
                 myPhone,
@@ -130,7 +129,7 @@ class ProfileViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             val response = InTimeApi.retrofitService.removeAvatar(
                 "Bearer ${
-                    sessionManager.fetchAccessToken().toString()
+                    sessionManager.getAccessToken().toString()
                 }"
             )
 
@@ -153,7 +152,7 @@ class ProfileViewModel(context: Context) : ViewModel() {
 
         viewModelScope.launch {
             val response =
-                InTimeApi.retrofitService.fetchUser("Bearer ${sessionManager.fetchAccessToken()}")
+                InTimeApi.retrofitService.fetchUser("Bearer ${sessionManager.getAccessToken()}")
 
             try {
                 if (response.isSuccessful) {
