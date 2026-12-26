@@ -8,10 +8,10 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.ziademad.in_time.di.AuthViewModelFactory
 import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentSignUpBinding
+import com.ziademad.in_time.di.AuthViewModelFactory
 import com.ziademad.in_time.ui.auth.utils.AsteriskPasswordTransformation
 import com.ziademad.in_time.ui.auth.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
@@ -34,6 +34,7 @@ class SignUpFragment : Fragment() {
 
         signInButton()
         signUpButton()
+        observeSignUpState()
 
         binding.passwordEditText.transformationMethod = AsteriskPasswordTransformation()
         binding.confirmPasswordEditText.transformationMethod = AsteriskPasswordTransformation()
@@ -60,24 +61,17 @@ class SignUpFragment : Fragment() {
             }
 
             viewModel.signUp(name, email, phone, password)
-
-            waitingForResponse()
         }
     }
 
+    private fun observeSignUpState() {
+        viewModel.signUpState.observe(viewLifecycleOwner) { state ->
 
-    private fun waitingForResponse() {
-        viewModel.message.observe(viewLifecycleOwner) { message ->
-
-            setLoading(false)
-
-            when (message) {
-                "this email already exists" -> {
-                    binding.emailTextInputLayout.error =
-                        getString(R.string.this_email_already_exists)
-                }
-
-                "check your mail to activate your account" -> {
+            when (state) {
+                SignUpUiState.Idle -> Unit
+                SignUpUiState.Loading -> setLoading(true)
+                is SignUpUiState.Success -> {
+                    setLoading(false)
                     val email = binding.emailEditText.text.toString().trim()
                     findNavController().navigate(
                         SignUpFragmentDirections.actionSignUpFragmentToAccountActivationFragment(
@@ -86,9 +80,12 @@ class SignUpFragment : Fragment() {
                     )
                 }
 
-                else -> {
-                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                is SignUpUiState.Error -> {
+                    binding.emailTextInputLayout.error =
+                        getString(R.string.this_email_already_exists)
                 }
+
+                else -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
             }
         }
     }

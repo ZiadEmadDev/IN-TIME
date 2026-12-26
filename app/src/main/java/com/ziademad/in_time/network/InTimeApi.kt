@@ -14,8 +14,8 @@ import com.ziademad.in_time.network.auth.reset_password.ResetPasswordRequest
 import com.ziademad.in_time.network.auth.reset_password.ResetPasswordResponse
 import com.ziademad.in_time.network.auth.sign_out.SignOutRequest
 import com.ziademad.in_time.network.auth.sign_out.SignOutResponse
-import com.ziademad.in_time.network.auth.sign_up.SignUpRequest
-import com.ziademad.in_time.network.auth.sign_up.SignUpResponse
+import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpRequestDto
+import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpResponseDto
 import com.ziademad.in_time.network.notification.NotificationResponse
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordResponse
@@ -129,7 +129,7 @@ interface InTimeApiServices {
     suspend fun signIn(@Body request: SignInRequestDto): Response<SignInResponseDto>
 
     @POST(SIGNUP_URL)
-    suspend fun signUp(@Body request: SignUpRequest): Response<SignUpResponse>
+    suspend fun signUp(@Body request: SignUpRequestDto): Response<SignUpResponseDto>
 
     @POST(ACTIVATE_ACCOUNT_URL)
     suspend fun activateAccount(

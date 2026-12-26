@@ -7,8 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.domain.use_case.auth.SignInUseCase
+import com.ziademad.in_time.domain.use_case.auth.SignUpUseCase
 import com.ziademad.in_time.network.InTimeApi
-import com.ziademad.in_time.ui.auth.SignInUiState
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountRequest
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountResponse
 import com.ziademad.in_time.network.auth.check_email.CheckEmailRequest
@@ -17,14 +17,15 @@ import com.ziademad.in_time.network.auth.resend_activation_code.ResendActivation
 import com.ziademad.in_time.network.auth.resend_activation_code.ResendActivationCodeResponse
 import com.ziademad.in_time.network.auth.reset_password.ResetPasswordRequest
 import com.ziademad.in_time.network.auth.reset_password.ResetPasswordResponse
-import com.ziademad.in_time.network.auth.sign_up.SignUpRequest
-import com.ziademad.in_time.network.auth.sign_up.SignUpResponse
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordResponse
+import com.ziademad.in_time.ui.auth.SignInUiState
+import com.ziademad.in_time.ui.auth.SignUpUiState
 import kotlinx.coroutines.launch
 
 class AuthViewModel(
     private val signInUseCase: SignInUseCase,
+    private val signUpUseCase: SignUpUseCase,
     private val sessionManager: SessionManager
 ) : ViewModel() {
 
@@ -49,28 +50,25 @@ class AuthViewModel(
         }
     }
 
-    private val _message = MutableLiveData<String>()
-    val message get() = _message
+    private val _signUpState = MutableLiveData<SignUpUiState>(SignUpUiState.Idle)
+    val signUpState: LiveData<SignUpUiState> = _signUpState
 
     fun signUp(name: String, email: String, phone: String, password: String) {
-        val request = SignUpRequest(name = name, email = email, phone = phone, password = password)
+        _signUpState.value = SignUpUiState.Loading
 
         viewModelScope.launch {
-            try {
-                val response = InTimeApi.retrofitService.signUp(request)
-                if (response.isSuccessful) {
-                    _message.value = response.body()?.message.toString()
-                } else {
-                    val errorResponse = response.errorBody()?.string()
-                    val errorSignUpResponse =
-                        Gson().fromJson(errorResponse, SignUpResponse::class.java)
-                    _message.value = errorSignUpResponse?.message.toString()
+            signUpUseCase(name, email, phone, password)
+                .onSuccess { message ->
+                    _signUpState.value = SignUpUiState.Success(message)
                 }
-            } catch (e: Exception) {
-                _message.value = FAILED_CONNECT
-            }
+                .onFailure { error ->
+                    _signUpState.value = SignUpUiState.Error(error.message ?: FAILED_CONNECT)
+                }
         }
     }
+
+    private val _message = MutableLiveData<String>()
+    val message get() = _message
 
     fun activateAccount(code: String, email: String) {
         val request = ActivateAccountRequest(email = email)

@@ -9,15 +9,14 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.ziademad.in_time.di.AuthViewModelFactory
 import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentSignInBinding
+import com.ziademad.in_time.di.AuthViewModelFactory
 import com.ziademad.in_time.ui.auth.utils.AsteriskPasswordTransformation
 import com.ziademad.in_time.ui.auth.utils.AuthValidator
 import com.ziademad.in_time.ui.home.HomePage
 import com.ziademad.in_time.viewmodels.AuthViewModel
-import com.ziademad.in_time.ui.auth.SignInUiState
 
 class SignInFragment : Fragment() {
     private var _binding: FragmentSignInBinding? = null
@@ -82,23 +81,32 @@ class SignInFragment : Fragment() {
                     setLoading(false)
                     goToHomeActivity()
                 }
+
                 is SignInUiState.Error -> {
                     setLoading(false)
                     when (state.message) {
                         "user not registered" -> {
-                            binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
+                            binding.emailTextInputLayout.error =
+                                getString(R.string.email_not_registered)
                         }
+
                         "wrong password" -> {
-                            binding.passwordTextInputLayout.error = getString(R.string.wrong_password)
+                            binding.passwordTextInputLayout.error =
+                                getString(R.string.wrong_password)
                         }
+
                         "you have to activate your account first" -> {
                             val email = binding.emailEditText.text.toString().trim()
                             viewModel.resendActivationCode(email)
                             findNavController().navigate(
-                                SignInFragmentDirections.actionSignInFragmentToAccountActivationFragment(email)
+                                SignInFragmentDirections.actionSignInFragmentToAccountActivationFragment(
+                                    email
+                                )
                             )
                         }
-                        else -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
+
+                        else -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT)
+                            .show()
                     }
                 }
             }

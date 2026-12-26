@@ -12,8 +12,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
 import com.ziademad.in_time.R
+import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.databinding.ActivityProfileBinding
-import com.ziademad.in_time.network.auth.SessionManager
 import com.ziademad.in_time.ui.auth.SigningPage
 import com.ziademad.in_time.viewmodels.ProfileViewModel
 
@@ -105,7 +105,7 @@ class ProfilePage : AppCompatActivity() {
             dialog.dismiss()
 
             if (message == "true") {
-                sessionManager.logout()
+//                sessionManager.clearTokens()
                 val intent = Intent(this, SigningPage::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
                 startActivity(intent)

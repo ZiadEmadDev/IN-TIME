@@ -2,8 +2,8 @@ package com.ziademad.in_time.ui.chat
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.databinding.ActivityChatPageBinding
-import com.ziademad.in_time.network.auth.SessionManager
 import com.ziademad.in_time.network.profile.ProfileManager
 import com.ziademad.in_time.network.project.Project
 import com.ziademad.in_time.network.socket.ChatMessage
@@ -36,10 +36,10 @@ class ChatPage : AppCompatActivity() {
         adapter = ChatAdapter(this, profileManager.getProfileName())
         binding.chatListView.adapter = adapter
 
-        socketManager = SocketManager(
-            sessionManager.fetchAccessToken()!!, project.id, profileManager.getProfileName(),
-            profileManager.getProfileAvatar(), adapter, membersName, membersImage, membersIds
-        )
+//        socketManager = SocketManager(
+//            sessionManager.getAccessToken()!!, project.id, profileManager.getProfileName(),
+//            profileManager.getProfileAvatar(), adapter, membersName, membersImage, membersIds
+//        )
         socketManager.connect()
 
         binding.sendButton.setOnClickListener {
