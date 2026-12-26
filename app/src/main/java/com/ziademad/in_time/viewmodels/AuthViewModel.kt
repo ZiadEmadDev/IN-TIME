@@ -1,12 +1,12 @@
 package com.ziademad.in_time.viewmodels
 
-import android.content.Context
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.data.local.session.SessionManager
-import com.ziademad.in_time.network.InTimeApi
+import com.ziademad.in_time.domain.use_case.auth.SignInUseCase
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountRequest
 import com.ziademad.in_time.network.auth.activate_account.ActivateAccountResponse
 import com.ziademad.in_time.network.auth.check_email.CheckEmailRequest
@@ -15,38 +15,34 @@ import com.ziademad.in_time.network.auth.resend_activation_code.ResendActivation
 import com.ziademad.in_time.network.auth.resend_activation_code.ResendActivationCodeResponse
 import com.ziademad.in_time.network.auth.reset_password.ResetPasswordRequest
 import com.ziademad.in_time.network.auth.reset_password.ResetPasswordResponse
-import com.ziademad.in_time.network.auth.sign_in.SignInRequest
-import com.ziademad.in_time.network.auth.sign_in.SignInResponse
 import com.ziademad.in_time.network.auth.sign_up.SignUpRequest
 import com.ziademad.in_time.network.auth.sign_up.SignUpResponse
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordResponse
 import kotlinx.coroutines.launch
 
-class AuthViewModel(context: Context) : ViewModel() {
+class AuthViewModel(
+    private val signInUseCase: SignInUseCase,
+    private val sessionManager: SessionManager
+) : ViewModel() {
 
     companion object {
         private const val FAILED_CONNECT = "Failed Connect, Try Again"
     }
 
-    private val sessionManager = SessionManager(context)
-
-    private val _signInMessage = MutableLiveData<String>()
-    val signInMessage get() = _signInMessage
-
-    private val _signInState = MutableLiveData<UiState<AuthSession>>()
-    val signInState: LiveData<UiState<AuthSession>> = _signInState
+    private val _signInState = MutableLiveData<SignInUiState>(SignInUiState.Idle)
+    val signInState: LiveData<SignInUiState> = _signInState
 
     fun signIn(email: String, password: String) {
-        _signInState.value = UiState.Loading
+        _signInState.value = SignInUiState.Loading
 
         viewModelScope.launch {
             signInUseCase(email, password)
                 .onSuccess { session ->
-                    _signInState.value = UiState.Success(session)
+                    _signInState.value = SignInUiState.Success(session)
                 }
                 .onFailure { error ->
-                    _signInState.value = UiState.Error(error.message ?: FAILED_CONNECT)
+                    _signInState.value = SignInUiState.Error(error.message ?: FAILED_CONNECT)
                 }
         }
     }
