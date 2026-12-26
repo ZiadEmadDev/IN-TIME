@@ -34,32 +34,20 @@ class AuthViewModel(context: Context) : ViewModel() {
     private val _signInMessage = MutableLiveData<String>()
     val signInMessage get() = _signInMessage
 
+    private val _signInState = MutableLiveData<UiState<AuthSession>>()
+    val signInState: LiveData<UiState<AuthSession>> = _signInState
+
     fun signIn(email: String, password: String) {
-        val request = SignInRequest(email = email, password = password)
+        _signInState.value = UiState.Loading
 
         viewModelScope.launch {
-            try {
-                val response = InTimeApi.retrofitService.signIn(request)
-                if (response.isSuccessful) {
-                    val signInResponse = response.body()
-                    val accessToken = signInResponse?.accessToken
-                    val refreshToken = signInResponse?.refreshToken
-
-                    if (signInResponse?.success == true && !accessToken.isNullOrBlank() && !refreshToken.isNullOrBlank()) {
-                        sessionManager.saveTokens(accessToken, refreshToken)
-                        _signInMessage.value = signInResponse?.success.toString()
-                    } else {
-                        _signInMessage.value = signInResponse?.message ?: FAILED_CONNECT
-                    }
-                } else {
-                    val errorResponse = response.errorBody()?.string()
-                    val errorSignInResponse =
-                        Gson().fromJson(errorResponse, SignInResponse::class.java)
-                    _signInMessage.value = errorSignInResponse?.message.toString()
+            signInUseCase(email, password)
+                .onSuccess { session ->
+                    _signInState.value = UiState.Success(session)
                 }
-            } catch (e: Exception) {
-                _signInMessage.value = FAILED_CONNECT
-            }
+                .onFailure { error ->
+                    _signInState.value = UiState.Error(error.message ?: FAILED_CONNECT)
+                }
         }
     }
 
