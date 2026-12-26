@@ -96,18 +96,20 @@ class HomeViewModel(context: Context) : ViewModel() {
     fun logOut() {
         viewModelScope.launch {
             val request = SignOutRequest(sessionManager.getRefreshToken().orEmpty())
-            try {
+            val resultMessage = try {
                 val response = InTimeApi.retrofitService.signOut(request)
                 if (response.isSuccessful) {
-                    _signOutMessage.value = response.body()?.success.toString()
+                    response.body()?.success.toString()
                 } else {
-                    _signOutMessage.value = "Sign Out Failed"
+                    "Sign Out Failed"
                 }
             } catch (e: Exception) {
-                _signOutMessage.value = FAILED_CONNECT
+                FAILED_CONNECT
             }
+
             sessionManager.clearTokens()
             profileManager.clearProfile()
+            _signOutMessage.value = resultMessage
         }
     }
 
