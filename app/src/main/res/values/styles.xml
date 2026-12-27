@@ -457,4 +457,12 @@
         <item name="android:visibility">gone</item>
     </style>
 
+
+    <style name="CardView.UxSigning" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/ux_surface</item>
+        <item name="cardCornerRadius">@dimen/ux_card_radius</item>
+        <item name="strokeColor">@color/ux_outline</item>
+        <item name="strokeWidth">@dimen/ux_card_stroke</item>
+        <item name="cardElevation">@dimen/ux_card_elevation</item>
+    </style>
 </resources>
