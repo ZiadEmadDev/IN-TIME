@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- First-entry experience design palette -->
+    <color name="ux_background">#F0EFFC</color>
+    <color name="ux_surface">#FFFFFF</color>
+    <color name="ux_surface_variant">#F0EEFF</color>
+    <color name="ux_text_primary">#423969</color>
+    <color name="ux_text_secondary">#7D7CA2</color>
+    <color name="ux_primary">#6C6EF5</color>
+    <color name="ux_on_primary">#FFFFFF</color>
+    <color name="ux_outline">#E3E5F0</color>
+    <color name="ux_outline_strong">#D6D6D6</color>
+    <color name="ux_progress_inactive">#D6D6D6</color>
+
     <!--    Onboarding Card View    -->
 
     <color name="color_background_onboarding_page">#F5FBFF</color>
