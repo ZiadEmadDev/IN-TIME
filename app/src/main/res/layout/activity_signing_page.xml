@@ -4,22 +4,37 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_primary"
+    android:background="@color/ux_background"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".ui.signing.SigningPage">
 
     <include
         android:id="@+id/signingHeader"
-        layout="@layout/layout_signing_header" />
+        layout="@layout/layout_signing_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragmentContainerView"
-        android:name="androidx.navigation.fragment.NavHostFragment"
+    <com.google.android.material.card.MaterialCardView
+        style="@style/CardView.UxSigning"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginStart="@dimen/ux_page_horizontal_margin"
+        android:layout_marginTop="@dimen/dimen_4"
+        android:layout_marginEnd="@dimen/ux_page_horizontal_margin"
+        android:layout_marginBottom="@dimen/ux_page_vertical_margin"
         android:layout_weight="1"
-        app:defaultNavHost="true"
-        app:navGraph="@navigation/signing_nav" />
+        app:cardUseCompatPadding="false">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/fragmentContainerView"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            app:defaultNavHost="true"
+            app:navGraph="@navigation/signing_nav" />
+
+    </com.google.android.material.card.MaterialCardView>
 
 </LinearLayout>
