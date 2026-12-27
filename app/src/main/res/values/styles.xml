@@ -22,7 +22,7 @@
         <item name="cardBackgroundColor">@color/ux_surface</item>
         <item name="strokeColor">@color/ux_outline</item>
         <item name="strokeWidth">@dimen/ux_card_stroke</item>
-        <item name="elevation">@dimen/ux_card_elevation</item>
+        <item name="cardElevation">@dimen/ux_card_elevation</item>
     </style>
 
     <!--    Onboarding Dots Indicator    -->
