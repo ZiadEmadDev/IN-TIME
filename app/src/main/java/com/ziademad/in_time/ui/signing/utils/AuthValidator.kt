@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.auth.utils
+package com.ziademad.in_time.ui.signing.utils
 
 import android.annotation.SuppressLint
 import android.os.CountDownTimer

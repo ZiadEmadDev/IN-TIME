@@ -4,14 +4,14 @@
     <!--    App Name    -->
 
     <style name="TextView.AppName1.InTime" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_primary</item>
-        <item name="android:textSize">@dimen/text_32</item>
+        <item name="android:textColor">@color/color_text_thirty</item>
+        <item name="android:textSize">@dimen/text_48</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="TextView.AppName2.InTime" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_forty</item>
-        <item name="android:textSize">@dimen/text_32</item>
+        <item name="android:textColor">@color/color_text_seventy</item>
+        <item name="android:textSize">@dimen/text_48</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -82,14 +82,20 @@
         <item name="strokeWidth">@dimen/button_stroke_width</item>
     </style>
 
-    <style name="ProgressBar.WhiteButtons.InTime" parent="ProgressBar.PurpleButtons.InTime">
-        <item name="android:indeterminateTint">@color/color_primary</item>
-    </style>
+    <!--    Buttons (ProgressBar)    -->
+
+    <!--    Primary Button    -->
 
     <style name="ProgressBar.PurpleButtons.InTime" parent="Widget.AppCompat.ProgressBar">
         <item name="android:layout_gravity">center</item>
         <item name="android:indeterminateTint">@color/color_button_on_primary</item>
         <item name="android:visible">false</item>
+    </style>
+
+    <!--    Secondary Button    -->
+
+    <style name="ProgressBar.WhiteButtons.InTime" parent="ProgressBar.PurpleButtons.InTime">
+        <item name="android:indeterminateTint">@color/color_button_on_secondary</item>
     </style>
 
     <style name="CardView.InTime" parent="Widget.MaterialComponents.CardView">
@@ -290,6 +296,7 @@
 
     <dimen name="text_24">24sp</dimen>
     <dimen name="card_elevation_2">2dp</dimen>
+    <dimen name="text_48">48sp</dimen>
 
     <style name="FloatingActionButton.InTime" parent="Widget.MaterialComponents.FloatingActionButton">
         <item name="android:layout_gravity">bottom|end</item>

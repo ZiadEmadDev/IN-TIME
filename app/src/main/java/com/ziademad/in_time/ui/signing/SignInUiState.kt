@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.auth
+package com.ziademad.in_time.ui.signing
 
 import com.ziademad.in_time.domain.model.auth.AuthSession
 

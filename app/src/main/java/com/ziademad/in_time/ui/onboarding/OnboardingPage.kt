@@ -10,7 +10,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.databinding.ActivityOnBoardingPageBinding
-import com.ziademad.in_time.ui.auth.SigningPage
+import com.ziademad.in_time.ui.signing.SigningPage
 import com.ziademad.in_time.ui.onboarding.content.OnboardingPageItems
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch

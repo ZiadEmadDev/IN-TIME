@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/signInFragment"
-        android:name="com.ziademad.in_time.ui.auth.SignInFragment"
+        android:name="com.ziademad.in_time.ui.signing.SignInFragment"
         android:label="fragment_sign_in"
         tools:layout="@layout/fragment_sign_in">
 
@@ -38,7 +38,7 @@
 
     <fragment
         android:id="@+id/signUpFragment"
-        android:name="com.ziademad.in_time.ui.auth.SignUpFragment"
+        android:name="com.ziademad.in_time.ui.signing.SignUpFragment"
         android:label="fragment_sign_up"
         tools:layout="@layout/fragment_sign_up">
 
@@ -64,7 +64,7 @@
 
     <fragment
         android:id="@+id/accountActivationFragment"
-        android:name="com.ziademad.in_time.ui.auth.AccountActivationFragment"
+        android:name="com.ziademad.in_time.ui.signing.AccountActivationFragment"
         android:label="fragment_account_activation"
         tools:layout="@layout/fragment_account_activation">
 
@@ -86,7 +86,7 @@
 
     <fragment
         android:id="@+id/forgetPasswordFragment"
-        android:name="com.ziademad.in_time.ui.auth.ForgetPasswordFragment"
+        android:name="com.ziademad.in_time.ui.signing.ForgetPasswordFragment"
         android:label="fragment_forget_password"
         tools:layout="@layout/fragment_forget_password">
 
@@ -102,7 +102,7 @@
 
     <fragment
         android:id="@+id/resetPasswordFragment"
-        android:name="com.ziademad.in_time.ui.auth.ResetPasswordFragment"
+        android:name="com.ziademad.in_time.ui.signing.ResetPasswordFragment"
         android:label="fragment_reset_password"
         tools:layout="@layout/fragment_reset_password">
 

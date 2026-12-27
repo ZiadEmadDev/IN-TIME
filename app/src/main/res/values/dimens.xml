@@ -13,6 +13,16 @@
     <dimen name="button_stroke_width">1dp</dimen>
     <dimen name="button_text_size">16sp</dimen>
 
+    <!-- Signing Pages    -->
+
+    <dimen name="signing_header_padding">32dp</dimen>
+    <dimen name="signing_header_logo_size">128dp</dimen>
+    <dimen name="signing_surface_corner">24dp</dimen>
+
+    <dimen name="auth_surface_overlap">172dp</dimen>
+    <dimen name="auth_field_spacing">12dp</dimen>
+    <dimen name="auth_section_spacing">24dp</dimen>
+
 
     <dimen name="page_padding_24">24dp</dimen>
 
@@ -63,15 +73,6 @@
     <dimen name="dimen_80">80dp</dimen>
     <dimen name="dimen_12">12dp</dimen>
     <dimen name="dimen_256">256dp</dimen>
-
-
-    <!-- Authentication design system -->
-    <dimen name="auth_header_height">232dp</dimen>
-    <dimen name="auth_logo_size">52dp</dimen>
-    <dimen name="auth_surface_corner">28dp</dimen>
-    <dimen name="auth_surface_overlap">172dp</dimen>
-    <dimen name="auth_content_padding">24dp</dimen>
-    <dimen name="auth_field_spacing">12dp</dimen>
-    <dimen name="auth_section_spacing">24dp</dimen>
+    <dimen name="progressBar_24">24dp</dimen>
 
 </resources>

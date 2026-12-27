@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.auth
+package com.ziademad.in_time.ui.signing
 
 sealed interface SignUpUiState {
     data object Idle : SignUpUiState

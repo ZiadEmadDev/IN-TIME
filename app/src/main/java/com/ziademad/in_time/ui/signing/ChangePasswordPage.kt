@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.auth
+package com.ziademad.in_time.ui.signing
 
 import android.os.Bundle
 import android.widget.Toast
@@ -8,8 +8,8 @@ import com.ziademad.in_time.di.AuthViewModelFactory
 import androidx.core.view.isVisible
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.ActivityChangePasswordBinding
-import com.ziademad.in_time.ui.auth.utils.AsteriskPasswordTransformation
-import com.ziademad.in_time.ui.auth.utils.AuthValidator
+import com.ziademad.in_time.ui.signing.utils.AsteriskPasswordTransformation
+import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class ChangePasswordPage : AppCompatActivity() {

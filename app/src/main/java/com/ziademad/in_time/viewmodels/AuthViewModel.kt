@@ -19,8 +19,8 @@ import com.ziademad.in_time.network.auth.reset_password.ResetPasswordRequest
 import com.ziademad.in_time.network.auth.reset_password.ResetPasswordResponse
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordResponse
-import com.ziademad.in_time.ui.auth.SignInUiState
-import com.ziademad.in_time.ui.auth.SignUpUiState
+import com.ziademad.in_time.ui.signing.SignInUiState
+import com.ziademad.in_time.ui.signing.SignUpUiState
 import kotlinx.coroutines.launch
 
 class AuthViewModel(

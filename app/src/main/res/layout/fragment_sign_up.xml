@@ -5,11 +5,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_auth_screen"
-    tools:context=".ui.auth.SignUpFragment">
+    tools:context=".ui.signing.SignUpFragment">
 
     <include
         android:id="@+id/authHeader"
-        layout="@layout/layout_auth_header" />
+        layout="@layout/layout_signing_header" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -22,11 +22,11 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_auth_surface"
+            android:background="@drawable/background_signing_surface"
             android:orientation="vertical"
-            android:paddingStart="@dimen/auth_content_padding"
+            android:paddingStart="@dimen/signing_header_padding"
             android:paddingTop="@dimen/auth_section_spacing"
-            android:paddingEnd="@dimen/auth_content_padding"
+            android:paddingEnd="@dimen/signing_header_padding"
             android:paddingBottom="@dimen/auth_section_spacing">
 
 
@@ -109,24 +109,6 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/passwordEditText"
-                    style="@style/TextInputEditText.InTime"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPassword" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/confirmPasswordTextInputLayout"
-                style="@style/TextInputLayout.InTime"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/auth_field_spacing"
-                android:hint="@string/confirm_password"
-                app:endIconMode="password_toggle"
-                app:startIconDrawable="@drawable/ic_password">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/confirmPasswordEditText"
                     style="@style/TextInputEditText.InTime"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

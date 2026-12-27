@@ -18,8 +18,8 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.ActivityHomePageBinding
-import com.ziademad.in_time.ui.auth.ChangePasswordPage
-import com.ziademad.in_time.ui.auth.SigningPage
+import com.ziademad.in_time.ui.signing.ChangePasswordPage
+import com.ziademad.in_time.ui.signing.SigningPage
 import com.ziademad.in_time.ui.bindAvatar
 import com.ziademad.in_time.ui.creating_and_updating.CreatingOrUpdatingProjectPage
 import com.ziademad.in_time.ui.creating_and_updating.CreatingOrUpdatingTaskPage

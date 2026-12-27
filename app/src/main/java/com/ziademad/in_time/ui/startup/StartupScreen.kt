@@ -10,7 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.data.local.session.SessionManager
-import com.ziademad.in_time.ui.auth.SigningPage
+import com.ziademad.in_time.ui.signing.SigningPage
 import com.ziademad.in_time.ui.home.HomePage
 import com.ziademad.in_time.ui.onboarding.OnboardingPage
 import com.ziademad.in_time.ui.startup.destinations.DetermineStartDestinationUseCase

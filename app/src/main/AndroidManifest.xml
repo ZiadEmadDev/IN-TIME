@@ -30,7 +30,7 @@
             android:name=".ui.onboarding.OnboardingPage"
             android:exported="false" />
         <activity
-            android:name=".ui.auth.SigningPage"
+            android:name=".ui.signing.SigningPage"
             android:exported="false" />
         <activity
             android:name=".ui.home.HomePage"
@@ -64,7 +64,7 @@
             android:name=".ui.profile.SettingsPage"
             android:exported="false" />
         <activity
-            android:name=".ui.auth.ChangePasswordPage"
+            android:name=".ui.signing.ChangePasswordPage"
             android:exported="false" />
         <activity
             android:name=".ui.leaderboard.LeaderBoardActivity"

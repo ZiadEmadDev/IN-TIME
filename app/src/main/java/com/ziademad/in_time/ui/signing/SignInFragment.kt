@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.auth
+package com.ziademad.in_time.ui.signing
 
 import android.content.Intent
 import android.os.Bundle
@@ -13,9 +13,9 @@ import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentSignInBinding
 import com.ziademad.in_time.di.AuthViewModelFactory
-import com.ziademad.in_time.ui.auth.utils.AsteriskPasswordTransformation
-import com.ziademad.in_time.ui.auth.utils.AuthValidator
 import com.ziademad.in_time.ui.home.HomePage
+import com.ziademad.in_time.ui.signing.utils.AsteriskPasswordTransformation
+import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class SignInFragment : Fragment() {
@@ -139,7 +139,7 @@ class SignInFragment : Fragment() {
     private fun setLoading(isLoading: Boolean) {
         binding.signInButton.isEnabled = !isLoading
         binding.progressBar.isVisible = isLoading
-        binding.touchOverlay.isVisible = isLoading
+//        binding.touchOverlay.isVisible = isLoading
         binding.signInButton.text = when {
             isLoading -> ""
             else -> getString(R.string.sign_in)

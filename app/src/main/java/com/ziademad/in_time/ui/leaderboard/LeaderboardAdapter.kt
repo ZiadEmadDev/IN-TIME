@@ -51,7 +51,7 @@ class LeaderboardAdapter(
         holder.profileName.text = user.name
         holder.profileLevel.text = context.getString(
             R.string.level_k,
-            ((user.points.totalPoints.div(100)?.inc()).toString())
+            ((user.points.totalPoints.div(100).inc()).toString())
         )
         holder.profilePoints.text = user.points.totalPoints.toString()
     }

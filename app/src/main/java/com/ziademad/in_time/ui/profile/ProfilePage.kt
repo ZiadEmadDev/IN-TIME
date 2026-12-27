@@ -14,7 +14,7 @@ import com.bumptech.glide.Glide
 import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.databinding.ActivityProfileBinding
-import com.ziademad.in_time.ui.auth.SigningPage
+import com.ziademad.in_time.ui.signing.SigningPage
 import com.ziademad.in_time.viewmodels.ProfileViewModel
 
 class ProfilePage : AppCompatActivity() {

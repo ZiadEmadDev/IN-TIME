@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.ActivitySettingsBinding
-import com.ziademad.in_time.ui.auth.utils.AuthValidator
+import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.ui.utils.image_picker.ImagePicker
 import com.ziademad.in_time.viewmodels.ProfileViewModel
 import java.io.File

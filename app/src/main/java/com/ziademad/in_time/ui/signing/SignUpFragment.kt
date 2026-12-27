@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.auth
+package com.ziademad.in_time.ui.signing
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,8 +11,8 @@ import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentSignUpBinding
 import com.ziademad.in_time.di.AuthViewModelFactory
-import com.ziademad.in_time.ui.auth.utils.AsteriskPasswordTransformation
-import com.ziademad.in_time.ui.auth.utils.AuthValidator
+import com.ziademad.in_time.ui.signing.utils.AsteriskPasswordTransformation
+import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class SignUpFragment : Fragment() {
@@ -36,7 +36,6 @@ class SignUpFragment : Fragment() {
         observeSignUpState()
 
         binding.passwordEditText.transformationMethod = AsteriskPasswordTransformation()
-        binding.confirmPasswordEditText.transformationMethod = AsteriskPasswordTransformation()
     }
 
     private fun signInButton() {
@@ -51,11 +50,10 @@ class SignUpFragment : Fragment() {
             val email = binding.emailEditText.text.toString().trim()
             val phone = binding.phoneEditText.text.toString().trim()
             val password = binding.passwordEditText.text.toString().trim()
-            val confirmPassword = binding.confirmPasswordEditText.text.toString().trim()
 
             clearErrors()
 
-            if (!isValidateInput(name, email, phone, password, confirmPassword)) {
+            if (!isValidateInput(name, email, phone, password)) {
                 return@setOnClickListener
             }
 
@@ -92,7 +90,6 @@ class SignUpFragment : Fragment() {
         binding.emailTextInputLayout.error = null
         binding.phoneTextInputLayout.error = null
         binding.passwordTextInputLayout.error = null
-        binding.confirmPasswordTextInputLayout.error = null
     }
 
     private fun isValidateInput(
@@ -100,15 +97,12 @@ class SignUpFragment : Fragment() {
         email: String,
         phone: String,
         password: String,
-        confirmPassword: String
     ): Boolean {
 
         val usernameValidationResult = AuthValidator.validateUsername(username)
         val emailValidationResult = AuthValidator.validateEmail(email)
         val phoneValidationResult = AuthValidator.validatePhone(phone)
         val passwordValidationResult = AuthValidator.validatePassword(password)
-        val confirmPasswordValidationResult =
-            AuthValidator.passwordsMatch(password, confirmPassword)
 
         if (usernameValidationResult != AuthValidator.VALIDATED) {
             binding.usernameTextInputLayout.error = usernameValidationResult
@@ -127,11 +121,6 @@ class SignUpFragment : Fragment() {
 
         if (passwordValidationResult != AuthValidator.VALIDATED) {
             binding.passwordTextInputLayout.error = passwordValidationResult
-            return false
-        }
-
-        if (confirmPasswordValidationResult != AuthValidator.VALIDATED) {
-            binding.confirmPasswordTextInputLayout.error = confirmPasswordValidationResult
             return false
         }
 

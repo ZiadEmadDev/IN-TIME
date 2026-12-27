@@ -10,10 +10,17 @@
     <!--    Buttons    -->
     <color name="color_button_primary">#5468E7</color>
     <color name="color_button_on_primary">#FFFFFF</color>
-
     <color name="color_button_secondary">#FFFFFF</color>
     <color name="color_button_on_secondary">#5468E7</color>
     <color name="color_button_out_secondary">#E4EDFF</color>
+
+    <!-- Signing Pages    -->
+
+    <color name="signing_card_background">#5468E7</color>
+    <color name="signing_surface">#FFFFFF</color>
+    <color name="auth_text_primary">#302B3D</color>
+    <color name="auth_text_secondary">#777386</color>
+    <color name="auth_input_stroke">#E5E3EC</color>
 
     <color name="color_primary">#5468E7</color>
     <color name="color_on_primary">#585A66</color>
@@ -75,15 +82,5 @@
     <color name="color_loading">#D9DDE3</color>
     <color name="color_shimmer_highlight">#F5F6F8</color>
     <color name="color_shimmer_base">#DADDE3</color>
-
-    <!-- Authentication design system -->
-    <color name="auth_gradient_start">#3430D9</color>
-    <color name="auth_gradient_middle">#625CE6</color>
-    <color name="auth_gradient_end">#9186F0</color>
-    <color name="auth_screen_background">#F2F1FC</color>
-    <color name="auth_surface">#FFFFFF</color>
-    <color name="auth_text_primary">#302B3D</color>
-    <color name="auth_text_secondary">#777386</color>
-    <color name="auth_input_stroke">#E5E3EC</color>
 
 </resources>
