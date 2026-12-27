@@ -4,16 +4,17 @@
     android:layout_height="wrap_content">
 
     <TextView
-        style="@style/TextView.AppName1.InTime"
+        style="@style/TextView.UxBrandPrimary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/in" />
 
     <TextView
-        style="@style/TextView.AppName2.InTime"
+        style="@style/TextView.UxBrandSecondary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/dimen_4"
+        android:importantForAccessibility="no"
         android:text="@string/time" />
 
 </LinearLayout>
