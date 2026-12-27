@@ -19,7 +19,6 @@
     <dimen name="signing_header_logo_size">128dp</dimen>
     <dimen name="signing_surface_corner">24dp</dimen>
 
-    <dimen name="auth_surface_overlap">172dp</dimen>
     <dimen name="auth_field_spacing">12dp</dimen>
     <dimen name="auth_section_spacing">24dp</dimen>
 
