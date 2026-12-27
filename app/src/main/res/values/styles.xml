@@ -370,4 +370,20 @@
         <item name="android:textSize">@dimen/text_16</item>
     </style>
 
+
+    <!-- Authentication design system -->
+    <style name="TextView.AuthTitle" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/auth_text_primary</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="TextView.AuthSubtitle" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/auth_text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
 </resources>
