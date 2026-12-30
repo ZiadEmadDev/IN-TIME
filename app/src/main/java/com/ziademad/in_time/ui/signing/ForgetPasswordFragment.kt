@@ -4,14 +4,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.ziademad.in_time.di.AuthViewModelFactory
 import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentForgetPasswordBinding
+import com.ziademad.in_time.di.AuthViewModelFactory
+import com.ziademad.in_time.ui.signing.ui_state.ForgetPasswordUiState
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
@@ -32,6 +32,7 @@ class ForgetPasswordFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         sendOTPButton()
+        observeForgetPasswordState()
     }
 
     private fun sendOTPButton() {
@@ -47,19 +48,18 @@ class ForgetPasswordFragment : Fragment() {
 
             setLoading(true)
 
-            viewModel.checkEmail(email)
-
-            waitingForResponse()
+            viewModel.forgetPassword(email)
         }
     }
 
-    private fun waitingForResponse() {
-        viewModel.message.observe(viewLifecycleOwner) { message ->
+    private fun observeForgetPasswordState() {
+        viewModel.forgetPasswordState.observe(viewLifecycleOwner) { state ->
 
-            setLoading(false)
-
-            when (message) {
-                "true" -> {
+            when (state) {
+                ForgetPasswordUiState.Idle -> Unit
+                ForgetPasswordUiState.Loading -> setLoading(true)
+                is ForgetPasswordUiState.Success -> {
+                    setLoading(false)
                     val email = binding.emailEditText.text.toString().trim()
                     findNavController().navigate(
                         ForgetPasswordFragmentDirections.actionForgetPasswordFragmentToResetPasswordFragment(
@@ -68,12 +68,9 @@ class ForgetPasswordFragment : Fragment() {
                     )
                 }
 
-                "false" -> {
-                    binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
-                }
 
-                else -> {
-                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                is ForgetPasswordUiState.Error -> {
+                    binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
                 }
             }
         }

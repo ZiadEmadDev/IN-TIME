@@ -6,26 +6,29 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.data.local.session.SessionManager
+import com.ziademad.in_time.domain.use_case.auth.ActiveAccountUseCase
+import com.ziademad.in_time.domain.use_case.auth.ForgetPasswordUseCase
+import com.ziademad.in_time.domain.use_case.auth.ResendActivationCodeUseCase
+import com.ziademad.in_time.domain.use_case.auth.ResetPasswordUseCase
 import com.ziademad.in_time.domain.use_case.auth.SignInUseCase
 import com.ziademad.in_time.domain.use_case.auth.SignUpUseCase
 import com.ziademad.in_time.network.InTimeApi
-import com.ziademad.in_time.network.auth.activate_account.ActivateAccountRequest
-import com.ziademad.in_time.network.auth.activate_account.ActivateAccountResponse
-import com.ziademad.in_time.network.auth.check_email.CheckEmailRequest
-import com.ziademad.in_time.network.auth.check_email.CheckEmailResponse
-import com.ziademad.in_time.network.auth.resend_activation_code.ResendActivationCodeRequest
-import com.ziademad.in_time.network.auth.resend_activation_code.ResendActivationCodeResponse
-import com.ziademad.in_time.network.auth.reset_password.ResetPasswordRequest
-import com.ziademad.in_time.network.auth.reset_password.ResetPasswordResponse
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordResponse
-import com.ziademad.in_time.ui.signing.SignInUiState
-import com.ziademad.in_time.ui.signing.SignUpUiState
+import com.ziademad.in_time.ui.signing.ui_state.AccountActivationUiState
+import com.ziademad.in_time.ui.signing.ui_state.ForgetPasswordUiState
+import com.ziademad.in_time.ui.signing.ui_state.ResetPasswordUiState
+import com.ziademad.in_time.ui.signing.ui_state.SignInUiState
+import com.ziademad.in_time.ui.signing.ui_state.SignUpUiState
 import kotlinx.coroutines.launch
 
 class AuthViewModel(
     private val signInUseCase: SignInUseCase,
     private val signUpUseCase: SignUpUseCase,
+    private val forgetPasswordUseCase: ForgetPasswordUseCase,
+    private val activeAccountUseCase: ActiveAccountUseCase,
+    private val resendActivationCodeUseCase: ResendActivationCodeUseCase,
+    private val resetPasswordUseCase: ResetPasswordUseCase,
     private val sessionManager: SessionManager
 ) : ViewModel() {
 
@@ -41,12 +44,8 @@ class AuthViewModel(
 
         viewModelScope.launch {
             signInUseCase(email, password)
-                .onSuccess { session ->
-                    _signInState.value = SignInUiState.Success(session)
-                }
-                .onFailure { error ->
-                    _signInState.value = SignInUiState.Error(error.message ?: FAILED_CONNECT)
-                }
+                .onSuccess { session -> _signInState.value = SignInUiState.Success(session) }
+                .onFailure { error -> _signInState.value = SignInUiState.Error(error.message ?: FAILED_CONNECT) }
         }
     }
 
@@ -58,105 +57,60 @@ class AuthViewModel(
 
         viewModelScope.launch {
             signUpUseCase(name, email, phone, password)
-                .onSuccess { message ->
-                    _signUpState.value = SignUpUiState.Success(message)
-                }
-                .onFailure { error ->
-                    _signUpState.value = SignUpUiState.Error(error.message ?: FAILED_CONNECT)
-                }
+                .onSuccess { message -> _signUpState.value = SignUpUiState.Success(message) }
+                .onFailure { error -> _signUpState.value = SignUpUiState.Error(error.message ?: FAILED_CONNECT) }
         }
     }
 
-    private val _message = MutableLiveData<String>()
-    val message get() = _message
+    private val _forgetPasswordState = MutableLiveData<ForgetPasswordUiState>(ForgetPasswordUiState.Idle)
+    val forgetPasswordState: LiveData<ForgetPasswordUiState> = _forgetPasswordState
 
-    fun activateAccount(code: String, email: String) {
-        val request = ActivateAccountRequest(email = email)
+    fun forgetPassword(email: String) {
+        _forgetPasswordState.value = ForgetPasswordUiState.Loading
 
         viewModelScope.launch {
-            try {
-                val response = InTimeApi.retrofitService.activateAccount(code = code, request)
-                if (response.isSuccessful) {
-                    _message.value = response.body()?.success.toString()
-                } else {
-                    val errorResponse = response.errorBody()?.string()
-                    val errorActivateAccountRequest =
-                        Gson().fromJson(errorResponse, ActivateAccountResponse::class.java)
-                    _message.value = errorActivateAccountRequest?.message.toString()
-                }
-            } catch (e: Exception) {
-                _message.value = FAILED_CONNECT
-            }
+            forgetPasswordUseCase(email)
+                .onSuccess { message -> _forgetPasswordState.value = ForgetPasswordUiState.Success(message) }
+                .onFailure { error -> _forgetPasswordState.value = ForgetPasswordUiState.Error(error.message ?: FAILED_CONNECT) }
         }
     }
 
-    private val _resendActivationCodeMessage = MutableLiveData<String>()
-    val resendActivationCodeMessage get() = _resendActivationCodeMessage
+    private val _activeAccountState = MutableLiveData<AccountActivationUiState>(AccountActivationUiState.Idle)
+    val activeAccountState: LiveData<AccountActivationUiState> = _activeAccountState
 
-    fun resendActivationCode(email: String) {
-        val request = ResendActivationCodeRequest(email = email)
+    fun activeAccount(email: String) {
+        _activeAccountState.value = AccountActivationUiState.Loading
 
         viewModelScope.launch {
-            try {
-                val response = InTimeApi.retrofitService.resendActivationCode(request)
-                if (response.isSuccessful) {
-                    _resendActivationCodeMessage.value = response.body()?.message.toString()
-                } else {
-                    val errorResponse = response.errorBody()?.string()
-                    val errorResendActivationCodeRequest =
-                        Gson().fromJson(errorResponse, ResendActivationCodeResponse::class.java)
-                    _resendActivationCodeMessage.value =
-                        errorResendActivationCodeRequest?.message.toString()
-                }
-            } catch (e: Exception) {
-                _resendActivationCodeMessage.value = FAILED_CONNECT
-            }
+            activeAccountUseCase(email)
+                .onSuccess { message -> _activeAccountState.value = AccountActivationUiState.Success(message) }
+                .onFailure { error -> _activeAccountState.value = AccountActivationUiState.Error(error.message ?: FAILED_CONNECT) }
         }
     }
 
-    fun checkEmail(email: String) {
-        val request = CheckEmailRequest(email = email)
+    fun resendActivationCode(email: String, password: String) {
+        _activeAccountState.value = AccountActivationUiState.Loading
 
         viewModelScope.launch {
-            try {
-                val response = InTimeApi.retrofitService.checkEmail(request)
-                if (response.isSuccessful) {
-                    _message.value = response.body()?.success.toString()
-                } else {
-                    val errorResponse = response.errorBody()?.string()
-                    val errorCheckEmailRequest =
-                        Gson().fromJson(errorResponse, CheckEmailResponse::class.java)
-                    _message.value = errorCheckEmailRequest.success.toString()
-                }
-            } catch (e: Exception) {
-                _message.value = FAILED_CONNECT
-            }
+            resendActivationCodeUseCase(email, password)
+                .onSuccess { message -> _activeAccountState.value = AccountActivationUiState.Success(message) }
+                .onFailure { error -> _activeAccountState.value = AccountActivationUiState.Error(error.message ?: FAILED_CONNECT) }
         }
     }
 
-    fun resetPassword(code: String, email: String, password: String, confirmPassword: String) {
-        val request = ResetPasswordRequest(
-            email = email,
-            password = password,
-            confirmPassword = confirmPassword
-        )
+    private val _resetPasswordState = MutableLiveData<ResetPasswordUiState>(ResetPasswordUiState.Idle)
+    val resetPasswordState: LiveData<ResetPasswordUiState> = _resetPasswordState
+
+    fun resetPassword(code:String, email: String, password: String, confirmPassword: String) {
+        _resetPasswordState.value = ResetPasswordUiState.Loading
 
         viewModelScope.launch {
-            try {
-                val response = InTimeApi.retrofitService.resetPassword(code = code, request)
-                if (response.isSuccessful) {
-                    _message.value = response.body()?.success.toString()
-                } else {
-                    val errorResponse = response.errorBody()?.string()
-                    val errorResetPasswordRequest =
-                        Gson().fromJson(errorResponse, ResetPasswordResponse::class.java)
-                    _message.value = errorResetPasswordRequest?.message.toString()
-                }
-            } catch (e: Exception) {
-                _message.value = FAILED_CONNECT
-            }
+            resetPasswordUseCase(code, email, password, confirmPassword)
+                .onSuccess { message -> _resetPasswordState.value = ResetPasswordUiState.Success(message) }
+                .onFailure { error -> _resetPasswordState.value = ResetPasswordUiState.Error(error.message ?: FAILED_CONNECT) }
         }
     }
+
 
     private val _changePasswordMessage = MutableLiveData<String>()
     val changePasswordMessage get() = _changePasswordMessage

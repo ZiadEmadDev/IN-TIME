@@ -8,6 +8,6 @@
 
     <corners android:radius="@dimen/border_radius_16" />
 
-    <solid android:color="@color/color_container" />
+    <solid android:color="@color/white" />
 
 </shape>

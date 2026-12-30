@@ -9,10 +9,11 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.ziademad.in_time.di.AuthViewModelFactory
 import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentResetPasswordBinding
+import com.ziademad.in_time.di.AuthViewModelFactory
+import com.ziademad.in_time.ui.signing.ui_state.ResetPasswordUiState
 import com.ziademad.in_time.ui.signing.utils.AsteriskPasswordTransformation
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
@@ -34,8 +35,9 @@ class ResetPasswordFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setTimer()
-        resendOTP()
+//        resendOTP()
         resetPasswordButton()
+        observeResetPasswordState()
 
         binding.passwordEditText.transformationMethod = AsteriskPasswordTransformation()
         binding.confirmPasswordEditText.transformationMethod = AsteriskPasswordTransformation()
@@ -58,37 +60,22 @@ class ResetPasswordFragment : Fragment() {
             setLoading(true)
 
             viewModel.resetPassword(otpCode, email, password, confirmPassword)
-
-            waitingForResponse()
         }
     }
 
-    private fun waitingForResponse() {
-        viewModel.message.observe(viewLifecycleOwner) { message ->
+    private fun observeResetPasswordState() {
+        viewModel.resetPasswordState.observe(viewLifecycleOwner) { state ->
 
-            setLoading(false)
-
-            when (message) {
-                "Invalid OTP" -> {
-                    binding.otpPin.setLineColor(Color.RED)
-                    showMessage("Code is Wrong, Try Again")
-                }
-
-                "true" -> {
+            when (state) {
+                ResetPasswordUiState.Idle -> Unit
+                ResetPasswordUiState.Loading -> setLoading(true)
+                is ResetPasswordUiState.Success -> {
                     binding.otpPin.setLineColor(Color.GREEN)
                     showMessage("Password Changed Successfully, Sign in now")
                     findNavController().navigate(ResetPasswordFragmentDirections.actionResetPasswordFragmentToSignInFragment())
                 }
-
-                "password must be unique" -> {
-                    binding.passwordTextInputLayout.error =
-                        getString(R.string.password_must_be_unique)
-                    binding.confirmPasswordTextInputLayout.error =
-                        getString(R.string.password_must_be_unique)
-                }
-
-                else -> {
-                    showMessage(message)
+                is ResetPasswordUiState.Error -> {
+                    showMessage("Error")
                 }
             }
         }
@@ -101,18 +88,18 @@ class ResetPasswordFragment : Fragment() {
         }
     }
 
-    private fun resendOTP() {
-        binding.otpTimer.setOnClickListener {
-            if (binding.otpTimer.text == "Now") {
-                val email = requireArguments().getString("email").toString()
-                viewModel.checkEmail(email)
-                viewModel.message.observe(viewLifecycleOwner) { message ->
-                    showMessage(message)
-                }
-                setTimer()
-            }
-        }
-    }
+//    private fun resendOTP() {
+//        binding.otpTimer.setOnClickListener {
+//            if (binding.otpTimer.text == "Now") {
+//                val email = requireArguments().getString("email").toString()
+//                viewModel.resendActivationCode(email)
+//                viewModel.message.observe(viewLifecycleOwner) { message ->
+//                    showMessage(message)
+//                }
+//                setTimer()
+//            }
+//        }
+//    }
 
     private fun clearErrors() {
         binding.otpPin.error = null

@@ -26,12 +26,17 @@
 
     <!--    Sign In    -->
 
+    <string name="welcome_back">Welcome back</string>
+    <string name="sign_in_to_continue_to_your_workspace">Sign in to continue to your workspace.</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="forget_password">Forget password ?</string>
     <string name="don_t_have_an_account">Don’t have an account?</string>
-    <string name="sign_up">Sign Up</string>
     <string name="sign_in">Sign In</string>
+
+    <!--    Sign Up    -->
+
+    <string name="sign_up">Sign Up</string>
     <string name="username">Username</string>
     <string name="phone">Phone</string>
     <string name="confirm_password">Confirm Password</string>
@@ -170,4 +175,9 @@
     <string name="retry">Retry</string>
     <string name="close">Close</string>
     <string name="create_a_unique_emotional_story_that_n_describes_better_than_words">hello</string>
+    <string name="create_account">Create Account</string>
+    <string name="join_us_and_start_your_journey">Join us and Start your journey</string>
+    <string name="enter_the_verification_code_we_sent_to_your_email_address">Enter the verification code we sent to your email address.</string>
+    <string name="enter_the_verification_code_and_choose_a_new_password">Enter the verification code and choose a new password.</string>
+    <string name="reset_your_password">Reset your password</string>
 </resources>

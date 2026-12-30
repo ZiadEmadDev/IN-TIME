@@ -31,7 +31,7 @@
 
             <TextView
                 android:id="@+id/level"
-                style="@style/TextView.Text1.InTime"
+                style="@style/TextView.SigningAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -69,7 +69,7 @@
 
             <TextView
                 android:id="@+id/totalPoints"
-                style="@style/TextView.Text1.InTime"
+                style="@style/TextView.SigningAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -108,7 +108,7 @@
 
             <TextView
                 android:id="@+id/rank"
-                style="@style/TextView.Text1.InTime"
+                style="@style/TextView.SigningAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"

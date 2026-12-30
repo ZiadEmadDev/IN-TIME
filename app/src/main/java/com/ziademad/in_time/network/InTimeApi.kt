@@ -1,21 +1,21 @@
 package com.ziademad.in_time.network
 
+import com.ziademad.in_time.data.remote.dto.auth.activate_account.ActivateAccountRequestDto
+import com.ziademad.in_time.data.remote.dto.auth.activate_account.ActivateAccountResponseDto
+import com.ziademad.in_time.data.remote.dto.auth.forget_password.ForgetPasswordRequestDto
+import com.ziademad.in_time.data.remote.dto.auth.forget_password.ForgetPasswordResponseDto
+import com.ziademad.in_time.data.remote.dto.auth.resend_activation_code.ResendActivationCodeRequestDto
+import com.ziademad.in_time.data.remote.dto.auth.resend_activation_code.ResendActivationCodeResponseDto
+import com.ziademad.in_time.data.remote.dto.auth.reset_password.ResetPasswordRequestDto
+import com.ziademad.in_time.data.remote.dto.auth.reset_password.ResetPasswordResponseDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInResponseDto
-import com.ziademad.in_time.network.auth.activate_account.ActivateAccountRequest
-import com.ziademad.in_time.network.auth.activate_account.ActivateAccountResponse
-import com.ziademad.in_time.network.auth.check_email.CheckEmailRequest
-import com.ziademad.in_time.network.auth.check_email.CheckEmailResponse
-import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenRequest
-import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenResponse
-import com.ziademad.in_time.network.auth.resend_activation_code.ResendActivationCodeRequest
-import com.ziademad.in_time.network.auth.resend_activation_code.ResendActivationCodeResponse
-import com.ziademad.in_time.network.auth.reset_password.ResetPasswordRequest
-import com.ziademad.in_time.network.auth.reset_password.ResetPasswordResponse
-import com.ziademad.in_time.network.auth.sign_out.SignOutRequest
-import com.ziademad.in_time.network.auth.sign_out.SignOutResponse
 import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpResponseDto
+import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenRequest
+import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenResponse
+import com.ziademad.in_time.network.auth.sign_out.SignOutRequest
+import com.ziademad.in_time.network.auth.sign_out.SignOutResponse
 import com.ziademad.in_time.network.notification.NotificationResponse
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordResponse
@@ -132,22 +132,22 @@ interface InTimeApiServices {
     suspend fun signUp(@Body request: SignUpRequestDto): Response<SignUpResponseDto>
 
     @POST(ACTIVATE_ACCOUNT_URL)
-    suspend fun activateAccount(
+    suspend fun activeAccount(
         @Path("code") code: String,
-        @Body request: ActivateAccountRequest
-    ): Response<ActivateAccountResponse>
+        @Body request: ActivateAccountRequestDto
+    ): Response<ActivateAccountResponseDto>
 
     @POST(RESEND_ACTIVATION_CODE_URL)
-    suspend fun resendActivationCode(@Body request: ResendActivationCodeRequest): Response<ResendActivationCodeResponse>
+    suspend fun resendActivationCode(@Body request: ResendActivationCodeRequestDto): Response<ResendActivationCodeResponseDto>
 
     @POST(CHECK_EMAIL_URL)
-    suspend fun checkEmail(@Body request: CheckEmailRequest): Response<CheckEmailResponse>
+    suspend fun forgetPassword(@Body request: ForgetPasswordRequestDto): Response<ForgetPasswordResponseDto>
 
     @POST(RESET_PASSWORD_URL)
     suspend fun resetPassword(
         @Path("code") code: String,
-        @Body request: ResetPasswordRequest
-    ): Response<ResetPasswordResponse>
+        @Body request: ResetPasswordRequestDto
+    ): Response<ResetPasswordResponseDto>
 
     @POST(REFRESH_TOKEN_URL)
     suspend fun refreshToken(@Body request: RefreshTokenRequest): Response<RefreshTokenResponse>

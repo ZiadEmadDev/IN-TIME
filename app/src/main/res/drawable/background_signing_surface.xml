@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
+
     <solid android:color="@color/signing_surface" />
+
     <corners
         android:bottomLeftRadius="0dp"
         android:bottomRightRadius="0dp"
         android:topLeftRadius="@dimen/signing_surface_corner"
         android:topRightRadius="@dimen/signing_surface_corner" />
+
 </shape>

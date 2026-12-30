@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
     <item
-        android:width="@dimen/dimen_200"
-        android:height="@dimen/dimen_200"
+        android:width="@dimen/startup_logo_size"
+        android:height="@dimen/startup_logo_size"
         android:drawable="@drawable/ic_logo"
         android:gravity="center" />
+
 </layer-list>

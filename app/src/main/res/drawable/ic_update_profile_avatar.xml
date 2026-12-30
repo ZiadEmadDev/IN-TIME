@@ -5,7 +5,7 @@
     android:viewportHeight="64">
 
     <path
-        android:fillColor="@color/color_container"
+        android:fillColor="@color/white"
         android:fillType="evenOdd"
         android:pathData="M32.002,32.002m-30,0a30,30 135,1 1,60 0a30,30 135,1 1,-60 0"
         android:strokeLineJoin="round" />

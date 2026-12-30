@@ -28,7 +28,7 @@
             android:id="@+id/noTasksLayout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/color_container"
+            android:background="@color/white"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -46,7 +46,7 @@
                 android:src="@drawable/asset_no_tasks_found" />
 
             <TextView
-                style="@style/TextView.Text7.InTime"
+                style="@style/TextView.NonSigningAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_24"
@@ -72,7 +72,7 @@
         android:id="@+id/blockingView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="@color/color_container"
+        android:background="@color/white"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center"

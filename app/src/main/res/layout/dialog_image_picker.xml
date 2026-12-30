@@ -39,7 +39,7 @@
                 android:layout_marginEnd="@dimen/dimen_4"
                 android:layout_weight="1"
                 android:minHeight="@dimen/dimen_96"
-                app:cardBackgroundColor="@color/color_container">
+                app:cardBackgroundColor="@color/white">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -74,7 +74,7 @@
                 android:layout_marginStart="@dimen/dimen_4"
                 android:layout_weight="1"
                 android:minHeight="@dimen/dimen_96"
-                app:cardBackgroundColor="@color/color_container">
+                app:cardBackgroundColor="@color/white">
 
                 <LinearLayout
                     android:layout_width="match_parent"

@@ -26,7 +26,6 @@
         android:layout_marginStart="@dimen/standard_15"
         android:layout_marginTop="10dp"
         android:layout_toEndOf="@+id/senderImage"
-        android:fontFamily="@font/poppins_medium"
         android:textColor="#000E08"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -41,7 +40,6 @@
         android:layout_marginStart="@dimen/standard_10"
         android:layout_marginTop="5dp"
         android:background="@drawable/message_background"
-        android:fontFamily="@font/poppins_medium"
         android:textColor="#000E08"
         android:textSize="14sp"
         tools:text="Message Text" />

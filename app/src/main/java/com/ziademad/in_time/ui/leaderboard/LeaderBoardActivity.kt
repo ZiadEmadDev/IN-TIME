@@ -36,7 +36,7 @@ class LeaderBoardActivity : AppCompatActivity() {
 
     private fun appToolbar() {
         binding.toolbar.toolbarTitle.text = getString(R.string.leaderboard)
-        binding.toolbar.toolbarTitle.setTextColor(getColor(R.color.color_container))
+        binding.toolbar.toolbarTitle.setTextColor(getColor(R.color.white))
         binding.toolbar.back.setImageResource(R.drawable.ic_back)
         binding.toolbar.back.setOnClickListener {
             finish()

@@ -28,7 +28,7 @@
 
     <TextView
         android:id="@+id/newTaskButton"
-        style="@style/TextView.Text1.InTime"
+        style="@style/TextView.SigningAction.InTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical|end"

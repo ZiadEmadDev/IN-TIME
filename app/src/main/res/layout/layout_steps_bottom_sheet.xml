@@ -19,14 +19,13 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/standard_5"
             android:layout_weight="1"
-            app:cardBackgroundColor="@color/color_container"
+            app:cardBackgroundColor="@color/white"
             app:strokeColor="@color/color_card_outline">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:fontFamily="@font/lato"
                 android:padding="@dimen/standard_20"
                 android:text="@string/cancel"
                 android:textAlignment="center"
@@ -42,14 +41,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/standard_5"
             android:layout_weight="1"
-            app:cardBackgroundColor="@color/color_container"
+            app:cardBackgroundColor="@color/white"
             app:strokeColor="@color/color_card_outline">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:fontFamily="@font/lato"
                 android:padding="@dimen/standard_20"
                 android:text="@string/delete"
                 android:textAlignment="center"

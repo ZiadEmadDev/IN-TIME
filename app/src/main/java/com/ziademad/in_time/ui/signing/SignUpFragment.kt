@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentSignUpBinding
 import com.ziademad.in_time.di.AuthViewModelFactory
+import com.ziademad.in_time.ui.signing.ui_state.SignUpUiState
 import com.ziademad.in_time.ui.signing.utils.AsteriskPasswordTransformation
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
@@ -46,7 +47,7 @@ class SignUpFragment : Fragment() {
 
     private fun signUpButton() {
         binding.signUpButton.setOnClickListener {
-            val name = binding.usernameEditText.text.toString().trim()
+            val name = binding.nameEditText.text.toString().trim()
             val email = binding.emailEditText.text.toString().trim()
             val phone = binding.phoneEditText.text.toString().trim()
             val password = binding.passwordEditText.text.toString().trim()
@@ -86,7 +87,7 @@ class SignUpFragment : Fragment() {
     }
 
     private fun clearErrors() {
-        binding.usernameTextInputLayout.error = null
+        binding.nameTextInputLayout.error = null
         binding.emailTextInputLayout.error = null
         binding.phoneTextInputLayout.error = null
         binding.passwordTextInputLayout.error = null
@@ -105,7 +106,7 @@ class SignUpFragment : Fragment() {
         val passwordValidationResult = AuthValidator.validatePassword(password)
 
         if (usernameValidationResult != AuthValidator.VALIDATED) {
-            binding.usernameTextInputLayout.error = usernameValidationResult
+            binding.nameTextInputLayout.error = usernameValidationResult
             return false
         }
 

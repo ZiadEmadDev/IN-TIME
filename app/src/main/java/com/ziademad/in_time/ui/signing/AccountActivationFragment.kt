@@ -9,10 +9,11 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.ziademad.in_time.di.AuthViewModelFactory
 import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentAccountActivationBinding
+import com.ziademad.in_time.di.AuthViewModelFactory
+import com.ziademad.in_time.ui.signing.ui_state.AccountActivationUiState
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
@@ -33,9 +34,10 @@ class AccountActivationFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setTimer()
-        resendOTP()
+//        resendOTP()
 
         activeAccountButton()
+        observeAccountActivationState()
     }
 
     private fun activeAccountButton() {
@@ -49,32 +51,24 @@ class AccountActivationFragment : Fragment() {
             }
 
             setLoading(true)
-
-            viewModel.activateAccount(otpCode, email)
-
-            waitingForResponse()
         }
     }
 
-    private fun waitingForResponse() {
-        viewModel.message.observe(viewLifecycleOwner) { message ->
+    private fun observeAccountActivationState() {
+        viewModel.activeAccountState.observe(viewLifecycleOwner) { state ->
 
-            setLoading(false)
-
-            when (message) {
-                "true" -> {
+            when (state) {
+                AccountActivationUiState.Idle -> Unit
+                AccountActivationUiState.Loading -> setLoading(true)
+                is AccountActivationUiState.Success -> {
                     binding.otpPin.setLineColor(Color.GREEN)
                     showMessage("This account is active now, Sign In")
                     findNavController().navigate(AccountActivationFragmentDirections.actionAccountActivationFragmentToSignInFragment())
                 }
 
-                "Invalid OTP" -> {
+                is AccountActivationUiState.Error -> {
                     binding.otpPin.setLineColor(Color.RED)
                     showMessage("Invalid Code, Try again")
-                }
-
-                else -> {
-                    showMessage(message)
                 }
             }
         }
@@ -87,18 +81,18 @@ class AccountActivationFragment : Fragment() {
         }
     }
 
-    private fun resendOTP() {
-        binding.otpTimer.setOnClickListener {
-            if (binding.otpTimer.text == "Now") {
-                val email = requireArguments().getString("email").toString()
-                viewModel.resendActivationCode(email)
-                viewModel.message.observe(viewLifecycleOwner) { message ->
-                    showMessage(message)
-                }
-                setTimer()
-            }
-        }
-    }
+//    private fun resendOTP() {
+//        binding.otpTimer.setOnClickListener {
+//            if (binding.otpTimer.text == "Now") {
+//                val email = requireArguments().getString("email").toString()
+//                viewModel.resendActivationCode(email)
+//                viewModel.message.observe(viewLifecycleOwner) { message ->
+//                    showMessage(message)
+//                }
+//                setTimer()
+//            }
+//        }
+//    }
 
     private fun validateInput(otpCode: String): Boolean {
 

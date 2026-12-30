@@ -32,10 +32,9 @@
                     android:id="@+id/taskTagName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_medium"
                     android:paddingHorizontal="@dimen/standard_20"
                     android:paddingVertical="@dimen/standard_5"
-                    android:textColor="@color/color_container"
+                    android:textColor="@color/white"
                     android:textSize="16sp"
                     tools:text="Code" />
 
@@ -59,7 +58,6 @@
                 android:id="@+id/taskMemberName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/lato"
                 android:lines="1"
                 android:textColor="@color/black"
                 android:textSize="18sp"
@@ -72,7 +70,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/standard_10"
-            android:fontFamily="@font/lato"
             android:textColor="@color/color_text_sixty"
             android:textSize="16sp"
             tools:text="End 30 nov at 8 pm" />
@@ -82,7 +79,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/standard_10"
-            android:fontFamily="@font/poppins_medium"
             android:textColor="@color/black"
             android:textSize="26sp"
             tools:text="Android" />
@@ -109,10 +105,9 @@
                     android:id="@+id/taskStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_medium"
                     android:paddingHorizontal="@dimen/standard_15"
                     android:paddingVertical="@dimen/standard_5"
-                    android:textColor="@color/color_container"
+                    android:textColor="@color/white"
                     android:textSize="12sp"
                     tools:text="Finished" />
 
@@ -123,14 +118,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/standard_20"
-                app:cardBackgroundColor="@color/color_container"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="@dimen/border_radius_8"
                 app:strokeColor="@color/color_primary">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_medium"
                     android:paddingHorizontal="15dp"
                     android:paddingVertical="@dimen/standard_5"
                     android:text="@string/your_task"

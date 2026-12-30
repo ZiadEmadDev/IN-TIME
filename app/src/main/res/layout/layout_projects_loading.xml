@@ -4,7 +4,7 @@
     android:id="@+id/projectsShimmer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_container"
+    android:background="@color/white"
     app:shimmer_auto_start="true"
     app:shimmer_base_color="@color/color_shimmer_base"
     app:shimmer_direction="left_to_right"

@@ -86,13 +86,13 @@ class CalendarAdapter(private val onDateClickListener: OnDateClickListener) :
             holder.calendarDay.setTextColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_container
+                    R.color.white
                 )
             )
             holder.calendarDate.setTextColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_container
+                    R.color.white
                 )
             )
             holder.calenderItemCard.strokeColor =
@@ -118,11 +118,11 @@ class CalendarAdapter(private val onDateClickListener: OnDateClickListener) :
                 )
             )
             holder.calenderItemCard.strokeColor =
-                ContextCompat.getColor(holder.itemView.context, R.color.color_container)
+                ContextCompat.getColor(holder.itemView.context, R.color.white)
             holder.calenderItem.setBackgroundColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_container
+                    R.color.white
                 )
             )
         } else if (position == adapterPosition) {
@@ -130,13 +130,13 @@ class CalendarAdapter(private val onDateClickListener: OnDateClickListener) :
             holder.calendarDay.setTextColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_container
+                    R.color.white
                 )
             )
             holder.calendarDate.setTextColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_container
+                    R.color.white
                 )
             )
             holder.calenderItemCard.strokeColor =
@@ -162,11 +162,11 @@ class CalendarAdapter(private val onDateClickListener: OnDateClickListener) :
                 )
             )
             holder.calenderItemCard.strokeColor =
-                ContextCompat.getColor(holder.itemView.context, R.color.color_container)
+                ContextCompat.getColor(holder.itemView.context, R.color.white)
             holder.calenderItem.setBackgroundColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_container
+                    R.color.white
                 )
             )
         }

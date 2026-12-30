@@ -9,15 +9,15 @@ import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
-import com.ziademad.in_time.databinding.ActivityOnBoardingPageBinding
-import com.ziademad.in_time.ui.signing.SigningPage
+import com.ziademad.in_time.databinding.ActivityOnboardingPageBinding
 import com.ziademad.in_time.ui.onboarding.content.OnboardingPageItems
+import com.ziademad.in_time.ui.signing.SigningPage
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
 class OnboardingPage : AppCompatActivity() {
 
-    private lateinit var binding: ActivityOnBoardingPageBinding
+    private lateinit var binding: ActivityOnboardingPageBinding
     private lateinit var onboardingPreferences: OnboardingPreferences
 
     private var isCompletingOnboarding = false
@@ -31,7 +31,7 @@ class OnboardingPage : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        binding = ActivityOnBoardingPageBinding.inflate(layoutInflater)
+        binding = ActivityOnboardingPageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         onboardingPreferences = OnboardingPreferences(applicationContext)

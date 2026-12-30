@@ -17,7 +17,7 @@ class OnBoardingAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OnBoardingViewHolder {
         return OnBoardingViewHolder(
-            LayoutInflater.from(parent.context).inflate(R.layout.item_onboarding_page, parent, false)
+            LayoutInflater.from(parent.context).inflate(R.layout.item_onboarding_image, parent, false)
         )
     }
 

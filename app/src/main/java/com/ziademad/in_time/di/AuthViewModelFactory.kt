@@ -5,6 +5,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.data.repository.auth.AuthRepositoryImpl
+import com.ziademad.in_time.domain.use_case.auth.ActiveAccountUseCase
+import com.ziademad.in_time.domain.use_case.auth.ForgetPasswordUseCase
+import com.ziademad.in_time.domain.use_case.auth.ResendActivationCodeUseCase
+import com.ziademad.in_time.domain.use_case.auth.ResetPasswordUseCase
 import com.ziademad.in_time.domain.use_case.auth.SignInUseCase
 import com.ziademad.in_time.domain.use_case.auth.SignUpUseCase
 import com.ziademad.in_time.network.InTimeApi
@@ -21,7 +25,19 @@ class AuthViewModelFactory(private val context: Context) : ViewModelProvider.Fac
         val repository = AuthRepositoryImpl(InTimeApi.retrofitService, sessionManager)
         val signInUseCase = SignInUseCase(repository)
         val signUpUseCase = SignUpUseCase(repository)
+        val forgetPasswordUseCase = ForgetPasswordUseCase(repository)
+        val activeAccountUseCase = ActiveAccountUseCase(repository)
+        val resendActivationCodeUseCase = ResendActivationCodeUseCase(repository)
+        val resetPasswordUseCase = ResetPasswordUseCase(repository)
 
-        @Suppress("UNCHECKED_CAST") return AuthViewModel(signInUseCase, signUpUseCase, sessionManager) as T
+        @Suppress("UNCHECKED_CAST") return AuthViewModel(
+            signInUseCase,
+            signUpUseCase,
+            forgetPasswordUseCase,
+            activeAccountUseCase,
+            resendActivationCodeUseCase,
+            resetPasswordUseCase,
+            sessionManager
+        ) as T
     }
 }

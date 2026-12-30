@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/dimen_4"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/color_container"
+                app:cardBackgroundColor="@color/white"
                 app:strokeColor="@color/color_outline">
 
                 <LinearLayout
@@ -72,7 +72,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/dimen_4"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/color_container"
+                app:cardBackgroundColor="@color/white"
                 app:strokeColor="@color/color_outline">
 
                 <LinearLayout

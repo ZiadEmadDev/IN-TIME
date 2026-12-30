@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_container"
+    android:background="@color/white"
     android:gravity="center"
     android:orientation="vertical"
     android:padding="@dimen/dimen_16">
@@ -14,7 +14,7 @@
         android:src="@drawable/asset_error_404" />
 
     <TextView
-        style="@style/TextView.Text7.InTime"
+        style="@style/TextView.NonSigningAction.InTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dimen_24"

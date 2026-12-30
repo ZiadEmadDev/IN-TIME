@@ -53,7 +53,7 @@ class AdminEditProjectTask : AppCompatActivity() {
 //            binding.completedTaskContainer.visibility = View.VISIBLE
             binding.toolbar.menu.visibility = View.GONE
             binding.toolbar.root.background =
-                ContextCompat.getDrawable(this, R.color.color_container)
+                ContextCompat.getDrawable(this, R.color.white)
 //            binding.deleteButton.setOnClickListener {
 //                deleteTask(projectId, taskId)
 //            }

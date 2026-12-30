@@ -18,7 +18,7 @@
 
     <TextView
         android:id="@+id/infoLabel"
-        style="@style/TextView.Text7.InTime"
+        style="@style/TextView.NonSigningAction.InTime"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/dimen_24"
@@ -30,7 +30,7 @@
 
     <TextView
         android:id="@+id/infoValue"
-        style="@style/TextView.Text1.InTime"
+        style="@style/TextView.SigningAction.InTime"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/dimen_24"

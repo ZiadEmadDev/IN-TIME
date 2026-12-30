@@ -52,21 +52,19 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.androidx.core.splashscreen)
-    //    DataSore
-    implementation(libs.androidx.datastore.preferences)
     //    Indicator
     implementation(libs.dotsindicator)
-    //    MVVM
-    implementation(libs.androidx.lifecycle.viewmodel.ktx)
-    implementation(libs.androidx.lifecycle.livedata.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
+    //    DataSore
+    implementation(libs.androidx.datastore.preferences)
     //    Navigation
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     //    OTP
     implementation(libs.pinview)
-    //    Circle Image View
-    implementation(libs.circleimageview)
+    //    MVVM
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.livedata.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     //    Retrofit
     implementation(libs.retrofit)
     //    Moshi
@@ -78,6 +76,8 @@ dependencies {
     //    OkHttp
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
+    //    Circle Image View
+    implementation(libs.circleimageview)
     //    Coil
     implementation(libs.coil)
     //    Glide

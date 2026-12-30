@@ -6,7 +6,3 @@ data class SignUpResponseDto(
     @SerializedName("success") val success: Boolean? = null,
     @SerializedName("message") val message: String? = null
 )
-
-fun SignUpResponseDto.toDomain(): String? {
-    return if (message.isNullOrBlank()) null else message
-}

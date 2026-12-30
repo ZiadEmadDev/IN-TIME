@@ -10,9 +10,9 @@ import androidx.lifecycle.lifecycleScope
 import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.data.local.session.SessionManager
-import com.ziademad.in_time.ui.signing.SigningPage
 import com.ziademad.in_time.ui.home.HomePage
 import com.ziademad.in_time.ui.onboarding.OnboardingPage
+import com.ziademad.in_time.ui.signing.SigningPage
 import com.ziademad.in_time.ui.startup.destinations.DetermineStartDestinationUseCase
 import com.ziademad.in_time.ui.startup.destinations.StartDestination
 import kotlinx.coroutines.ensureActive
@@ -62,11 +62,9 @@ class StartupScreen : AppCompatActivity() {
 
         AlertDialog.Builder(this)
             .setTitle(R.string.startup_storage_error_title)
-            .setMessage(R.string.startup_storage_error_message)
-            .setCancelable(false)
+            .setMessage(R.string.startup_storage_error_message).setCancelable(false)
             .setPositiveButton(R.string.retry) { _, _ -> resolveStartDestination() }
-            .setNegativeButton(R.string.close) { _, _ -> finish() }
-            .show()
+            .setNegativeButton(R.string.close) { _, _ -> finish() }.show()
     }
 
     private fun navigateTo(destination: Class<out Activity>) {

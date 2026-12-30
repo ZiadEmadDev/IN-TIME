@@ -1,16 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!--    Onboarding Card View (Night)    -->
+    <!--    Base (Night)    -->
 
-    <color name="color_background_onboarding_page">#0B101B</color>
-    <color name="color_background_onboarding_card">#141C2E</color>
-    <color name="color_outline_onboarding_card">#25324D</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="semi_transparent">#1A000000</color>
+
+    <!--    Brand (Night)    -->
+
+    <color name="color_primary">#6B7EFF</color>
+    <color name="color_on_primary">#0B101B</color>
+    <color name="color_secondary">#232E52</color>
+    <color name="color_on_secondary">#DCE3FF</color>
+    <color name="color_thirty">#9AA3B8</color>
+
+    <!--    Window & Surfaces (Night)    -->
+
+    <color name="color_window_background">#0B101B</color>
+    <color name="color_surface_variant">#151D30</color>
+    <color name="color_outline">#2B3A5A</color>
 
     <!--    Buttons (Night)    -->
+
     <color name="color_button_primary">#6B7EFF</color>
     <color name="color_button_on_primary">#0B101B</color>
-
     <color name="color_button_secondary">#1A243A</color>
     <color name="color_button_on_secondary">#9AA8FF</color>
     <color name="color_button_out_secondary">#2B3A5A</color>
@@ -23,14 +38,6 @@
     <color name="auth_text_secondary">#777386</color>
     <color name="auth_input_stroke">#E5E3EC</color>
 
-    <!--    Brand       -->
-    <color name="color_primary">#5468E7</color>
-    <color name="color_on_primary">#585A66</color>
-    <color name="color_secondary">#8c9eff</color>
-    <color name="color_on_secondary">#4062ed</color>
-
-    <color name="color_container">#FFFFFF</color>
-    <color name="black">#000000</color>
-    <color name="transparent">#00000000</color>
+    <color name="text_input_layout_box_stroke_color_primary">#5468E7</color>
 
 </resources>

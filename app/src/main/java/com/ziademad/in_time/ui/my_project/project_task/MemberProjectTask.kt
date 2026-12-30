@@ -284,7 +284,7 @@ class MemberProjectTask : AppCompatActivity() {
 
     private fun stopLoadingCompleting() {
 //        binding.completeProgressCircular.visibility = View.GONE
-        binding.blockingView.setBackgroundColor(getColor(R.color.color_container))
+        binding.blockingView.setBackgroundColor(getColor(R.color.white))
         binding.completeTaskButton.text = getString(R.string.complete)
         binding.blockingView.visibility = View.GONE
     }
