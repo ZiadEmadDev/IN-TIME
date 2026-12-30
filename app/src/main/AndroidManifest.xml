@@ -31,7 +31,8 @@
             android:exported="false" />
         <activity
             android:name=".ui.signing.SigningPage"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.home.HomePage"
             android:exported="true"

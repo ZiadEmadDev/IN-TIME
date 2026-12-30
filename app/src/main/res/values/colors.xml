@@ -1,34 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!--    Base (Light)    -->
+    <!-- First-entry experience design palette -->
+    <color name="ux_background">#F0EFFC</color>
+    <color name="ux_surface">#FFFFFF</color>
+    <color name="ux_surface_variant">#F0EEFF</color>
+    <color name="ux_text_primary">#423969</color>
+    <color name="ux_text_secondary">#7D7CA2</color>
+    <color name="ux_primary">#6C6EF5</color>
+    <color name="ux_on_primary">#FFFFFF</color>
+    <color name="ux_outline">#E3E5F0</color>
+    <color name="ux_outline_strong">#D6D6D6</color>
+    <color name="ux_progress_inactive">#D6D6D6</color>
 
-    <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
-    <color name="transparent">#00000000</color>
-    <color name="semi_transparent">#1A000000</color>
+    <!--    Onboarding Card View    -->
 
-    <!--    Brand (Light)    -->
+    <color name="color_background_onboarding_page">#F5FBFF</color>
+    <color name="color_background_onboarding_card">#FFFFFF</color>
+    <color name="color_outline_onboarding_card">#E4EDFF</color>
 
-    <color name="color_primary">#5468E7</color>
-    <color name="color_on_primary">#FFFFFF</color>
-    <color name="color_secondary">#DCE3FF</color>
-    <color name="color_on_secondary">#1A2456</color>
-    <color name="color_thirty">#585A66</color>
-
-    <!--    Window & Surfaces (Light)    -->
-
-    <color name="color_window_background">#FFFFFF</color>
-    <color name="color_surface_variant">#F4F6FC</color>
-    <color name="color_outline">#D6DCF0</color>
-
-    <!--    Buttons (Light)    -->
-
+    <!--    Buttons    -->
     <color name="color_button_primary">#5468E7</color>
     <color name="color_button_on_primary">#FFFFFF</color>
     <color name="color_button_secondary">#FFFFFF</color>
     <color name="color_button_on_secondary">#5468E7</color>
-    <color name="color_button_out_secondary">#C7D2FE</color>
+    <color name="color_button_out_secondary">#E4EDFF</color>
 
     <!-- Signing Pages    -->
 
@@ -38,8 +34,19 @@
     <color name="auth_text_secondary">#777386</color>
     <color name="auth_input_stroke">#E5E3EC</color>
 
-    <color name="text_input_layout_box_stroke_color_primary">#5468E7</color>
+    <color name="color_primary">#5468E7</color>
+    <color name="color_on_primary">#585A66</color>
+    <color name="color_secondary">#8c9eff</color>
+    <color name="color_on_secondary">#4062ed</color>
 
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="semi_transparent">#27000000</color>
+
+    <!--    Card View    -->
+    <color name="color_container">#FFFFFF</color>
+    <color name="color_outline">#E4EDFF</color>
 
     <color name="red">#D20000</color>
     <color name="orange">#ffb300</color>

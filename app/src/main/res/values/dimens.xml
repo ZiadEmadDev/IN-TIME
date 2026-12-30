@@ -1,14 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!--    Startup Screen    -->
+    <!-- First-entry experience spacing -->
+    <dimen name="ux_page_horizontal_margin">12dp</dimen>
+    <dimen name="ux_page_vertical_margin">16dp</dimen>
+    <dimen name="ux_card_padding">20dp</dimen>
+    <dimen name="ux_card_radius">16dp</dimen>
+    <dimen name="ux_card_stroke">1dp</dimen>
+    <dimen name="ux_card_elevation">3dp</dimen>
+    <dimen name="ux_header_logo_size">64dp</dimen>
+    <dimen name="ux_header_vertical_padding">16dp</dimen>
+    <dimen name="ux_onboarding_art_height">240dp</dimen>
+    <dimen name="ux_button_height">52dp</dimen>
+    <dimen name="ux_field_height">56dp</dimen>
+    <dimen name="ux_otp_cell_size">56dp</dimen>
+    <dimen name="ux_otp_cell_spacing">8dp</dimen>
+    <dimen name="ux_section_spacing">20dp</dimen>
 
-    <dimen name="startup_logo_size">200dp</dimen>
+    <!--    Onboarding Card View    -->
 
-    <!--    Onboarding    -->
-
-    <dimen name="onboarding_image_max_size">240dp</dimen>
-    <dimen name="onboarding_image_min_size">120dp</dimen>
+    <dimen name="onboarding_card_border_radius">16dp</dimen>
+    <dimen name="onboarding_card_stroke_width">1dp</dimen>
+    <dimen name="onboarding_card_elevation">3dp</dimen>
 
     <!--    Buttons    -->
 
@@ -16,17 +29,12 @@
     <dimen name="button_stroke_width">1dp</dimen>
     <dimen name="button_text_size">16sp</dimen>
 
-    <!--    Signing Pages    -->
+    <!-- Signing Pages    -->
 
-    <dimen name="signing_header_padding">24dp</dimen>
-    <dimen name="signing_header_logo_size">96dp</dimen>
-    <dimen name="signing_surface_corner">24dp</dimen>
+    <dimen name="signing_header_padding">16dp</dimen>
+    <dimen name="signing_header_logo_size">64dp</dimen>
+    <dimen name="signing_surface_corner">16dp</dimen>
 
-    <dimen name="text_input_layout_border_radius_16">16dp</dimen>
-    <dimen name="text_input_layout_stroke_width">1dp</dimen>
-
-
-    <dimen name="auth_surface_overlap">172dp</dimen>
     <dimen name="auth_field_spacing">12dp</dimen>
     <dimen name="auth_section_spacing">24dp</dimen>
 
@@ -81,6 +89,5 @@
     <dimen name="dimen_12">12dp</dimen>
     <dimen name="dimen_256">256dp</dimen>
     <dimen name="progressBar_24">24dp</dimen>
-    <dimen name="dimen_120">120dp</dimen>
 
 </resources>

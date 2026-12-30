@@ -1,63 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:scrollbars="none"
-    tools:context=".ui.signing.SignInFragment">
+    android:background="@android:color/transparent">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/background_signing_surface"
-        android:orientation="vertical"
-        android:padding="@dimen/dimen_16">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="@dimen/ux_card_padding">
 
             <TextView
-                style="@style/TextView.PageDefinition.InTime"
+                style="@style/TextView.AuthTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/welcome_back" />
+                android:text="Welcome back" />
 
             <TextView
-                style="@style/TextView.PageDetails.InTime"
+                style="@style/TextView.AuthSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
-                android:text="@string/sign_in_to_continue_to_your_workspace" />
+                android:text="Sign in to continue to your workspace." />
 
             <Space
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1" />
 
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no"
-                android:src="@drawable/asset_sign_in" />
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/emailTextInputLayout"
-                style="@style/TextInputLayout.InTime"
+                style="@style/TextInputLayout.Ux"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dimen_8"
+                android:layout_marginTop="@dimen/auth_field_spacing"
                 android:autofillHints="emailAddress"
                 android:hint="@string/email"
                 app:startIconDrawable="@drawable/ic_email">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/emailEditText"
-                    style="@style/TextInputEditText.InTime"
+                    style="@style/TextInputEditText.Ux"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress" />
@@ -66,17 +57,17 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/passwordTextInputLayout"
-                style="@style/TextInputLayout.InTime"
+                style="@style/TextInputLayout.Ux"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dimen_8"
+                android:layout_marginTop="@dimen/auth_field_spacing"
                 android:hint="@string/password"
                 app:endIconMode="password_toggle"
                 app:startIconDrawable="@drawable/ic_password">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/passwordEditText"
-                    style="@style/TextInputEditText.InTime"
+                    style="@style/TextInputEditText.Ux"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPassword" />
@@ -85,33 +76,31 @@
 
             <TextView
                 android:id="@+id/forgetPasswordButton"
-                style="@style/TextView.SigningAction.InTime"
+                style="@style/TextView.UxLink"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:layout_marginTop="@dimen/dimen_12"
-                android:gravity="center_vertical"
+                android:layout_marginTop="@dimen/dimen_4"
                 android:text="@string/forget_password" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/dimen_24"
+                android:layout_marginTop="@dimen/dimen_8"
                 android:gravity="center"
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/TextView.NonSigningAction.InTime"
+                    style="@style/TextView.UxSupporting"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/don_t_have_an_account" />
 
                 <TextView
                     android:id="@+id/signUpButton"
-                    style="@style/TextView.SigningAction.InTime"
+                    style="@style/TextView.UxLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
                     android:paddingHorizontal="@dimen/dimen_8"
                     android:text="@string/sign_up" />
 
@@ -124,32 +113,31 @@
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_16">
 
                 <Button
                     android:id="@+id/signInButton"
-                    style="@style/MaterialButton.Purple.InTime"
+                    style="@style/MaterialButton.UxPrimary"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="@dimen/dimen_4"
+                    android:layout_height="@dimen/ux_button_height"
                     android:text="@string/sign_in" />
 
                 <ProgressBar
                     android:id="@+id/progressBar"
-                    style="@style/ProgressBar.PurpleButtons.InTime"
+                    style="@style/ProgressBar.Ux"
                     android:layout_width="@dimen/progressBar_24"
                     android:layout_height="@dimen/progressBar_24" />
 
             </FrameLayout>
 
         </LinearLayout>
+    </ScrollView>
 
-        <View
-            android:id="@+id/touchOverlay"
-            style="@style/TouchOverlay.InTime"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+    <View
+        android:id="@+id/touchOverlay"
+        style="@style/TouchOverlay.InTime"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
-    </LinearLayout>
-
-</ScrollView>
+</FrameLayout>

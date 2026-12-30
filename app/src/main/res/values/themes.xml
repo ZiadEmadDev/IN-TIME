@@ -1,25 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="Base.Theme.InTime" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:windowBackground">@color/color_window_background</item>
-        <item name="android:statusBarColor">@color/color_window_background</item>
-        <item name="android:navigationBarColor">@color/color_window_background</item>
+        <item name="android:windowBackground">@color/color_container</item>
+        <item name="android:statusBarColor">@color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:autofilledHighlight" tools:targetApi="o">@color/transparent</item>
-
-        <!--    Font    -->
-
-        <item name="android:fontFamily">@font/comic_neue_regular</item>
-        <item name="fontFamily">@font/comic_neue_regular</item>
-
     </style>
 
     <style name="Theme.InTime" parent="Base.Theme.InTime" />
 
-    <!--    Startup Screen    -->
-
     <style name="Theme.InTime.StartupScreen" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/color_window_background</item>
+        <item name="windowSplashScreenBackground">@color/ux_background</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ux_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/startup_logo</item>
         <item name="postSplashScreenTheme">@style/Theme.InTime</item>
     </style>

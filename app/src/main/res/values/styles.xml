@@ -4,7 +4,7 @@
     <!--    App Name    -->
 
     <style name="TextView.AppName1.InTime" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textColor">@color/color_text_thirty</item>
         <item name="android:textSize">@dimen/text_48</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -15,13 +15,21 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <!--    Onboarding    -->
+    <!--    Onboarding Card View    -->
+
+    <style name="CardView.Onboarding.InTime" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/ux_card_radius</item>
+        <item name="cardBackgroundColor">@color/ux_surface</item>
+        <item name="strokeColor">@color/ux_outline</item>
+        <item name="strokeWidth">@dimen/ux_card_stroke</item>
+        <item name="cardElevation">@dimen/ux_card_elevation</item>
+    </style>
 
     <!--    Onboarding Dots Indicator    -->
 
     <style name="DotsIndicator.Onboarding.InTime" parent="">
-        <item name="dotsColor">@color/color_thirty</item>
-        <item name="selectedDotColor">@color/color_primary</item>
+        <item name="dotsColor">@color/ux_progress_inactive</item>
+        <item name="selectedDotColor">@color/ux_primary</item>
         <item name="dotsSize">@dimen/dimen_8</item>
         <item name="dotsSpacing">@dimen/dimen_4</item>
         <item name="progressMode">true</item>
@@ -33,19 +41,21 @@
     <!--    Title Style    -->
 
     <style name="Onboarding.Title" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textColor">@color/ux_text_primary</item>
         <item name="android:textSize">@dimen/text_24</item>
         <item name="android:textStyle">bold</item>
         <item name="android:gravity">start</item>
+
     </style>
 
     <!--    Description Style    -->
 
     <style name="Onboarding.Description" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_secondary</item>
+        <item name="android:textColor">@color/ux_text_secondary</item>
         <item name="android:textSize">@dimen/text_16</item>
         <item name="android:lineSpacingExtra">@dimen/dimen_4</item>
         <item name="android:gravity">start</item>
+
     </style>
 
     <!--    Buttons    -->
@@ -57,10 +67,10 @@
         <item name="android:insetBottom">0dp</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:textAllCaps">false</item>
-        <item name="cornerRadius">@dimen/button_border_radius</item>
         <item name="backgroundTint">@color/color_button_primary</item>
         <item name="android:textColor">@color/color_button_on_primary</item>
         <item name="android:textSize">@dimen/button_text_size</item>
+        <item name="cornerRadius">@dimen/button_border_radius</item>
     </style>
 
     <!--    Secondary Button    -->
@@ -88,20 +98,23 @@
         <item name="android:indeterminateTint">@color/color_button_on_secondary</item>
     </style>
 
-    <!--    Signing    -->
-
-    <!--    EditText & TextInputLayout    -->
+    <style name="CardView.InTime" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/color_container</item>
+        <item name="cardCornerRadius">@dimen/border_radius_16</item>
+        <item name="strokeColor">@color/color_outline</item>
+        <item name="strokeWidth">@dimen/stroke_width_1</item>
+    </style>
 
     <style name="TextInputLayout.InTime" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="boxCornerRadiusTopEnd">@dimen/text_input_layout_border_radius_16</item>
-        <item name="boxCornerRadiusTopStart">@dimen/text_input_layout_border_radius_16</item>
-        <item name="boxCornerRadiusBottomEnd">@dimen/text_input_layout_border_radius_16</item>
-        <item name="boxCornerRadiusBottomStart">@dimen/text_input_layout_border_radius_16</item>
-        <item name="boxStrokeColor">@color/text_input_layout_box_stroke_color_primary</item>
-        <item name="boxStrokeWidth">@dimen/text_input_layout_stroke_width</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/border_radius_16</item>
+        <item name="boxCornerRadiusTopStart">@dimen/border_radius_16</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/border_radius_16</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/border_radius_16</item>
+        <item name="boxStrokeColor">@color/color_primary</item>
+        <item name="boxStrokeWidth">@dimen/stroke_width_1</item>
         <item name="android:textColorHint">@color/color_text_secondary</item>
         <item name="startIconTint">@null</item>
-        <item name="hintTextColor">@color/color_text_primary</item>
+        <item name="hintTextColor">@color/color_primary</item>
     </style>
 
     <style name="TextInputEditText.InTime" parent="ThemeOverlay.Material3.TextInputEditText">
@@ -110,25 +123,21 @@
         <item name="android:imeOptions">actionNext</item>
     </style>
 
-    <!--    OTP    -->
-
     <style name="PinView.InTime" parent="PinWidget.PinView">
         <item name="android:cursorVisible">false</item>
         <item name="hideLineWhenFilled">false</item>
         <item name="lineColor">@drawable/background_otp_pin</item>
-        <item name="lineWidth">@dimen/otp_stroke_width_1</item>
+        <item name="lineWidth">@dimen/stroke_width_1</item>
         <item name="viewType">rectangle</item>
         <item name="itemCount">4</item>
         <item name="itemHeight">@dimen/dimen_72</item>
         <item name="itemWidth">@dimen/dimen_72</item>
-        <item name="itemSpacing">@dimen/otp_spacing_8</item>
-        <item name="itemRadius">@dimen/otp_border_radius_8</item>
+        <item name="itemSpacing">@dimen/dimen_4</item>
+        <item name="itemRadius">@dimen/border_radius_8</item>
         <item name="android:textColor">@color/color_text_primary</item>
         <item name="android:textSize">@dimen/text_32</item>
         <item name="android:inputType">number</item>
     </style>
-
-    <!--    TouchOverlay    -->
 
     <style name="TouchOverlay.InTime" parent="">
         <item name="android:background">@color/semi_transparent</item>
@@ -137,45 +146,8 @@
         <item name="android:focusable">true</item>
     </style>
 
-    <!--    Signing TextsStyle    -->
-
-    <style name="TextView.PageDefinition.InTime" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_sixty</item>
-        <item name="android:textSize">@dimen/text_32</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textAlignment">center</item>
-    </style>
-
-    <style name="TextView.PageDetails.InTime" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_fifty</item>
-        <item name="android:textSize">@dimen/text_16</item>
-        <item name="android:textAlignment">center</item>
-    </style>
-
-    <style name="TextView.SigningAction.InTime" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_primary</item>
-        <item name="android:textSize">@dimen/text_16</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
-    <!--    -->
-    <!--    -->
-    <!---->
-
-    <style name="TextView.NonSigningAction.InTime" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/color_text_fifty</item>
-        <item name="android:textSize">@dimen/text_16</item>
-    </style>
-
-    <style name="CardView.InTime" parent="Widget.MaterialComponents.CardView">
-        <item name="cardBackgroundColor">@color/white</item>
-        <item name="cardCornerRadius">@dimen/border_radius_16</item>
-        <item name="strokeColor">@color/color_outline</item>
-        <item name="strokeWidth">@dimen/stroke_width_1</item>
-    </style>
-
     <style name="BottomNavigationView.InTime" parent="Widget.Material3.BottomNavigationView">
-        <item name="android:background">@color/white</item>
+        <item name="android:background">@color/color_container</item>
         <item name="itemActiveIndicatorStyle">@style/BottomNavView.ActiveIndicator.InTime</item>
         <item name="itemIconTint">@color/color_on_primary</item>
         <item name="itemTextColor">@color/color_on_primary</item>
@@ -237,7 +209,7 @@
     </style>
 
     <style name="CalendarView.InTime" parent="">
-        <item name="headerColor">@color/white</item>
+        <item name="headerColor">@color/color_container</item>
         <item name="pagesColor">@color/transparent</item>
         <item name="headerLabelColor">@color/color_text_fifty</item>
         <item name="todayLabelColor">@color/color_primary</item>
@@ -257,7 +229,7 @@
     </style>
 
     <style name="TextView.AmPm.Unselected.InTime" parent="TextView.AmPm.InTime">
-        <item name="android:background">@color/white</item>
+        <item name="android:background">@color/color_container</item>
     </style>
 
     <style name="TextView.AmPm.Selected.InTime" parent="TextView.AmPm.InTime">
@@ -286,29 +258,29 @@
     </style>
 
     <style name="CardView.Task.InTime" parent="Widget.MaterialComponents.CardView">
-        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardBackgroundColor">@color/color_container</item>
         <item name="cardCornerRadius">@dimen/border_radius_16</item>
         <item name="strokeColor">@color/color_card_task_outline</item>
         <item name="strokeWidth">@dimen/stroke_width_1</item>
     </style>
 
     <style name="CardView.Project.InTime" parent="Widget.MaterialComponents.CardView">
-        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardBackgroundColor">@color/color_container</item>
         <item name="cardCornerRadius">@dimen/border_radius_16</item>
         <item name="strokeColor">@color/color_card_project_outline</item>
         <item name="strokeWidth">@dimen/stroke_width_1</item>
     </style>
 
     <style name="InTime.CardView.Date" parent="Widget.MaterialComponents.CardView">
-        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardBackgroundColor">@color/color_container</item>
         <item name="cardCornerRadius">@dimen/border_radius_16</item>
-        <item name="strokeColor">@color/white</item>
+        <item name="strokeColor">@color/color_container</item>
         <item name="strokeWidth">@dimen/stroke_width_1</item>
         <item name="cardElevation">@dimen/card_elevation</item>
     </style>
 
     <style name="InTime.CardView.ProjectTasks" parent="Widget.MaterialComponents.CardView">
-        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardBackgroundColor">@color/color_container</item>
         <item name="cardCornerRadius">@dimen/border_radius_16</item>
         <item name="strokeColor">@color/color_on_primary</item>
         <item name="strokeWidth">@dimen/stroke_width_1</item>
@@ -319,16 +291,12 @@
     </style>
 
     <style name="PopupMenuStyle" parent="Widget.AppCompat.PopupMenu">
-        <item name="android:popupBackground">@color/white</item>
+        <item name="android:popupBackground">@color/color_container</item>
     </style>
 
     <dimen name="text_24">24sp</dimen>
     <dimen name="card_elevation_2">2dp</dimen>
     <dimen name="text_48">48sp</dimen>
-    <dimen name="otp_stroke_width_1">1dp</dimen>
-    <dimen name="otp_border_radius_8">8dp</dimen>
-    <dimen name="otp_spacing_4">8dp</dimen>
-    <dimen name="otp_spacing_8">8dp</dimen>
 
     <style name="FloatingActionButton.InTime" parent="Widget.MaterialComponents.FloatingActionButton">
         <item name="android:layout_gravity">bottom|end</item>
@@ -340,7 +308,7 @@
     </style>
 
     <style name="CardView.MemberCard.InTime" parent="Widget.MaterialComponents.CardView">
-        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardBackgroundColor">@color/color_container</item>
         <item name="cardCornerRadius">@dimen/border_radius_16</item>
         <item name="strokeWidth">1dp</item>
         <item name="cardElevation">0dp</item>
@@ -351,6 +319,11 @@
         <item name="android:textSize">@dimen/text_16</item>
         <item name="android:gravity">center</item>
         <item name="android:lineSpacingExtra">@dimen/line_space_extra</item>
+    </style>
+
+    <style name="TextView.Text1.InTime" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textSize">@dimen/text_16</item>
     </style>
 
     <style name="TextView.Text2.InTime" parent="Widget.AppCompat.TextView">
@@ -380,6 +353,11 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="TextView.Text7.InTime" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/color_text_fifty</item>
+        <item name="android:textSize">@dimen/text_16</item>
+    </style>
+
     <style name="TextView.Text3.InTime1" parent="Widget.AppCompat.TextView">
         <item name="android:textColor">@color/color_text_secondary</item>
         <item name="android:textSize">@dimen/text_16</item>
@@ -402,17 +380,98 @@
 
     <!-- Authentication design system -->
     <style name="TextView.AuthTitle" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/auth_text_primary</item>
+        <item name="android:textColor">@color/ux_text_primary</item>
         <item name="android:textSize">26sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:gravity">center</item>
+        <item name="android:gravity">start</item>
     </style>
 
     <style name="TextView.AuthSubtitle" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/auth_text_secondary</item>
+        <item name="android:textColor">@color/ux_text_secondary</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:gravity">center</item>
+        <item name="android:gravity">start</item>
         <item name="android:lineSpacingExtra">3dp</item>
     </style>
 
+
+    <!-- First-entry / authentication components. Kept separate from app-wide styles. -->
+    <style name="TextView.UxBrandPrimary" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/ux_on_primary</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextView.UxBrandOnboardingPrimary" parent="TextView.UxBrandPrimary">
+        <item name="android:textColor">@color/ux_text_primary</item>
+    </style>
+    <style name="TextView.UxBrandOnboardingSecondary" parent="TextView.UxBrandPrimary">
+        <item name="android:textColor">@color/ux_primary</item>
+    </style>
+    <style name="TextView.UxBrandSecondary" parent="TextView.UxBrandPrimary">
+        <item name="android:textColor">@color/ux_surface_variant</item>
+    </style>
+    <style name="MaterialButton.UxPrimary" parent="Widget.MaterialComponents.Button">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">@dimen/ux_button_height</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">@dimen/button_text_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ux_on_primary</item>
+        <item name="backgroundTint">@color/ux_primary</item>
+        <item name="cornerRadius">@dimen/button_border_radius</item>
+    </style>
+    <style name="MaterialButton.UxSecondary" parent="MaterialButton.UxPrimary">
+        <item name="backgroundTint">@color/ux_surface</item>
+        <item name="android:textColor">@color/ux_primary</item>
+        <item name="strokeColor">@color/ux_outline</item>
+        <item name="strokeWidth">@dimen/button_stroke_width</item>
+    </style>
+    <style name="TextInputLayout.Ux" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopEnd">@dimen/border_radius_16</item>
+        <item name="boxCornerRadiusTopStart">@dimen/border_radius_16</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/border_radius_16</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/border_radius_16</item>
+        <item name="boxStrokeColor">@color/ux_primary</item>
+        <item name="boxStrokeWidth">@dimen/stroke_width_1</item>
+        <item name="android:textColorHint">@color/ux_text_secondary</item>
+        <item name="startIconTint">@color/ux_text_secondary</item>
+        <item name="hintTextColor">@color/ux_primary</item>
+    </style>
+    <style name="TextInputEditText.Ux" parent="ThemeOverlay.Material3.TextInputEditText">
+        <item name="android:textColor">@color/ux_text_primary</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:imeOptions">actionNext</item>
+    </style>
+    <style name="TextView.UxLink" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/ux_primary</item>
+        <item name="android:textSize">@dimen/text_16</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="TextView.UxSupporting" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/ux_text_secondary</item>
+        <item name="android:textSize">@dimen/text_16</item>
+    </style>
+    <style name="PinView.Ux" parent="PinView.InTime">
+        <item name="android:textColor">@color/ux_text_primary</item>
+        <item name="itemWidth">@dimen/ux_otp_cell_size</item>
+        <item name="itemHeight">@dimen/ux_otp_cell_size</item>
+        <item name="itemSpacing">@dimen/ux_otp_cell_spacing</item>
+    </style>
+    <style name="ProgressBar.Ux" parent="Widget.AppCompat.ProgressBar">
+        <item name="android:layout_gravity">center</item>
+        <item name="android:indeterminateTint">@color/ux_on_primary</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+
+    <style name="CardView.UxSigning" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/ux_surface</item>
+        <item name="cardCornerRadius">@dimen/ux_card_radius</item>
+        <item name="strokeColor">@color/ux_outline</item>
+        <item name="strokeWidth">@dimen/ux_card_stroke</item>
+        <item name="cardElevation">@dimen/ux_card_elevation</item>
+    </style>
 </resources>
