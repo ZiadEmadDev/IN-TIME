@@ -70,11 +70,13 @@ class ResetPasswordFragment : Fragment() {
                 ResetPasswordUiState.Idle -> Unit
                 ResetPasswordUiState.Loading -> setLoading(true)
                 is ResetPasswordUiState.Success -> {
+                    setLoading(false)
                     binding.otpPin.setLineColor(Color.GREEN)
                     showMessage("Password Changed Successfully, Sign in now")
                     findNavController().navigate(ResetPasswordFragmentDirections.actionResetPasswordFragmentToSignInFragment())
                 }
                 is ResetPasswordUiState.Error -> {
+                    setLoading(false)
                     showMessage("Error")
                 }
             }

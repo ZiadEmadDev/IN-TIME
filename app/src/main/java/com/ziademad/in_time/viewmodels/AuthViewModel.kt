@@ -78,11 +78,11 @@ class AuthViewModel(
     private val _activeAccountState = MutableLiveData<AccountActivationUiState>(AccountActivationUiState.Idle)
     val activeAccountState: LiveData<AccountActivationUiState> = _activeAccountState
 
-    fun activeAccount(email: String) {
+    fun activeAccount(code: String, email: String) {
         _activeAccountState.value = AccountActivationUiState.Loading
 
         viewModelScope.launch {
-            activeAccountUseCase(email)
+            activeAccountUseCase(code, email)
                 .onSuccess { message -> _activeAccountState.value = AccountActivationUiState.Success(message) }
                 .onFailure { error -> _activeAccountState.value = AccountActivationUiState.Error(error.message ?: FAILED_CONNECT) }
         }

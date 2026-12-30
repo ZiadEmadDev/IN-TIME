@@ -97,7 +97,7 @@ class SignInFragment : Fragment() {
 
                         "you have to activate your account first" -> {
                             val email = binding.emailEditText.text.toString().trim()
-                            val password = binding.passwordEditText.toString().trim()
+                            val password = binding.passwordEditText.text.toString().trim()
                             viewModel.resendActivationCode(email, password)
                             findNavController().navigate(
                                 SignInFragmentDirections.actionSignInFragmentToAccountActivationFragment(
