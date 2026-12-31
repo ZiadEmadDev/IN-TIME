@@ -16,11 +16,14 @@ import com.ziademad.in_time.di.AuthViewModelFactory
 import com.ziademad.in_time.ui.signing.ui_state.ResetPasswordUiState
 import com.ziademad.in_time.ui.signing.utils.AsteriskPasswordTransformation
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
+import com.ziademad.in_time.ui.signing.utils.OtpCountdownTimer
+import com.ziademad.in_time.ui.signing.utils.toDisplayMessage
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class ResetPasswordFragment : Fragment() {
     private var _binding: FragmentResetPasswordBinding? = null
     private val binding get() = _binding!!
+    private var otpCountdownTimer: OtpCountdownTimer? = null
     private val viewModel: AuthViewModel by viewModels {
         AuthViewModelFactory(requireContext().applicationContext)
     }
@@ -72,19 +75,20 @@ class ResetPasswordFragment : Fragment() {
                     )
                 }
                 is ResetPasswordUiState.Error -> {
+                    viewModel.consumeResetPasswordState()
                     setLoading(false)
                     binding.otpPin.setLineColor(Color.RED)
-                    showMessage(state.message)
+                    showMessage(state.error.toDisplayMessage(requireContext()))
                 }
             }
         }
     }
 
     private fun setTimer() {
-        AuthValidator.startTimer()
-        AuthValidator.timer.observe(viewLifecycleOwner) { timer ->
-            binding.otpTimer.text = timer
-        }
+        otpCountdownTimer = OtpCountdownTimer(
+            onTick = { binding.otpTimer.text = it },
+            onCompleted = { binding.otpTimer.text = getString(R.string.resend_otp_in) }
+        ).also(OtpCountdownTimer::start)
     }
 
     private fun clearErrors() {
@@ -127,6 +131,8 @@ class ResetPasswordFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        otpCountdownTimer?.cancel()
+        otpCountdownTimer = null
         super.onDestroyView()
         _binding = null
     }

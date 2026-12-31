@@ -15,6 +15,8 @@ import com.ziademad.in_time.databinding.FragmentSignInBinding
 import com.ziademad.in_time.di.AuthViewModelFactory
 import com.ziademad.in_time.ui.home.HomePage
 import com.ziademad.in_time.ui.signing.ui_state.SignInUiState
+import com.ziademad.in_time.domain.model.auth.AuthError
+import com.ziademad.in_time.ui.signing.utils.toDisplayMessage
 import com.ziademad.in_time.ui.signing.utils.AsteriskPasswordTransformation
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
@@ -81,14 +83,14 @@ class SignInFragment : Fragment() {
                 is SignInUiState.Error -> {
                     viewModel.consumeSignInState()
                     setLoading(false)
-                    when (state.message) {
-                        "user not registered" -> {
+                    when (state.error) {
+                        AuthError.EmailNotRegistered -> {
                             binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
                         }
-                        "wrong password" -> {
+                        AuthError.WrongPassword -> {
                             binding.passwordTextInputLayout.error = getString(R.string.wrong_password)
                         }
-                        "you have to activate your account first" -> {
+                        AuthError.AccountNotActivated -> {
                             val email = binding.emailEditText.text.toString().trim()
                             val password = binding.passwordEditText.text.toString().trim()
                             viewModel.resendActivationCode(email, password)
@@ -96,7 +98,7 @@ class SignInFragment : Fragment() {
                                 SignInFragmentDirections.actionSignInFragmentToAccountActivationFragment(email)
                             )
                         }
-                        else -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
+                        else -> Toast.makeText(requireContext(), state.error.toDisplayMessage(requireContext()), Toast.LENGTH_SHORT).show()
                     }
                 }
             }

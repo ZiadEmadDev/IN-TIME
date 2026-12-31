@@ -9,6 +9,8 @@ import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.ActivityChangePasswordBinding
 import com.ziademad.in_time.di.AuthViewModelFactory
 import com.ziademad.in_time.ui.signing.ui_state.ChangePasswordUiState
+import com.ziademad.in_time.domain.model.auth.AuthError
+import com.ziademad.in_time.ui.signing.utils.toDisplayMessage
 import com.ziademad.in_time.ui.signing.utils.AsteriskPasswordTransformation
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
@@ -64,19 +66,20 @@ class ChangePasswordPage : AppCompatActivity() {
                     finish()
                 }
                 is ChangePasswordUiState.Error -> {
+                    viewModel.consumeChangePasswordState()
                     setLoading(false)
-                    when (state.message) {
-                        "wrong password" -> {
+                    when (state.error) {
+                        AuthError.WrongPassword -> {
                             binding.currentPasswordTextInputLayout.error =
                                 getString(R.string.wrong_password)
                         }
-                        "\"newPassword\" contains an invalid value" -> {
+                        AuthError.PasswordMustBeDifferent -> {
                             binding.newPasswordTextInputLayout.error =
                                 getString(R.string.must_be_different_from_the_current_password)
                             binding.confirmPasswordTextInputLayout.error =
                                 getString(R.string.must_be_different_from_the_current_password)
                         }
-                        else -> showMessage(state.message)
+                        else -> showMessage(state.error.toDisplayMessage(this))
                     }
                 }
             }

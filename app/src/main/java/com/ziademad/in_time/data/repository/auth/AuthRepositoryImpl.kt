@@ -14,13 +14,18 @@ import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInResponseDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_in.toDomain
 import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpResponseDto
+import com.ziademad.in_time.domain.model.auth.AuthError
+import com.ziademad.in_time.domain.model.auth.AuthErrorException
 import com.ziademad.in_time.domain.model.auth.AuthSession
+import com.ziademad.in_time.domain.model.auth.SessionRefreshResult
 import com.ziademad.in_time.domain.repository.auth.AuthRepository
 import com.ziademad.in_time.domain.repository.session.SessionRepository
 import com.ziademad.in_time.network.api.InTimeApiServices
+import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordResponse
 import kotlinx.coroutines.CancellationException
+import java.io.IOException
 
 class AuthRepositoryImpl(
     private val apiService: InTimeApiServices,
@@ -32,13 +37,15 @@ class AuthRepositoryImpl(
         safeApiCall {
             val response = apiService.signIn(SignInRequestDto(email = email, password = password))
             if (!response.isSuccessful) {
-                val error = parseError(response.errorBody()?.string(), SignInResponseDto::class.java)
-                return@safeApiCall Result.failure(Exception(error ?: "HTTP ${response.code()}"))
+                return@safeApiCall serverFailure(
+                    parseError(response.errorBody()?.string(), SignInResponseDto::class.java),
+                    response.code()
+                )
             }
 
             val body = response.body()
             val session = body?.toDomain()
-                ?: return@safeApiCall Result.failure(Exception(body?.message ?: "Sign in failed. Please try again."))
+                ?: return@safeApiCall serverFailure(body?.message ?: "Sign in failed. Please try again.")
 
             sessionRepository.saveTokens(session.accessToken, session.refreshToken)
             Result.success(session)
@@ -54,45 +61,51 @@ class AuthRepositoryImpl(
             SignUpRequestDto(name = name, email = email, phone = phone, password = password)
         )
         if (!response.isSuccessful) {
-            val error = parseError(response.errorBody()?.string(), SignUpResponseDto::class.java)
-            return@safeApiCall Result.failure(Exception(error ?: "HTTP ${response.code()}"))
+            return@safeApiCall serverFailure(
+                parseError(response.errorBody()?.string(), SignUpResponseDto::class.java),
+                response.code()
+            )
         }
 
         val body = response.body()
         if (body?.success == true) {
             Result.success(body.message ?: "Your account was created. Activate it to continue.")
         } else {
-            Result.failure(Exception(body?.message ?: "Sign up failed. Please try again."))
+            serverFailure(body?.message ?: "Sign up failed. Please try again.")
         }
     }
 
     override suspend fun forgetPassword(email: String): Result<String> = safeApiCall {
         val response = apiService.forgetPassword(ForgetPasswordRequestDto(email = email))
         if (!response.isSuccessful) {
-            val error = parseError(response.errorBody()?.string(), ForgetPasswordResponseDto::class.java)
-            return@safeApiCall Result.failure(Exception(error ?: "HTTP ${response.code()}"))
+            return@safeApiCall serverFailure(
+                parseError(response.errorBody()?.string(), ForgetPasswordResponseDto::class.java),
+                response.code()
+            )
         }
 
         val body = response.body()
         if (body?.success == true) {
             Result.success(body.message ?: "Password reset code sent.")
         } else {
-            Result.failure(Exception(body?.message ?: "Unable to send the password reset code."))
+            serverFailure(body?.message ?: "Unable to send the password reset code.")
         }
     }
 
     override suspend fun activeAccount(code: String, email: String): Result<String> = safeApiCall {
         val response = apiService.activeAccount(code, ActivateAccountRequestDto(email = email))
         if (!response.isSuccessful) {
-            val error = parseError(response.errorBody()?.string(), ActivateAccountResponseDto::class.java)
-            return@safeApiCall Result.failure(Exception(error ?: "HTTP ${response.code()}"))
+            return@safeApiCall serverFailure(
+                parseError(response.errorBody()?.string(), ActivateAccountResponseDto::class.java),
+                response.code()
+            )
         }
 
         val body = response.body()
         if (body?.success == true) {
             Result.success(body.message)
         } else {
-            Result.failure(Exception(body?.message ?: "Unable to activate the account."))
+            serverFailure(body?.message ?: "Unable to activate the account.")
         }
     }
 
@@ -102,18 +115,20 @@ class AuthRepositoryImpl(
                 ResendActivationCodeRequestDto(email = email, password = password)
             )
             if (!response.isSuccessful) {
-                val error = parseError(
-                    response.errorBody()?.string(),
-                    ResendActivationCodeResponseDto::class.java
+                return@safeApiCall serverFailure(
+                    parseError(
+                        response.errorBody()?.string(),
+                        ResendActivationCodeResponseDto::class.java
+                    ),
+                    response.code()
                 )
-                return@safeApiCall Result.failure(Exception(error ?: "HTTP ${response.code()}"))
             }
 
             val body = response.body()
             if (body?.success == true) {
                 Result.success(body.message)
             } else {
-                Result.failure(Exception(body?.message ?: "Unable to resend the activation code."))
+                serverFailure(body?.message ?: "Unable to resend the activation code.")
             }
         }
 
@@ -132,15 +147,17 @@ class AuthRepositoryImpl(
             )
         )
         if (!response.isSuccessful) {
-            val error = parseError(response.errorBody()?.string(), ResetPasswordResponseDto::class.java)
-            return@safeApiCall Result.failure(Exception(error ?: "HTTP ${response.code()}"))
+            return@safeApiCall serverFailure(
+                parseError(response.errorBody()?.string(), ResetPasswordResponseDto::class.java),
+                response.code()
+            )
         }
 
         val body = response.body()
         if (body?.success.equals("true", ignoreCase = true)) {
             Result.success(body?.message ?: "Password reset successfully.")
         } else {
-            Result.failure(Exception(body?.message ?: "Unable to reset the password."))
+            serverFailure(body?.message ?: "Unable to reset the password.")
         }
     }
 
@@ -150,7 +167,7 @@ class AuthRepositoryImpl(
         confirmPassword: String
     ): Result<Unit> = safeApiCall {
         val accessToken = sessionRepository.getAccessToken()
-            ?: return@safeApiCall Result.failure(Exception("Your session has expired. Please sign in again."))
+            ?: return@safeApiCall Result.failure(AuthErrorException(AuthError.Unauthorized))
 
         val response = apiService.changePassword(
             "Bearer $accessToken",
@@ -162,15 +179,54 @@ class AuthRepositoryImpl(
         )
 
         if (!response.isSuccessful) {
-            val error = parseError(response.errorBody()?.string(), ChangePasswordResponse::class.java)
-            return@safeApiCall Result.failure(Exception(error ?: "HTTP ${response.code()}"))
+            return@safeApiCall serverFailure(
+                parseError(response.errorBody()?.string(), ChangePasswordResponse::class.java),
+                response.code()
+            )
         }
 
         val body = response.body()
         if (body?.success == true) {
             Result.success(Unit)
         } else {
-            Result.failure(Exception(body?.message ?: "Unable to change the password."))
+            serverFailure(body?.message ?: "Unable to change the password.")
+        }
+    }
+
+    override suspend fun refreshSession(refreshToken: String): SessionRefreshResult {
+        return try {
+            val response = apiService.refreshToken(RefreshTokenRequest(refreshToken))
+            if (!response.isSuccessful) {
+                return if (response.code() == 401 || response.code() == 403) {
+                    SessionRefreshResult.InvalidRefreshToken
+                } else {
+                    SessionRefreshResult.TemporaryFailure(
+                        IOException("Session refresh failed with HTTP ${response.code()}.")
+                    )
+                }
+            }
+
+            val body = response.body()
+                ?: return SessionRefreshResult.TemporaryFailure(
+                    IllegalStateException("The refresh endpoint returned an empty response.")
+                )
+
+            if (!body.success) return SessionRefreshResult.InvalidRefreshToken
+
+            val newAccessToken = body.newAccessToken
+            val newRefreshToken = body.newRefreshToken
+            if (newAccessToken.isBlank() || newRefreshToken.isBlank()) {
+                return SessionRefreshResult.TemporaryFailure(
+                    IllegalStateException("The refresh endpoint returned incomplete tokens.")
+                )
+            }
+
+            sessionRepository.saveTokens(newAccessToken, newRefreshToken)
+            SessionRefreshResult.Refreshed
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            SessionRefreshResult.TemporaryFailure(exception)
         }
     }
 
@@ -179,9 +235,31 @@ class AuthRepositoryImpl(
             block()
         } catch (exception: CancellationException) {
             throw exception
-        } catch (exception: Exception) {
+        } catch (exception: IOException) {
+            Result.failure(AuthErrorException(AuthError.Network))
+        } catch (exception: AuthErrorException) {
             Result.failure(exception)
+        } catch (exception: Exception) {
+            Result.failure(AuthErrorException(AuthError.Unknown(exception.message)))
         }
+    }
+
+    private fun <T> serverFailure(message: String?, statusCode: Int? = null): Result<T> {
+        val normalizedMessage = message?.trim()?.lowercase()
+        val error = when (normalizedMessage) {
+            "user not registered" -> AuthError.EmailNotRegistered
+            "wrong password" -> AuthError.WrongPassword
+            "you have to activate your account first" -> AuthError.AccountNotActivated
+            "this email already exists" -> AuthError.EmailAlreadyExists
+            "\"newpassword\" contains an invalid value" -> AuthError.PasswordMustBeDifferent
+            "invalid otp", "invalid otp code", "wrong otp", "invalid verification code" ->
+                AuthError.InvalidOtp
+            else -> when (statusCode) {
+                401, 403 -> AuthError.Unauthorized
+                else -> AuthError.Server(message ?: "Request failed. Please try again.")
+            }
+        }
+        return Result.failure(AuthErrorException(error))
     }
 
     private fun <T> parseError(json: String?, type: Class<T>): String? {

@@ -10,6 +10,9 @@ import androidx.lifecycle.lifecycleScope
 import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.data.local.session.SessionManager
+import com.ziademad.in_time.data.repository.auth.AuthRepositoryImpl
+import com.ziademad.in_time.network.api.InTimeApi
+import com.ziademad.in_time.domain.use_case.auth.RefreshSessionUseCase
 import com.ziademad.in_time.domain.use_case.startup.DetermineStartDestinationUseCase
 import com.ziademad.in_time.domain.use_case.startup.StartDestination
 import com.ziademad.in_time.ui.home.HomePage
@@ -28,9 +31,11 @@ class StartupScreen : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         // The launcher Activity is the composition root for startup dependencies.
+        val sessionRepository = SessionManager(applicationContext)
+        val authRepository = AuthRepositoryImpl(InTimeApi.retrofitService, sessionRepository)
         determineStartDestination = DetermineStartDestinationUseCase(
             onboardingRepository = OnboardingPreferences(applicationContext),
-            sessionRepository = SessionManager(applicationContext)
+            refreshSessionUseCase = RefreshSessionUseCase(authRepository, sessionRepository)
         )
 
         splashScreen.setKeepOnScreenCondition { isResolving }
@@ -63,8 +68,8 @@ class StartupScreen : AppCompatActivity() {
         if (isFinishing || isDestroyed) return
 
         AlertDialog.Builder(this)
-            .setTitle(R.string.startup_storage_error_title)
-            .setMessage(R.string.startup_storage_error_message)
+            .setTitle(R.string.startup_error_title)
+            .setMessage(R.string.startup_error_message)
             .setCancelable(false)
             .setPositiveButton(R.string.retry) { _, _ -> resolveStartDestination() }
             .setNegativeButton(R.string.close) { _, _ -> finish() }

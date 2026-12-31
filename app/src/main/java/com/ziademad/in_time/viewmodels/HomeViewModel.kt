@@ -7,8 +7,9 @@ import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.ziademad.in_time.network.api.InTimeApi
 import com.ziademad.in_time.data.local.session.SessionManager
-import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenRequest
-import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenResponse
+import com.ziademad.in_time.data.repository.auth.AuthRepositoryImpl
+import com.ziademad.in_time.domain.model.auth.SessionRefreshResult
+import com.ziademad.in_time.domain.use_case.auth.RefreshSessionUseCase
 import com.ziademad.in_time.network.auth.sign_out.SignOutRequest
 import com.ziademad.in_time.network.notification.Record
 import com.ziademad.in_time.network.profile.ProfileManager
@@ -25,30 +26,19 @@ class HomeViewModel(context: Context) : ViewModel() {
     }
 
     private val sessionManager = SessionManager(context.applicationContext)
+    private val authRepository = AuthRepositoryImpl(InTimeApi.retrofitService, sessionManager)
+    private val refreshSessionUseCase = RefreshSessionUseCase(authRepository, sessionManager)
     private val profileManager = ProfileManager(context)
 
     private val _refreshTokenMessage = MutableLiveData<String>()
     val refreshTokenMessage get() = _refreshTokenMessage
 
     fun refreshToken() {
-
         viewModelScope.launch {
-            val request = RefreshTokenRequest(sessionManager.getRefreshToken().toString())
-
-            try {
-                val response = InTimeApi.retrofitService.refreshToken(request)
-                if (response.isSuccessful) {
-                    sessionManager.saveAccessToken(response.body()?.newAccessToken.toString())
-                    sessionManager.saveRefreshToken(response.body()?.newRefreshToken.toString())
-                    _refreshTokenMessage.value = response.body()?.success.toString()
-                } else {
-                    val errorResponse = response.errorBody()?.string()
-                    val errorRefreshTokenResponse =
-                        Gson().fromJson(errorResponse, RefreshTokenResponse::class.java)
-                    _refreshTokenMessage.value = errorRefreshTokenResponse?.message.toString()
-                }
-            } catch (e: Exception) {
-                _refreshTokenMessage.value = FAILED_CONNECT
+            _refreshTokenMessage.value = when (refreshSessionUseCase()) {
+                SessionRefreshResult.Refreshed -> "true"
+                SessionRefreshResult.InvalidRefreshToken -> "false"
+                is SessionRefreshResult.TemporaryFailure -> FAILED_CONNECT
             }
         }
     }

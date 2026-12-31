@@ -1,11 +1,6 @@
 package com.ziademad.in_time.ui.signing.utils
 
-import android.annotation.SuppressLint
-import android.os.CountDownTimer
 import android.util.Patterns
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
-import java.util.concurrent.TimeUnit
 
 object AuthValidator {
 
@@ -47,31 +42,6 @@ object AuthValidator {
         if (otpCode.isBlank()) return OTP_CODE_IS_EMPTY
         if (otpCode.length != 4 || !otpCode.all(Char::isDigit)) return OTP_CODE_MUST_BE__DIGITS
         return VALIDATED
-    }
-
-    const val MILLIS_IN_FUTURE = 5 * 60 * 1000
-    const val COUNT_DOWN_INTERVAL = 1000
-
-    private val _timer = MutableLiveData("05:00")
-    val timer: LiveData<String> = _timer
-
-    private val countDownTimer =
-        object : CountDownTimer(MILLIS_IN_FUTURE.toLong(), COUNT_DOWN_INTERVAL.toLong()) {
-            @SuppressLint("DefaultLocale")
-            override fun onTick(millisUntilFinished: Long) {
-                val minutes = TimeUnit.MILLISECONDS.toMinutes(millisUntilFinished)
-                val seconds = TimeUnit.MILLISECONDS.toSeconds(millisUntilFinished) -
-                    TimeUnit.MINUTES.toSeconds(minutes)
-                _timer.postValue(String.format("in %02d:%02d", minutes, seconds))
-            }
-
-            override fun onFinish() {
-                _timer.postValue("Now")
-            }
-        }
-
-    fun startTimer() {
-        countDownTimer.start()
     }
 
     private const val USERNAME_IS_EMPTY = "Username is empty"

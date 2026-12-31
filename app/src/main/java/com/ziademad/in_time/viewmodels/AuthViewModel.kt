@@ -4,6 +4,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ziademad.in_time.domain.model.auth.AuthError
+import com.ziademad.in_time.domain.model.auth.AuthErrorException
 import com.ziademad.in_time.domain.repository.session.SessionRepository
 import com.ziademad.in_time.domain.use_case.auth.ActiveAccountUseCase
 import com.ziademad.in_time.domain.use_case.auth.ChangePasswordUseCase
@@ -20,6 +22,7 @@ import com.ziademad.in_time.ui.signing.ui_state.ResetPasswordUiState
 import com.ziademad.in_time.ui.signing.ui_state.SignInUiState
 import com.ziademad.in_time.ui.signing.ui_state.SignUpUiState
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 class AuthViewModel(
     private val sessionRepository: SessionRepository,
@@ -32,10 +35,6 @@ class AuthViewModel(
     private val changePasswordUseCase: ChangePasswordUseCase
 ) : ViewModel() {
 
-    companion object {
-        private const val FAILED_CONNECT = "Failed to connect. Please try again."
-    }
-
     private val _signInState = MutableLiveData<SignInUiState>(SignInUiState.Idle)
     val signInState: LiveData<SignInUiState> = _signInState
 
@@ -45,7 +44,7 @@ class AuthViewModel(
             signInUseCase(email, password).onSuccess { session ->
                 _signInState.value = SignInUiState.Success(session)
             }.onFailure { error ->
-                _signInState.value = SignInUiState.Error(error.message ?: FAILED_CONNECT)
+                _signInState.value = SignInUiState.Error(error.toAuthError())
             }
         }
     }
@@ -59,7 +58,7 @@ class AuthViewModel(
             signUpUseCase(name, email, phone, password).onSuccess { message ->
                 _signUpState.value = SignUpUiState.Success(message)
             }.onFailure { error ->
-                _signUpState.value = SignUpUiState.Error(error.message ?: FAILED_CONNECT)
+                _signUpState.value = SignUpUiState.Error(error.toAuthError())
             }
         }
     }
@@ -74,7 +73,7 @@ class AuthViewModel(
             forgetPasswordUseCase(email).onSuccess { message ->
                 _forgetPasswordState.value = ForgetPasswordUiState.Success(message)
             }.onFailure { error ->
-                _forgetPasswordState.value = ForgetPasswordUiState.Error(error.message ?: FAILED_CONNECT)
+                _forgetPasswordState.value = ForgetPasswordUiState.Error(error.toAuthError())
             }
         }
     }
@@ -89,7 +88,7 @@ class AuthViewModel(
             activeAccountUseCase(code, email).onSuccess { message ->
                 _activeAccountState.value = AccountActivationUiState.Success(message)
             }.onFailure { error ->
-                _activeAccountState.value = AccountActivationUiState.Error(error.message ?: FAILED_CONNECT)
+                _activeAccountState.value = AccountActivationUiState.Error(error.toAuthError())
             }
         }
     }
@@ -106,7 +105,7 @@ class AuthViewModel(
                 _resendActivationCodeState.value = ResendActivationCodeUiState.Success(message)
             }.onFailure { error ->
                 _resendActivationCodeState.value =
-                    ResendActivationCodeUiState.Error(error.message ?: FAILED_CONNECT)
+                    ResendActivationCodeUiState.Error(error.toAuthError())
             }
         }
     }
@@ -121,7 +120,7 @@ class AuthViewModel(
             resetPasswordUseCase(code, email, password, confirmPassword).onSuccess { message ->
                 _resetPasswordState.value = ResetPasswordUiState.Success(message)
             }.onFailure { error ->
-                _resetPasswordState.value = ResetPasswordUiState.Error(error.message ?: FAILED_CONNECT)
+                _resetPasswordState.value = ResetPasswordUiState.Error(error.toAuthError())
             }
         }
     }
@@ -136,10 +135,16 @@ class AuthViewModel(
             changePasswordUseCase(currentPassword, newPassword, confirmPassword)
                 .onSuccess { _changePasswordState.value = ChangePasswordUiState.Success }
                 .onFailure { error ->
-                    _changePasswordState.value =
-                        ChangePasswordUiState.Error(error.message ?: FAILED_CONNECT)
+                    _changePasswordState.value = ChangePasswordUiState.Error(error.toAuthError())
                 }
         }
+    }
+
+    private fun Throwable.toAuthError(): AuthError = when (this) {
+        is AuthErrorException -> authError
+        is IllegalArgumentException -> AuthError.Validation(message ?: "Invalid input.")
+        is IOException -> AuthError.Network
+        else -> AuthError.Unknown(message)
     }
 
     fun consumeSignInState() { _signInState.value = SignInUiState.Idle }
@@ -150,6 +155,7 @@ class AuthViewModel(
         _resendActivationCodeState.value = ResendActivationCodeUiState.Idle
     }
     fun consumeResetPasswordState() { _resetPasswordState.value = ResetPasswordUiState.Idle }
+    fun consumeChangePasswordState() { _changePasswordState.value = ChangePasswordUiState.Idle }
 
     fun clearSession() {
         viewModelScope.launch { sessionRepository.clearTokens() }

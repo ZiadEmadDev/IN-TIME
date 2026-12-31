@@ -1,6 +1,7 @@
 package com.ziademad.in_time.domain.repository.auth
 
 import com.ziademad.in_time.domain.model.auth.AuthSession
+import com.ziademad.in_time.domain.model.auth.SessionRefreshResult
 
 interface AuthRepository {
     suspend fun signIn(email: String, password: String): Result<AuthSession>
@@ -14,4 +15,5 @@ interface AuthRepository {
         newPassword: String,
         confirmPassword: String
     ): Result<Unit>
+    suspend fun refreshSession(refreshToken: String): SessionRefreshResult
 }
