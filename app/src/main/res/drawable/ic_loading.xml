@@ -21,7 +21,7 @@
         android:pathData="M307.5,28.5m-28.5,0a28.5,28.5 0,1 1,57 0a28.5,28.5 0,1 1,-57 0" />
 
     <path
-        android:fillColor="@color/color_primary"
+        android:fillColor="@color/primary"
         android:pathData="M400.5,28.5m-28.5,0a28.5,28.5 0,1 1,57 0a28.5,28.5 0,1 1,-57 0" />
 
 </vector>

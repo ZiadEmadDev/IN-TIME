@@ -115,11 +115,11 @@ class ProjectsTasksAdapter(
             holder.taskStatus.text = context.getString(R.string.completed)
         } else {
             holder.projectTaskCard.strokeColor =
-                ContextCompat.getColor(context, R.color.color_primary)
+                ContextCompat.getColor(context, R.color.primary)
             holder.taskStatusCard.setCardBackgroundColor(
                 ContextCompat.getColor(
                     context,
-                    R.color.color_primary
+                    R.color.primary
                 )
             )
             holder.taskStatus.text = context.getString(R.string.in_progress)

@@ -20,8 +20,8 @@
     <!--    Onboarding Dots Indicator    -->
 
     <style name="DotsIndicator.Onboarding.InTime" parent="">
-        <item name="dotsColor">@color/color_thirty</item>
-        <item name="selectedDotColor">@color/color_primary</item>
+        <item name="dotsColor">@color/thirty</item>
+        <item name="selectedDotColor">@color/primary</item>
         <item name="dotsSize">@dimen/dimen_8</item>
         <item name="dotsSpacing">@dimen/dimen_4</item>
         <item name="progressMode">true</item>
@@ -58,17 +58,17 @@
         <item name="android:letterSpacing">0</item>
         <item name="android:textAllCaps">false</item>
         <item name="cornerRadius">@dimen/button_border_radius</item>
-        <item name="backgroundTint">@color/color_button_primary</item>
-        <item name="android:textColor">@color/color_button_on_primary</item>
+        <item name="backgroundTint">@color/button_primary</item>
+        <item name="android:textColor">@color/button_on_primary</item>
         <item name="android:textSize">@dimen/button_text_size</item>
     </style>
 
     <!--    Secondary Button    -->
 
     <style name="MaterialButton.White.InTime" parent="MaterialButton.Purple.InTime">
-        <item name="backgroundTint">@color/color_button_secondary</item>
-        <item name="android:textColor">@color/color_button_on_secondary</item>
-        <item name="strokeColor">@color/color_button_out_secondary</item>
+        <item name="backgroundTint">@color/button_secondary</item>
+        <item name="android:textColor">@color/button_on_secondary</item>
+        <item name="strokeColor">@color/button_out_secondary</item>
         <item name="strokeWidth">@dimen/button_stroke_width</item>
     </style>
 
@@ -78,14 +78,14 @@
 
     <style name="ProgressBar.PurpleButtons.InTime" parent="Widget.AppCompat.ProgressBar">
         <item name="android:layout_gravity">center</item>
-        <item name="android:indeterminateTint">@color/color_button_on_primary</item>
+        <item name="android:indeterminateTint">@color/button_on_primary</item>
         <item name="android:visible">false</item>
     </style>
 
     <!--    Secondary Button    -->
 
     <style name="ProgressBar.WhiteButtons.InTime" parent="ProgressBar.PurpleButtons.InTime">
-        <item name="android:indeterminateTint">@color/color_button_on_secondary</item>
+        <item name="android:indeterminateTint">@color/button_on_secondary</item>
     </style>
 
     <!--    Signing    -->
@@ -97,7 +97,7 @@
         <item name="boxCornerRadiusTopStart">@dimen/text_input_layout_border_radius_16</item>
         <item name="boxCornerRadiusBottomEnd">@dimen/text_input_layout_border_radius_16</item>
         <item name="boxCornerRadiusBottomStart">@dimen/text_input_layout_border_radius_16</item>
-        <item name="boxStrokeColor">@color/text_input_layout_box_stroke_color_primary</item>
+        <item name="boxStrokeColor">@color/primary</item>
         <item name="boxStrokeWidth">@dimen/text_input_layout_stroke_width</item>
         <item name="android:textColorHint">@color/color_text_secondary</item>
         <item name="startIconTint">@null</item>
@@ -170,15 +170,15 @@
     <style name="CardView.InTime" parent="Widget.MaterialComponents.CardView">
         <item name="cardBackgroundColor">@color/white</item>
         <item name="cardCornerRadius">@dimen/border_radius_16</item>
-        <item name="strokeColor">@color/color_outline</item>
+        <item name="strokeColor">@color/surface_outline</item>
         <item name="strokeWidth">@dimen/stroke_width_1</item>
     </style>
 
     <style name="BottomNavigationView.InTime" parent="Widget.Material3.BottomNavigationView">
         <item name="android:background">@color/white</item>
         <item name="itemActiveIndicatorStyle">@style/BottomNavView.ActiveIndicator.InTime</item>
-        <item name="itemIconTint">@color/color_on_primary</item>
-        <item name="itemTextColor">@color/color_on_primary</item>
+        <item name="itemIconTint">@color/on_primary</item>
+        <item name="itemTextColor">@color/on_primary</item>
         <item name="labelVisibilityMode">labeled</item>
     </style>
 
@@ -233,17 +233,17 @@
         <item name="android:elevation">@dimen/card_elevation_2</item>
         <item name="icon">@drawable/ic_flag</item>
         <item name="iconGravity">start</item>
-        <item name="iconTint">@color/color_primary</item>
+        <item name="iconTint">@color/primary</item>
     </style>
 
     <style name="CalendarView.InTime" parent="">
         <item name="headerColor">@color/white</item>
         <item name="pagesColor">@color/transparent</item>
         <item name="headerLabelColor">@color/color_text_fifty</item>
-        <item name="todayLabelColor">@color/color_primary</item>
+        <item name="todayLabelColor">@color/primary</item>
         <item name="daysLabelsColor">@color/color_text_sixty</item>
         <item name="anotherMonthsDaysLabelsColor">@color/color_text_eighty</item>
-        <item name="selectionColor">@color/color_primary</item>
+        <item name="selectionColor">@color/primary</item>
         <item name="selectionLabelColor">@color/color_text_thirty</item>
         <item name="forwardButtonSrc">@drawable/ic_calender_next</item>
         <item name="previousButtonSrc">@drawable/ic_calender_previous</item>
@@ -261,13 +261,13 @@
     </style>
 
     <style name="TextView.AmPm.Selected.InTime" parent="TextView.AmPm.InTime">
-        <item name="android:background">@color/color_primary</item>
+        <item name="android:background">@color/primary</item>
     </style>
 
     <style name="SearchBar.InTime" parent="Widget.AppCompat.EditText">
         <item name="android:lines">1</item>
         <item name="android:background">@drawable/background_search_bar</item>
-        <item name="drawableTint">@color/color_on_primary</item>
+        <item name="drawableTint">@color/on_primary</item>
         <item name="android:textColor">@color/color_text_secondary</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColorHint">@color/color_text_seventy</item>
@@ -280,8 +280,8 @@
         <item name="android:padding">@dimen/dimen_4</item>
         <item name="tabGravity">center</item>
         <item name="tabMode">scrollable</item>
-        <item name="tabIndicatorColor">@color/color_primary</item>
-        <item name="tabSelectedTextColor">@color/color_primary</item>
+        <item name="tabIndicatorColor">@color/primary</item>
+        <item name="tabSelectedTextColor">@color/primary</item>
         <item name="tabTextColor">@color/color_text_sixty</item>
     </style>
 
@@ -310,12 +310,12 @@
     <style name="InTime.CardView.ProjectTasks" parent="Widget.MaterialComponents.CardView">
         <item name="cardBackgroundColor">@color/white</item>
         <item name="cardCornerRadius">@dimen/border_radius_16</item>
-        <item name="strokeColor">@color/color_on_primary</item>
+        <item name="strokeColor">@color/on_primary</item>
         <item name="strokeWidth">@dimen/stroke_width_1</item>
     </style>
 
     <style name="InTime.PickerDialogTheme" parent="Theme.AppCompat.Light.Dialog">
-        <item name="colorAccent">@color/color_primary</item>
+        <item name="colorAccent">@color/primary</item>
     </style>
 
     <style name="PopupMenuStyle" parent="Widget.AppCompat.PopupMenu">
@@ -332,7 +332,7 @@
 
     <style name="FloatingActionButton.InTime" parent="Widget.MaterialComponents.FloatingActionButton">
         <item name="android:layout_gravity">bottom|end</item>
-        <item name="backgroundTint">@color/color_primary</item>
+        <item name="backgroundTint">@color/primary</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
         <item name="android:importantForAccessibility">no</item>
@@ -397,22 +397,6 @@
     <style name="TextView.Text11.InTime" parent="Widget.AppCompat.TextView">
         <item name="android:textColor">@color/grey_8</item>
         <item name="android:textSize">@dimen/text_16</item>
-    </style>
-
-
-    <!-- Authentication design system -->
-    <style name="TextView.AuthTitle" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/auth_text_primary</item>
-        <item name="android:textSize">26sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:gravity">center</item>
-    </style>
-
-    <style name="TextView.AuthSubtitle" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@color/auth_text_secondary</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:gravity">center</item>
-        <item name="android:lineSpacingExtra">3dp</item>
     </style>
 
 </resources>

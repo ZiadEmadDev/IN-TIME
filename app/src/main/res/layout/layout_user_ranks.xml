@@ -17,7 +17,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:textColor="@color/color_on_primary"
+            android:textColor="@color/on_primary"
             android:textSize="18sp"
             android:textStyle="bold"
             tools:text="#1" />
@@ -28,7 +28,7 @@
             android:layout_height="50dp"
             android:layout_marginStart="@dimen/standard_10"
             android:src="@drawable/ic_profile_default"
-            app:civ_border_color="@color/color_on_primary"
+            app:civ_border_color="@color/on_primary"
             app:civ_border_width="1dp"
             tools:ignore="ImageContrastCheck" />
 
@@ -73,12 +73,12 @@
                     android:id="@+id/profilePoints"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@color/color_outline"
+                    android:background="@color/surface_outline"
                     android:minWidth="@dimen/standard_50"
                     android:paddingHorizontal="@dimen/standard_10"
                     android:paddingVertical="@dimen/standard_5"
                     android:textAlignment="center"
-                    android:textColor="@color/color_on_primary"
+                    android:textColor="@color/on_primary"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     tools:text="2000" />
@@ -92,6 +92,6 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/color_outline" />
+        android:background="@color/surface_outline" />
 
 </LinearLayout>

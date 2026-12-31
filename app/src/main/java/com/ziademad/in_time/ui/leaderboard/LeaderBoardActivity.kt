@@ -25,7 +25,7 @@ class LeaderBoardActivity : AppCompatActivity() {
         binding = ActivityLeaderBoardBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        window.statusBarColor = getColor(R.color.color_primary)
+        window.statusBarColor = getColor(R.color.primary)
 
         appToolbar()
 
@@ -101,7 +101,7 @@ class LeaderBoardActivity : AppCompatActivity() {
     }
 
     private fun setupSwipeRefreshLayout() {
-        binding.swipeRefreshLayout.setColorSchemeResources(R.color.color_primary)
+        binding.swipeRefreshLayout.setColorSchemeResources(R.color.primary)
         binding.swipeRefreshLayout.setOnRefreshListener {
             viewModel.fetchProfileRank()
         }

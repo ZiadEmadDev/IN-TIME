@@ -180,7 +180,7 @@
             android:layout_width="@dimen/dimen_48"
             android:layout_height="@dimen/dimen_48"
             android:layout_gravity="center"
-            android:indeterminateTint="@color/color_primary" />
+            android:indeterminateTint="@color/primary" />
 
     </LinearLayout>
 

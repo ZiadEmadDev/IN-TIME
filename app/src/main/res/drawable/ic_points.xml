@@ -8,7 +8,7 @@
         android:fillColor="@color/transparent"
         android:pathData="M6,20V4M10,20V4M14,20V4M18,20V4M21,5L3,19"
         android:strokeWidth="2"
-        android:strokeColor="@color/color_on_primary"
+        android:strokeColor="@color/on_primary"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 

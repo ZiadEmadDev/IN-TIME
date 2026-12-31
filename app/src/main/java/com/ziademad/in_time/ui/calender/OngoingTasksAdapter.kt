@@ -30,7 +30,7 @@ class OngoingTasksAdapter(private var tasks: List<Task>) :
         fun bind(task: Task) {
 
             if (task.tag?.name.isNullOrEmpty()) {
-                binding.ongoingTaskCard.setCardBackgroundColor(R.color.color_primary)
+                binding.ongoingTaskCard.setCardBackgroundColor(R.color.primary)
             } else {
                 val colorName = task.tag.color
                 for ((key, value) in colorMap) {

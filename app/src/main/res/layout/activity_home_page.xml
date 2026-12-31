@@ -35,7 +35,7 @@
                 android:id="@+id/bottomNavBarOutline"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/view_height_1"
-                android:background="@color/color_outline"
+                android:background="@color/surface_outline"
                 app:layout_constraintBottom_toTopOf="@+id/bottomNavBar"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

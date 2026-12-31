@@ -17,7 +17,7 @@ import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpResponseDto
 import com.ziademad.in_time.domain.model.auth.AuthSession
 import com.ziademad.in_time.domain.repository.auth.AuthRepository
-import com.ziademad.in_time.network.InTimeApiServices
+import com.ziademad.in_time.network.api.InTimeApiServices
 import kotlinx.coroutines.CancellationException
 
 class AuthRepositoryImpl(
@@ -35,7 +35,7 @@ class AuthRepositoryImpl(
                 val session = body?.toDomain()
 
                 if (session == null) {
-                    Result.failure(Exception(body?.message ?: "Sign in failed"))
+                    Result.failure(Exception(body?.message ?: "Sign In Failed, Please Try Again"))
                 } else {
                     sessionManager.saveTokens(session.accessToken, session.refreshToken)
                     Result.success(session)
@@ -55,17 +55,15 @@ class AuthRepositoryImpl(
 
     override suspend fun signUp(name: String, email: String, phone: String, password: String): Result<String> {
         return try {
-            val response = apiService.signUp(
-                SignUpRequestDto(name = name, email = email, phone = phone, password = password)
-            )
+            val response = apiService.signUp(SignUpRequestDto(name = name, email = email, phone = phone, password = password))
 
             if (response.isSuccessful) {
                 val body = response.body()
 
                 if (body?.message == "check your mail to activate your account") {
-                    Result.success("Success")
+                    Result.success("Your Account Had Been Created, Active It Now")
                 } else {
-                    Result.failure(Exception("Sign up failed"))
+                    Result.failure(Exception("Sign Up Failed, Please Try Again"))
                 }
             } else {
                 val errorBody = response.errorBody()?.string()?.let { json ->
@@ -88,9 +86,9 @@ class AuthRepositoryImpl(
                 val body = response.body()
 
                 if (body?.success == true) {
-                    Result.success(true.toString())
+                    Result.success("Reset Your Password Now")
                 } else {
-                    Result.failure(Exception("Email Not Registered"))
+                    Result.failure(Exception("Your Email Not Registered, Sign Up Now"))
                 }
             } else {
                 val errorBody = response.errorBody()?.string()?.let { json ->
@@ -113,9 +111,9 @@ class AuthRepositoryImpl(
                 val body = response.body()
 
                 if (body?.success == true) {
-                    Result.success(true.toString())
+                    Result.success("Your Account Is Active, Sign In Now")
                 } else {
-                    Result.failure(Exception("Email Didn't Activate"))
+                    Result.failure(Exception("Couldn't Active Your Account, Please Try Again"))
                 }
             } else {
                 val errorBody = response.errorBody()?.string()?.let { json ->
@@ -130,10 +128,7 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun resendActivationCode(
-        email: String,
-        password: String
-    ): Result<String> {
+    override suspend fun resendActivationCode(email: String, password: String): Result<String> {
 
         return try {
             val response = apiService.resendActivationCode(ResendActivationCodeRequestDto(email = email, password = password))
@@ -142,9 +137,9 @@ class AuthRepositoryImpl(
                 val body = response.body()
 
                 if (body?.success == true) {
-                    Result.success(true.toString())
+                    Result.success("Code Resent, Check Your Email Now")
                 } else {
-                    Result.failure(Exception("Couldn't Resend Activation Code"))
+                    Result.failure(Exception("Couldn't Resend Activation Code, Please Try Again"))
                 }
             } else {
                 val errorBody = response.errorBody()?.string()?.let { json ->
@@ -159,12 +154,7 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun resetPassword(
-        code: String,
-        email: String,
-        password: String,
-        confirmPassword: String
-    ): Result<String> {
+    override suspend fun resetPassword(code: String, email: String, password: String, confirmPassword: String): Result<String> {
 
         return try {
             val response = apiService.resetPassword(code, ResetPasswordRequestDto(email = email, password = password, confirmPassword = confirmPassword))
@@ -173,9 +163,9 @@ class AuthRepositoryImpl(
                 val body = response.body()
 
                 if (body?.success == true.toString()) {
-                    Result.success(true.toString())
+                    Result.success("Your Password Had Been Reset, Sign In Now")
                 } else {
-                    Result.failure(Exception("Can't Reset Password"))
+                    Result.failure(Exception("Couldn't Reset Password, Please Try Again"))
                 }
             } else {
                 val errorBody = response.errorBody()?.string()?.let { json ->

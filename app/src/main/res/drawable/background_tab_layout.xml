@@ -6,6 +6,6 @@
 
     <stroke
         android:width="@dimen/stroke_width_1"
-        android:color="@color/color_outline" />
+        android:color="@color/surface_outline" />
 
 </shape>

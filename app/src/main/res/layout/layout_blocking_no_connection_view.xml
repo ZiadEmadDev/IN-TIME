@@ -39,6 +39,6 @@
         android:id="@+id/progressCircular"
         android:layout_width="@dimen/dimen_48"
         android:layout_height="@dimen/dimen_48"
-        android:indeterminateTint="@color/color_primary" />
+        android:indeterminateTint="@color/primary" />
 
 </LinearLayout>

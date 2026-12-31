@@ -73,7 +73,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_4"
                 android:indeterminate="true"
-                android:indeterminateTint="@color/color_on_primary"
+                android:indeterminateTint="@color/on_primary"
                 android:max="100" />
 
         </LinearLayout>

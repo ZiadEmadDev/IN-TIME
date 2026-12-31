@@ -5,19 +5,19 @@
     android:viewportHeight="32">
 
     <path
-        android:fillColor="@color/color_secondary"
+        android:fillColor="@color/secondary"
         android:pathData="M16,16m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
 
     <path
-        android:fillColor="@color/color_secondary"
+        android:fillColor="@color/secondary"
         android:pathData="M16,8m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
 
     <path
-        android:fillColor="@color/color_secondary"
+        android:fillColor="@color/secondary"
         android:pathData="M16,24m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
 
     <path
-        android:fillColor="@color/color_primary"
+        android:fillColor="@color/primary"
         android:pathData="M16,13v6a3,3 0,0 0,0 -6zM16,5v6a3,3 0,0 0,0 -6zM16,21v6a3,3 0,0 0,0 -6z" />
 
 </vector>

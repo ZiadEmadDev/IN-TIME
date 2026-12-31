@@ -246,7 +246,7 @@ class TaskPage : AppCompatActivity() {
 
         // Priority
         val priorityColor = PriorityColors(this).colors.getOrNull(task.priority)
-            ?: ContextCompat.getColor(this, R.color.color_primary)
+            ?: ContextCompat.getColor(this, R.color.primary)
 
         binding.prioritySelector.priority.backgroundTintList = ColorStateList.valueOf(priorityColor)
 

@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/standard_40"
         android:layout_marginVertical="@dimen/standard_20"
-        app:cardBackgroundColor="@color/color_primary"
+        app:cardBackgroundColor="@color/primary"
         app:cardCornerRadius="@dimen/border_radius_16">
 
         <LinearLayout
@@ -77,6 +77,6 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/color_on_primary" />
+        android:background="@color/on_primary" />
 
 </LinearLayout>

@@ -11,7 +11,7 @@
         android:layout_height="@dimen/dimen_48"
         android:background="@color/transparent"
         android:padding="@dimen/dimen_4"
-        app:civ_border_color="@color/color_primary"
+        app:civ_border_color="@color/primary"
         app:civ_border_width="@dimen/Circular_border_1"
         tools:ignore="ImageContrastCheck"
         tools:src="@drawable/ic_profile_default" />

@@ -7,9 +7,9 @@
         android:fillColor="@color/white"
         android:pathData="M31.5,32.5m-27.491,0a27.491,27.491 0,1 1,54.982 0a27.491,27.491 0,1 1,-54.982 0"
         android:strokeWidth="2"
-        android:strokeColor="@color/color_on_primary" />
+        android:strokeColor="@color/on_primary" />
     <path
-        android:fillColor="@color/color_primary"
+        android:fillColor="@color/primary"
         android:pathData="M32.26,32.5m-25.781,0a25.781,25.781 0,1 1,51.562 0a25.781,25.781 0,1 1,-51.562 0" />
     <path
         android:fillColor="@color/transparent"

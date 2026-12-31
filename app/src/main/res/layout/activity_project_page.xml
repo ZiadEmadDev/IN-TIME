@@ -44,7 +44,7 @@
                     android:layout_marginEnd="@dimen/dimen_4"
                     app:cardCornerRadius="@dimen/border_radius_8"
                     app:contentPadding="@dimen/dimen_8"
-                    app:strokeColor="@color/color_primary">
+                    app:strokeColor="@color/primary">
 
                     <TextView
                         style="@style/TextView.SigningAction.InTime"

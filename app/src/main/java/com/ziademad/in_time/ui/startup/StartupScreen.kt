@@ -13,8 +13,8 @@ import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.ui.home.HomePage
 import com.ziademad.in_time.ui.onboarding.OnboardingPage
 import com.ziademad.in_time.ui.signing.SigningPage
-import com.ziademad.in_time.ui.startup.destinations.DetermineStartDestinationUseCase
-import com.ziademad.in_time.ui.startup.destinations.StartDestination
+import com.ziademad.in_time.domain.use_case.startup.DetermineStartDestinationUseCase
+import com.ziademad.in_time.domain.use_case.startup.StartDestination
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 

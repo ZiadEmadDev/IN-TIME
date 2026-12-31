@@ -107,9 +107,9 @@ class CreateTaskProject : AppCompatActivity() {
 
                     timePickerDialog.setOnShowListener {
                         timePickerDialog.getButton(TimePickerDialog.BUTTON_POSITIVE)
-                            .setTextColor(ContextCompat.getColor(this, R.color.color_primary))
+                            .setTextColor(ContextCompat.getColor(this, R.color.primary))
                         timePickerDialog.getButton(TimePickerDialog.BUTTON_NEGATIVE)
-                            .setTextColor(ContextCompat.getColor(this, R.color.color_primary))
+                            .setTextColor(ContextCompat.getColor(this, R.color.primary))
                     }
                     timePickerDialog.show()
                 },
@@ -120,9 +120,9 @@ class CreateTaskProject : AppCompatActivity() {
 
             datePickerDialog.setOnShowListener {
                 datePickerDialog.getButton(DatePickerDialog.BUTTON_POSITIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.color_primary))
+                    .setTextColor(ContextCompat.getColor(this, R.color.primary))
                 datePickerDialog.getButton(DatePickerDialog.BUTTON_NEGATIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.color_primary))
+                    .setTextColor(ContextCompat.getColor(this, R.color.primary))
             }
             datePickerDialog.show()
         }
@@ -185,9 +185,9 @@ class CreateTaskProject : AppCompatActivity() {
 
                     timePickerDialog.setOnShowListener {
                         timePickerDialog.getButton(TimePickerDialog.BUTTON_POSITIVE)
-                            .setTextColor(ContextCompat.getColor(this, R.color.color_primary))
+                            .setTextColor(ContextCompat.getColor(this, R.color.primary))
                         timePickerDialog.getButton(TimePickerDialog.BUTTON_NEGATIVE)
-                            .setTextColor(ContextCompat.getColor(this, R.color.color_primary))
+                            .setTextColor(ContextCompat.getColor(this, R.color.primary))
                     }
                     timePickerDialog.show()
                 },
@@ -198,9 +198,9 @@ class CreateTaskProject : AppCompatActivity() {
 
             datePickerDialog.setOnShowListener {
                 datePickerDialog.getButton(DatePickerDialog.BUTTON_POSITIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.color_primary))
+                    .setTextColor(ContextCompat.getColor(this, R.color.primary))
                 datePickerDialog.getButton(DatePickerDialog.BUTTON_NEGATIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.color_primary))
+                    .setTextColor(ContextCompat.getColor(this, R.color.primary))
             }
             datePickerDialog.show()
         }

@@ -38,7 +38,7 @@
                     android:id="@+id/profileAvatar"
                     android:layout_width="@dimen/dimen_128"
                     android:layout_height="@dimen/dimen_128"
-                    app:civ_border_color="@color/color_primary"
+                    app:civ_border_color="@color/primary"
                     app:civ_border_width="@dimen/Circular_border_3"
                     tools:ignore="ImageContrastCheck"
                     tools:src="@drawable/ic_profile_default" />

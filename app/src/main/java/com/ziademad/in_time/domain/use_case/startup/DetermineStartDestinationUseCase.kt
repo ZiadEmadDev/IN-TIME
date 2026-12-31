@@ -1,4 +1,4 @@
-package com.ziademad.in_time.ui.startup.destinations
+package com.ziademad.in_time.domain.use_case.startup
 
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.data.local.session.SessionManager

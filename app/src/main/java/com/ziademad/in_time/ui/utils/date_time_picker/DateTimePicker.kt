@@ -15,7 +15,7 @@ import java.util.TimeZone
 class DateTimePicker(
     private val activity: Activity,
     private val dialogTheme: Int = R.style.InTime_PickerDialogTheme,
-    private val primaryColor: Int = R.color.color_primary,
+    private val primaryColor: Int = R.color.primary,
     private val dateFormat: String = "HH:mm dd/MM/yyyy"
 ) {
 

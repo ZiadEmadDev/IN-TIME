@@ -70,6 +70,7 @@ class ForgetPasswordFragment : Fragment() {
 
 
                 is ForgetPasswordUiState.Error -> {
+                    setLoading(false)
                     binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
                 }
             }

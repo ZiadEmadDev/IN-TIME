@@ -51,6 +51,8 @@ class AccountActivationFragment : Fragment() {
             }
 
             setLoading(true)
+
+            viewModel.activeAccount(otpCode, email)
         }
     }
 
@@ -61,12 +63,14 @@ class AccountActivationFragment : Fragment() {
                 AccountActivationUiState.Idle -> Unit
                 AccountActivationUiState.Loading -> setLoading(true)
                 is AccountActivationUiState.Success -> {
+                    setLoading(false)
                     binding.otpPin.setLineColor(Color.GREEN)
                     showMessage("This account is active now, Sign In")
                     findNavController().navigate(AccountActivationFragmentDirections.actionAccountActivationFragmentToSignInFragment())
                 }
 
                 is AccountActivationUiState.Error -> {
+                    setLoading(false)
                     binding.otpPin.setLineColor(Color.RED)
                     showMessage("Invalid Code, Try again")
                 }

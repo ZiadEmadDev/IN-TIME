@@ -10,34 +10,28 @@
 
     <!--    Brand (Night)    -->
 
-    <color name="color_primary">#6B7EFF</color>
-    <color name="color_on_primary">#0B101B</color>
-    <color name="color_secondary">#232E52</color>
-    <color name="color_on_secondary">#DCE3FF</color>
-    <color name="color_thirty">#9AA3B8</color>
+    <color name="primary">#6B7EFF</color>
+    <color name="on_primary">#0B101B</color>
+    <color name="secondary">#232E52</color>
+    <color name="on_secondary">#DCE3FF</color>
+    <color name="thirty">#9AA3B8</color>
 
     <!--    Window & Surfaces (Night)    -->
 
-    <color name="color_window_background">#0B101B</color>
-    <color name="color_surface_variant">#151D30</color>
-    <color name="color_outline">#2B3A5A</color>
+    <color name="window_background">#0B101B</color>
+    <color name="surface_variant">#151D30</color>
+    <color name="surface_outline">#2B3A5A</color>
 
     <!--    Buttons (Night)    -->
 
-    <color name="color_button_primary">#6B7EFF</color>
-    <color name="color_button_on_primary">#0B101B</color>
-    <color name="color_button_secondary">#1A243A</color>
-    <color name="color_button_on_secondary">#9AA8FF</color>
-    <color name="color_button_out_secondary">#2B3A5A</color>
+    <color name="button_primary">#6B7EFF</color>
+    <color name="button_on_primary">#0B101B</color>
+    <color name="button_secondary">#1A243A</color>
+    <color name="button_on_secondary">#9AA8FF</color>
+    <color name="button_out_secondary">#2B3A5A</color>
 
-    <!-- Signing Pages (Night)    -->
+    <!-- Signing (Night)    -->
 
-    <color name="signing_card_background">#5468E7</color>
     <color name="signing_surface">#FFFFFF</color>
-    <color name="auth_text_primary">#302B3D</color>
-    <color name="auth_text_secondary">#777386</color>
-    <color name="auth_input_stroke">#E5E3EC</color>
-
-    <color name="text_input_layout_box_stroke_color_primary">#5468E7</color>
 
 </resources>

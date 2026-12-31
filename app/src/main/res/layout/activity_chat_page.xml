@@ -39,7 +39,7 @@
         android:importantForAutofill="no"
         android:inputType="text"
         android:padding="@dimen/standard_15"
-        android:textColor="@color/color_on_primary"
+        android:textColor="@color/on_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/sendButton"
         app:layout_constraintStart_toStartOf="parent"

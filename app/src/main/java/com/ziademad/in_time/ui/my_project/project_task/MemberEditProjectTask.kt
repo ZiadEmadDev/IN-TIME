@@ -136,7 +136,7 @@ class MemberEditProjectTask : AppCompatActivity() {
             editText.maxLines = 3
             editText.elevation = 5f
             editText.hint = getString(R.string.add_new_step)
-            editText.setTextColor(ContextCompat.getColor(this, R.color.color_on_primary))
+            editText.setTextColor(ContextCompat.getColor(this, R.color.on_primary))
 
             val layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -330,7 +330,7 @@ class MemberEditProjectTask : AppCompatActivity() {
             editText.maxLines = 3
             editText.elevation = 5f
             editText.hint = getString(R.string.add_new_step)
-            editText.setTextColor(ContextCompat.getColor(this, R.color.color_on_primary))
+            editText.setTextColor(ContextCompat.getColor(this, R.color.on_primary))
 
             val layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,

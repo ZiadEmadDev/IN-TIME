@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
-import com.ziademad.in_time.network.InTimeApi
+import com.ziademad.in_time.network.api.InTimeApi
 import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.network.profile.ProfileManager
 import com.ziademad.in_time.network.profile.edit_profile.EditProfileResponse

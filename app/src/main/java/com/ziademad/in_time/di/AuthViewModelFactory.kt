@@ -11,7 +11,7 @@ import com.ziademad.in_time.domain.use_case.auth.ResendActivationCodeUseCase
 import com.ziademad.in_time.domain.use_case.auth.ResetPasswordUseCase
 import com.ziademad.in_time.domain.use_case.auth.SignInUseCase
 import com.ziademad.in_time.domain.use_case.auth.SignUpUseCase
-import com.ziademad.in_time.network.InTimeApi
+import com.ziademad.in_time.network.api.InTimeApi
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class AuthViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
@@ -31,13 +31,13 @@ class AuthViewModelFactory(private val context: Context) : ViewModelProvider.Fac
         val resetPasswordUseCase = ResetPasswordUseCase(repository)
 
         @Suppress("UNCHECKED_CAST") return AuthViewModel(
+            sessionManager,
             signInUseCase,
             signUpUseCase,
             forgetPasswordUseCase,
             activeAccountUseCase,
             resendActivationCodeUseCase,
-            resetPasswordUseCase,
-            sessionManager
+            resetPasswordUseCase
         ) as T
     }
 }

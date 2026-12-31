@@ -1,12 +1,12 @@
 <resources>
 
-    <!--    App Name-->
+    <!--    App Name    -->
 
     <string name="app_name">InTime</string>
     <string name="in">In</string>
     <string name="time">Time</string>
 
-    <!--    Onboarding-->
+    <!--    Onboarding    -->
 
     <string name="onboarding_title_one">Make every moment count</string>
     <string name="onboarding_title_two">Bring your day into focus</string>
@@ -22,7 +22,11 @@
 
     <string name="onboarding_save_error">Couldn\'t save your progress. Please try again.</string>
 
-    <!--    Signing Page    -->
+    <!--    Signing    -->
+
+    <string name="or">OR</string>
+    <string name="google">Google</string>
+    <string name="facebook">Facebook</string>
 
     <!--    Sign In    -->
 
@@ -30,26 +34,38 @@
     <string name="sign_in_to_continue_to_your_workspace">Sign in to continue to your workspace.</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
-    <string name="forget_password">Forget password ?</string>
     <string name="don_t_have_an_account">Don’t have an account?</string>
     <string name="sign_in">Sign In</string>
 
     <!--    Sign Up    -->
 
-    <string name="sign_up">Sign Up</string>
+    <string name="create_account">Create Account</string>
+    <string name="join_us_and_start_your_journey">Join us and Start your journey</string>
     <string name="username">Username</string>
     <string name="phone">Phone</string>
-    <string name="confirm_password">Confirm Password</string>
     <string name="already_have_an_account">Already have an account?</string>
-    <string name="active_your_account">Active your Account</string>
-    <string name="enter_the_otp_we_just_sent_to_you_then_active_your_account">Enter the OTP we just sent to you then active your account</string>
-    <string name="resend_otp_in">Resend OTP </string>
-    <string name="active_account">Active Account</string>
-    <string name="enter_your_email_then_we_will_send_you_otp_to_reset_your_password">Enter your Email then we will send you OTP to reset Your password</string>
+    <string name="sign_up">Sign Up</string>
+
+    <!--    Forget Password    -->
+
+    <string name="forget_password">Forget password ?</string>
+    <string name="enter_your_email_then_we_will_send_you_otp_to_reset_your_password">Enter your email then we will send you OTP to reset your password</string>
     <string name="send_otp">Send OTP</string>
+
+    <!--    Active Account    -->
+
+    <string name="active_account">Active Account</string>
+    <string name="enter_the_otp_we_just_sent_to_you_then_active_your_account">Enter the OTP we just sent to you, then active your account</string>
+    <string name="resend_otp_in">Resend OTP </string>
+
+    <!--    Reset Password    -->
+
     <string name="reset_password">Reset Password</string>
-    <string name="enter_the_otp_we_just_sent_to_you_to_reset_your_password">Enter the otp we just sent to you to reset your password</string>
+    <string name="enter_the_verification_code_and_choose_a_new_password">Enter the verification code and choose a new password</string>
     <string name="new_password">New Password</string>
+    <string name="confirm_password">Confirm Password</string>
+
+
     <string name="home">Home</string>
     <string name="tasks">Tasks</string>
     <string name="add">Add</string>
@@ -174,10 +190,6 @@
     <string name="startup_storage_error_message">Your saved app data could not be read. Please try again.</string>
     <string name="retry">Retry</string>
     <string name="close">Close</string>
-    <string name="create_a_unique_emotional_story_that_n_describes_better_than_words">hello</string>
-    <string name="create_account">Create Account</string>
-    <string name="join_us_and_start_your_journey">Join us and Start your journey</string>
-    <string name="enter_the_verification_code_we_sent_to_your_email_address">Enter the verification code we sent to your email address.</string>
-    <string name="enter_the_verification_code_and_choose_a_new_password">Enter the verification code and choose a new password.</string>
-    <string name="reset_your_password">Reset your password</string>
+
+
 </resources>

@@ -108,13 +108,13 @@ class CalendarAdapter(private val onDateClickListener: OnDateClickListener) :
             holder.calendarDay.setTextColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_on_primary
+                    R.color.on_primary
                 )
             )
             holder.calendarDate.setTextColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_on_primary
+                    R.color.on_primary
                 )
             )
             holder.calenderItemCard.strokeColor =
@@ -140,11 +140,11 @@ class CalendarAdapter(private val onDateClickListener: OnDateClickListener) :
                 )
             )
             holder.calenderItemCard.strokeColor =
-                ContextCompat.getColor(holder.itemView.context, R.color.color_primary)
+                ContextCompat.getColor(holder.itemView.context, R.color.primary)
             holder.calenderItem.setBackgroundColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_primary
+                    R.color.primary
                 )
             )
         } else {
@@ -152,13 +152,13 @@ class CalendarAdapter(private val onDateClickListener: OnDateClickListener) :
             holder.calendarDay.setTextColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_on_primary
+                    R.color.on_primary
                 )
             )
             holder.calendarDate.setTextColor(
                 ContextCompat.getColor(
                     holder.itemView.context,
-                    R.color.color_on_primary
+                    R.color.on_primary
                 )
             )
             holder.calenderItemCard.strokeColor =

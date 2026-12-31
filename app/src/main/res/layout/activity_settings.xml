@@ -45,7 +45,7 @@
                         android:layout_width="@dimen/dimen_160"
                         android:layout_height="@dimen/dimen_160"
                         android:contentDescription="@string/profile_picture"
-                        app:civ_border_color="@color/color_primary"
+                        app:civ_border_color="@color/primary"
                         app:civ_border_width="@dimen/Circular_border_3"
                         tools:src="@drawable/ic_profile_default" />
 

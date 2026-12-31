@@ -23,7 +23,7 @@
                 android:id="@+id/profileAvatar"
                 android:layout_width="@dimen/dimen_96"
                 android:layout_height="@dimen/dimen_96"
-                app:civ_border_color="@color/color_primary"
+                app:civ_border_color="@color/primary"
                 app:civ_border_width="@dimen/Circular_border_1"
                 tools:ignore="ImageContrastCheck"
                 tools:src="@drawable/ic_profile_default" />
@@ -51,7 +51,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/view_height_1"
             android:layout_marginHorizontal="@dimen/dimen_16"
-            android:background="@color/color_outline" />
+            android:background="@color/surface_outline" />
 
         <TextView
             android:id="@+id/profile"

@@ -1,4 +1,4 @@
-package com.ziademad.in_time.network
+package com.ziademad.in_time.network.api
 
 import com.ziademad.in_time.data.remote.dto.auth.activate_account.ActivateAccountRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.activate_account.ActivateAccountResponseDto
@@ -61,14 +61,14 @@ import java.util.concurrent.TimeUnit
 private const val BASE_URL = "https://intime-9hga.onrender.com/api/v1/"
 
 //  Auth Endpoints
-private const val SIGNIN_URL = "auth/login"
-private const val SIGNUP_URL = "auth/signup"
+private const val SIGN_IN_URL = "auth/login"
+private const val SIGN_UP_URL = "auth/signup"
 private const val ACTIVATE_ACCOUNT_URL = "auth/activation/{code}"
 private const val RESEND_ACTIVATION_CODE_URL = "auth/resendactivationcode"
 private const val CHECK_EMAIL_URL = "auth/forgetpassword"
 private const val RESET_PASSWORD_URL = "auth/forgetpassword/changepassword/{code}"
 private const val REFRESH_TOKEN_URL = "auth/refreshToken"
-private const val SIGNOUT_URL = "auth/signOut"
+private const val SIGN_OUT_URL = "auth/signOut"
 
 // Notification Endpoint
 private const val GET_NOTIFICATION_URL = "user/getNotifications"
@@ -110,31 +110,26 @@ private const val EDIT_PROJECT_TASK_ADMIN_URL = "user/projects/editProjectTask/{
 private const val REMOVE_PROJECT_TASKS_URL = "user/projects/deleteProjectTask/{projectId}/{taskId}"
 
 
-private val okHttpClient = OkHttpClient.Builder()
-    .readTimeout(300, TimeUnit.SECONDS)
-    .connectTimeout(300, TimeUnit.SECONDS)
-    .build()
+private val okHttpClient =
+    OkHttpClient.Builder().readTimeout(300, TimeUnit.SECONDS).connectTimeout(300, TimeUnit.SECONDS)
+        .build()
 
-private val retrofit = Retrofit.Builder()
-    .baseUrl(BASE_URL)
-    .client(okHttpClient)
-    .addConverterFactory(GsonConverterFactory.create())
-    .build()
+private val retrofit = Retrofit.Builder().baseUrl(BASE_URL).client(okHttpClient)
+    .addConverterFactory(GsonConverterFactory.create()).build()
 
 interface InTimeApiServices {
 
 //  Auth
 
-    @POST(SIGNIN_URL)
+    @POST(SIGN_IN_URL)
     suspend fun signIn(@Body request: SignInRequestDto): Response<SignInResponseDto>
 
-    @POST(SIGNUP_URL)
+    @POST(SIGN_UP_URL)
     suspend fun signUp(@Body request: SignUpRequestDto): Response<SignUpResponseDto>
 
     @POST(ACTIVATE_ACCOUNT_URL)
     suspend fun activeAccount(
-        @Path("code") code: String,
-        @Body request: ActivateAccountRequestDto
+        @Path("code") code: String, @Body request: ActivateAccountRequestDto
     ): Response<ActivateAccountResponseDto>
 
     @POST(RESEND_ACTIVATION_CODE_URL)
@@ -145,14 +140,13 @@ interface InTimeApiServices {
 
     @POST(RESET_PASSWORD_URL)
     suspend fun resetPassword(
-        @Path("code") code: String,
-        @Body request: ResetPasswordRequestDto
+        @Path("code") code: String, @Body request: ResetPasswordRequestDto
     ): Response<ResetPasswordResponseDto>
 
     @POST(REFRESH_TOKEN_URL)
     suspend fun refreshToken(@Body request: RefreshTokenRequest): Response<RefreshTokenResponse>
 
-    @POST(SIGNOUT_URL)
+    @POST(SIGN_OUT_URL)
     suspend fun signOut(@Body request: SignOutRequest): Response<SignOutResponse>
 
 //    Notification
@@ -184,8 +178,7 @@ interface InTimeApiServices {
 
     @POST(CHANGE_PASSWORD_URL)
     suspend fun changePassword(
-        @Header("Authorization") token: String,
-        @Body request: ChangePasswordRequest
+        @Header("Authorization") token: String, @Body request: ChangePasswordRequest
     ): Response<ChangePasswordResponse>
 
     @GET(USER_RANK_URL)
@@ -230,32 +223,27 @@ interface InTimeApiServices {
 
     @GET(GET_TASK_URL)
     suspend fun getTask(
-        @Header("Authorization") token: String,
-        @Path("taskId") taskId: String
+        @Header("Authorization") token: String, @Path("taskId") taskId: String
     ): Response<GetTaskResponse>
 
     @POST(DELETE_TASK_URL)
     suspend fun deleteTask(
-        @Header("Authorization") token: String,
-        @Path("taskId") taskId: String
+        @Header("Authorization") token: String, @Path("taskId") taskId: String
     ): Response<DeleteTaskResponse>
 
     @POST(COMPLETE_TASK_URL)
     suspend fun completeTask(
-        @Header("Authorization") token: String,
-        @Path("taskId") search: String
+        @Header("Authorization") token: String, @Path("taskId") search: String
     ): Response<CompleteTaskResponse>
 
     @GET(SEARCH_TASK_URL)
     suspend fun searchTasks(
-        @Header("Authorization") token: String,
-        @Path("search") search: String
+        @Header("Authorization") token: String, @Path("search") search: String
     ): Response<GetTasksResponse>
 
     @DELETE(REMOVE_TASK_COVER_URL)
     suspend fun removeTaskCover(
-        @Header("Authorization") token: String,
-        @Path("taskId") taskId: String
+        @Header("Authorization") token: String, @Path("taskId") taskId: String
     ): Response<DeleteTaskCover>
 
     @Multipart
@@ -308,14 +296,12 @@ interface InTimeApiServices {
 
     @GET(GET_PROJECTS_URL)
     suspend fun getProjects(
-        @Header("Authorization") token: String,
-        @Query("role") role: String?
+        @Header("Authorization") token: String, @Query("role") role: String?
     ): Response<GetProjectsResponse>
 
     @GET(GET_PROJECT_URL)
     suspend fun getProject(
-        @Header("Authorization") token: String,
-        @Path("projectId") projectId: String
+        @Header("Authorization") token: String, @Path("projectId") projectId: String
     ): Response<GetProjectResponse>
 
     @Multipart
@@ -329,8 +315,7 @@ interface InTimeApiServices {
 
     @GET(SHARE_PROJECT_URL)
     suspend fun shareProject(
-        @Header("Authorization") token: String,
-        @Path("projectId") projectId: String
+        @Header("Authorization") token: String, @Path("projectId") projectId: String
     ): Response<ShareProjectResponse>
 
     @GET(JOIN_PROJECT_URL)
@@ -342,14 +327,12 @@ interface InTimeApiServices {
 
     @DELETE(REMOVE_PROJECT_COVER_URL)
     suspend fun removeProjectCover(
-        @Header("Authorization") token: String,
-        @Path("projectId") projectId: String
+        @Header("Authorization") token: String, @Path("projectId") projectId: String
     ): Response<DeleteProjectCoverResponse>
 
     @GET(GET_PROJECT_MEMBERS_URL)
     suspend fun getProjectMembers(
-        @Header("Authorization") token: String,
-        @Path("projectId") projectId: String
+        @Header("Authorization") token: String, @Path("projectId") projectId: String
     ): Response<GetProjectMembersResponse>
 
     @DELETE(REMOVE_PROJECT_MEMBER_URL)
@@ -361,8 +344,7 @@ interface InTimeApiServices {
 
     @DELETE(DELETE_PROJECT_URL)
     suspend fun deleteProject(
-        @Header("Authorization") token: String,
-        @Path("projectId") projectId: String
+        @Header("Authorization") token: String, @Path("projectId") projectId: String
     ): Response<DeleteProjectResponse>
 
     @Multipart
@@ -379,8 +361,7 @@ interface InTimeApiServices {
 
     @GET(GET_PROJECT_TASKS_URL)
     suspend fun getProjectTasks(
-        @Header("Authorization") token: String,
-        @Path("projectId") projectId: String
+        @Header("Authorization") token: String, @Path("projectId") projectId: String
     ): Response<GetProjectTaskResponse>
 
     @Multipart

@@ -51,7 +51,7 @@
             android:layout_width="1dp"
             android:layout_height="match_parent"
             android:layout_marginVertical="@dimen/dimen_16"
-            android:background="@color/color_outline" />
+            android:background="@color/surface_outline" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -90,7 +90,7 @@
             android:layout_width="1dp"
             android:layout_height="match_parent"
             android:layout_marginVertical="@dimen/dimen_16"
-            android:background="@color/color_outline" />
+            android:background="@color/surface_outline" />
 
         <LinearLayout
             android:layout_width="0dp"
