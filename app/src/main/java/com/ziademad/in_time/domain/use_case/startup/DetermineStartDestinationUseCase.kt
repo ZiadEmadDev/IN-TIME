@@ -1,22 +1,20 @@
 package com.ziademad.in_time.domain.use_case.startup
 
-import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
-import com.ziademad.in_time.data.local.session.SessionManager
+import com.ziademad.in_time.domain.repository.session.SessionRepository
+import com.ziademad.in_time.domain.repository.startup.OnboardingRepository
 import kotlinx.coroutines.flow.first
 
 class DetermineStartDestinationUseCase(
-    private val onboardingPreferences: OnboardingPreferences,
-    private val sessionManager: SessionManager) {
-
+    private val onboardingRepository: OnboardingRepository,
+    private val sessionRepository: SessionRepository
+) {
     suspend operator fun invoke(): StartDestination {
-        val isOnboardingCompleted = onboardingPreferences.isOnboardingCompleted.first()
-
-        if (!isOnboardingCompleted) {
+        if (!onboardingRepository.isOnboardingCompleted.first()) {
             return StartDestination.ONBOARDING
         }
 
-        return if (sessionManager.isSessionEmpty()) {
-            StartDestination.SINGING
+        return if (sessionRepository.isSessionEmpty()) {
+            StartDestination.SIGNING
         } else {
             StartDestination.HOME
         }

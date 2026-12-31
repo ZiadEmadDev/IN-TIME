@@ -21,63 +21,60 @@ import com.ziademad.in_time.viewmodels.AuthViewModel
 class ResetPasswordFragment : Fragment() {
     private var _binding: FragmentResetPasswordBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: AuthViewModel by viewModels { AuthViewModelFactory(requireContext()) }
+    private val viewModel: AuthViewModel by viewModels {
+        AuthViewModelFactory(requireContext().applicationContext)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentResetPasswordBinding.inflate(layoutInflater, container, false)
+        _binding = FragmentResetPasswordBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         setTimer()
-//        resendOTP()
         resetPasswordButton()
         observeResetPasswordState()
-
         binding.passwordEditText.transformationMethod = AsteriskPasswordTransformation()
         binding.confirmPasswordEditText.transformationMethod = AsteriskPasswordTransformation()
     }
 
     private fun resetPasswordButton() {
         binding.resetPasswordButton.setOnClickListener {
-
             val otpCode = binding.otpPin.text.toString()
-            val email = requireArguments().getString("email").toString()
+            val email = requireArguments().getString("email").orEmpty()
             val password = binding.passwordEditText.text.toString().trim()
             val confirmPassword = binding.confirmPasswordEditText.text.toString().trim()
 
             clearErrors()
-
             if (!validateInput(otpCode, password, confirmPassword)) {
                 return@setOnClickListener
             }
-
-            setLoading(true)
-
             viewModel.resetPassword(otpCode, email, password, confirmPassword)
         }
     }
 
     private fun observeResetPasswordState() {
         viewModel.resetPasswordState.observe(viewLifecycleOwner) { state ->
-
             when (state) {
                 ResetPasswordUiState.Idle -> Unit
                 ResetPasswordUiState.Loading -> setLoading(true)
                 is ResetPasswordUiState.Success -> {
+                    viewModel.consumeResetPasswordState()
                     setLoading(false)
                     binding.otpPin.setLineColor(Color.GREEN)
-                    showMessage("Password Changed Successfully, Sign in now")
-                    findNavController().navigate(ResetPasswordFragmentDirections.actionResetPasswordFragmentToSignInFragment())
+                    showMessage(state.message)
+                    findNavController().navigate(
+                        ResetPasswordFragmentDirections.actionResetPasswordFragmentToSignInFragment()
+                    )
                 }
                 is ResetPasswordUiState.Error -> {
                     setLoading(false)
-                    showMessage("Error")
+                    binding.otpPin.setLineColor(Color.RED)
+                    showMessage(state.message)
                 }
             }
         }
@@ -90,19 +87,6 @@ class ResetPasswordFragment : Fragment() {
         }
     }
 
-//    private fun resendOTP() {
-//        binding.otpTimer.setOnClickListener {
-//            if (binding.otpTimer.text == "Now") {
-//                val email = requireArguments().getString("email").toString()
-//                viewModel.resendActivationCode(email)
-//                viewModel.message.observe(viewLifecycleOwner) { message ->
-//                    showMessage(message)
-//                }
-//                setTimer()
-//            }
-//        }
-//    }
-
     private fun clearErrors() {
         binding.otpPin.error = null
         binding.passwordTextInputLayout.error = null
@@ -110,28 +94,23 @@ class ResetPasswordFragment : Fragment() {
     }
 
     private fun validateInput(otpCode: String, password: String, confirmPassword: String): Boolean {
+        val otpResult = AuthValidator.validateOTPCode(otpCode)
+        val passwordResult = AuthValidator.validatePassword(password)
+        val confirmPasswordResult = AuthValidator.passwordsMatch(password, confirmPassword)
 
-        val otpCodeValidationResult = AuthValidator.validateOTPCode(otpCode)
-        val passwordValidationResult = AuthValidator.validatePassword(password)
-        val confirmPasswordValidationResult =
-            AuthValidator.passwordsMatch(password, confirmPassword)
-
-        if (otpCodeValidationResult != AuthValidator.VALIDATED) {
+        if (otpResult != AuthValidator.VALIDATED) {
             binding.otpPin.setLineColor(Color.RED)
-            showMessage(otpCodeValidationResult)
+            showMessage(otpResult)
             return false
         }
-
-        if (passwordValidationResult != AuthValidator.VALIDATED) {
-            binding.passwordTextInputLayout.error = passwordValidationResult
+        if (passwordResult != AuthValidator.VALIDATED) {
+            binding.passwordTextInputLayout.error = passwordResult
             return false
         }
-
-        if (confirmPasswordValidationResult != AuthValidator.VALIDATED) {
-            binding.confirmPasswordTextInputLayout.error = confirmPasswordValidationResult
+        if (confirmPasswordResult != AuthValidator.VALIDATED) {
+            binding.confirmPasswordTextInputLayout.error = confirmPasswordResult
             return false
         }
-
         return true
     }
 
@@ -139,10 +118,8 @@ class ResetPasswordFragment : Fragment() {
         binding.resetPasswordButton.isEnabled = !isLoading
         binding.progressBar.isVisible = isLoading
         binding.touchOverlay.isVisible = isLoading
-        binding.resetPasswordButton.text = when {
-            isLoading -> ""
-            else -> getString(R.string.reset_password)
-        }
+        binding.resetPasswordButton.text =
+            if (isLoading) "" else getString(R.string.reset_password)
     }
 
     private fun showMessage(message: String) {

@@ -4,10 +4,11 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import com.ziademad.in_time.data.local.datastore.inTimeDataStore
+import com.ziademad.in_time.domain.repository.startup.OnboardingRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class OnboardingPreferences(context: Context) {
+class OnboardingPreferences(context: Context) : OnboardingRepository {
 
     private val dataStore = context.applicationContext.inTimeDataStore
 
@@ -15,15 +16,11 @@ class OnboardingPreferences(context: Context) {
         val ONBOARDING_COMPLETED_KEY = booleanPreferencesKey("OnboardingCompletedKey")
     }
 
-    val isOnboardingCompleted: Flow<Boolean> = dataStore.data.map { preferences ->
+    override val isOnboardingCompleted: Flow<Boolean> = dataStore.data.map { preferences ->
         preferences[ONBOARDING_COMPLETED_KEY] ?: false
     }
 
-    suspend fun markOnboardingCompleted() {
-        setOnboardingCompleted(true)
-    }
-
-    private suspend fun setOnboardingCompleted(completed: Boolean) {
-        dataStore.edit { preferences -> preferences[ONBOARDING_COMPLETED_KEY] = completed }
+    override suspend fun markOnboardingCompleted() {
+        dataStore.edit { preferences -> preferences[ONBOARDING_COMPLETED_KEY] = true }
     }
 }

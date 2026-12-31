@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentSignInBinding
@@ -22,7 +22,9 @@ import com.ziademad.in_time.viewmodels.AuthViewModel
 class SignInFragment : Fragment() {
     private var _binding: FragmentSignInBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: AuthViewModel by viewModels { AuthViewModelFactory(requireContext()) }
+    private val viewModel: AuthViewModel by activityViewModels {
+        AuthViewModelFactory(requireActivity().applicationContext)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -34,12 +36,10 @@ class SignInFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         forgetPasswordButton()
         signUpButton()
         signInButton()
         observeSignInState()
-
         binding.passwordEditText.transformationMethod = AsteriskPasswordTransformation()
     }
 
@@ -57,18 +57,13 @@ class SignInFragment : Fragment() {
 
     private fun signInButton() {
         binding.signInButton.setOnClickListener {
-
             val email = binding.emailEditText.text.toString().trim()
             val password = binding.passwordEditText.text.toString().trim()
 
             clearErrors()
-
-            if (!validateInput(email, password)) {
-                return@setOnClickListener
-            }
+            if (!validateInput(email, password)) return@setOnClickListener
 
             setLoading(true)
-
             viewModel.signIn(email, password)
         }
     }
@@ -79,35 +74,29 @@ class SignInFragment : Fragment() {
                 SignInUiState.Idle -> Unit
                 SignInUiState.Loading -> setLoading(true)
                 is SignInUiState.Success -> {
+                    viewModel.consumeSignInState()
                     setLoading(false)
-                    goToHomeActivity() }
-
+                    goToHomeActivity()
+                }
                 is SignInUiState.Error -> {
+                    viewModel.consumeSignInState()
                     setLoading(false)
                     when (state.message) {
                         "user not registered" -> {
-                            binding.emailTextInputLayout.error =
-                                getString(R.string.email_not_registered)
+                            binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
                         }
-
                         "wrong password" -> {
-                            binding.passwordTextInputLayout.error =
-                                getString(R.string.wrong_password)
+                            binding.passwordTextInputLayout.error = getString(R.string.wrong_password)
                         }
-
                         "you have to activate your account first" -> {
                             val email = binding.emailEditText.text.toString().trim()
                             val password = binding.passwordEditText.text.toString().trim()
                             viewModel.resendActivationCode(email, password)
                             findNavController().navigate(
-                                SignInFragmentDirections.actionSignInFragmentToAccountActivationFragment(
-                                    email
-                                )
+                                SignInFragmentDirections.actionSignInFragmentToAccountActivationFragment(email)
                             )
                         }
-
-                        else -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT)
-                            .show()
+                        else -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -120,7 +109,6 @@ class SignInFragment : Fragment() {
     }
 
     private fun validateInput(email: String, password: String): Boolean {
-
         val emailValidationResult = AuthValidator.validateEmail(email)
         val passwordValidationResult = AuthValidator.validatePassword(password)
 
@@ -128,12 +116,10 @@ class SignInFragment : Fragment() {
             binding.emailTextInputLayout.error = emailValidationResult
             return false
         }
-
         if (passwordValidationResult != AuthValidator.VALIDATED) {
             binding.passwordTextInputLayout.error = passwordValidationResult
             return false
         }
-
         return true
     }
 
@@ -141,10 +127,7 @@ class SignInFragment : Fragment() {
         binding.signInButton.isEnabled = !isLoading
         binding.progressBar.isVisible = isLoading
         binding.touchOverlay.isVisible = isLoading
-        binding.signInButton.text = when {
-            isLoading -> ""
-            else -> getString(R.string.sign_in)
-        }
+        binding.signInButton.text = if (isLoading) "" else getString(R.string.sign_in)
     }
 
     private fun goToHomeActivity() {

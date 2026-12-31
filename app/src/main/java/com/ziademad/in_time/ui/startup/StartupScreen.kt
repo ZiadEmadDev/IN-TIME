@@ -10,12 +10,12 @@ import androidx.lifecycle.lifecycleScope
 import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.data.local.session.SessionManager
+import com.ziademad.in_time.domain.use_case.startup.DetermineStartDestinationUseCase
+import com.ziademad.in_time.domain.use_case.startup.StartDestination
 import com.ziademad.in_time.ui.home.HomePage
 import com.ziademad.in_time.ui.onboarding.OnboardingPage
 import com.ziademad.in_time.ui.signing.SigningPage
-import com.ziademad.in_time.domain.use_case.startup.DetermineStartDestinationUseCase
-import com.ziademad.in_time.domain.use_case.startup.StartDestination
-import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class StartupScreen : AppCompatActivity() {
@@ -27,9 +27,10 @@ class StartupScreen : AppCompatActivity() {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
 
+        // The launcher Activity is the composition root for startup dependencies.
         determineStartDestination = DetermineStartDestinationUseCase(
-            onboardingPreferences = OnboardingPreferences(applicationContext),
-            sessionManager = SessionManager(applicationContext)
+            onboardingRepository = OnboardingPreferences(applicationContext),
+            sessionRepository = SessionManager(applicationContext)
         )
 
         splashScreen.setKeepOnScreenCondition { isResolving }
@@ -45,12 +46,13 @@ class StartupScreen : AppCompatActivity() {
                 val destination = determineStartDestination()
                 val targetActivity = when (destination) {
                     StartDestination.ONBOARDING -> OnboardingPage::class.java
-                    StartDestination.SINGING -> SigningPage::class.java
+                    StartDestination.SIGNING -> SigningPage::class.java
                     StartDestination.HOME -> HomePage::class.java
                 }
                 navigateTo(targetActivity)
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
-                ensureActive()
                 isResolving = false
                 showStorageErrorDialog()
             }
@@ -62,9 +64,11 @@ class StartupScreen : AppCompatActivity() {
 
         AlertDialog.Builder(this)
             .setTitle(R.string.startup_storage_error_title)
-            .setMessage(R.string.startup_storage_error_message).setCancelable(false)
+            .setMessage(R.string.startup_storage_error_message)
+            .setCancelable(false)
             .setPositiveButton(R.string.retry) { _, _ -> resolveStartDestination() }
-            .setNegativeButton(R.string.close) { _, _ -> finish() }.show()
+            .setNegativeButton(R.string.close) { _, _ -> finish() }
+            .show()
     }
 
     private fun navigateTo(destination: Class<out Activity>) {

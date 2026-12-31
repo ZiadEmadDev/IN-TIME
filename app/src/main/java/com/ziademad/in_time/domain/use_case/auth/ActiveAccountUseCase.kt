@@ -10,7 +10,7 @@ class ActiveAccountUseCase(private val repository: AuthRepository) {
         if (email.isBlank()) {
             return Result.failure(IllegalArgumentException("Email is required"))
         }
-        if (code.length != 4) {
+        if (code.length != 4 || !code.all(Char::isDigit)) {
             return Result.failure(IllegalArgumentException("Code must be 4 numbers"))
         }
         return repository.activeAccount(code, email.trim())

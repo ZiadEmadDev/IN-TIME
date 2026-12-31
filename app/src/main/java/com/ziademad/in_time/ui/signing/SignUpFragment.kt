@@ -69,6 +69,7 @@ class SignUpFragment : Fragment() {
                 SignUpUiState.Idle -> Unit
                 SignUpUiState.Loading -> setLoading(true)
                 is SignUpUiState.Success -> {
+                    viewModel.consumeSignUpState()
                     setLoading(false)
                     val email = binding.emailEditText.text.toString().trim()
                     findNavController().navigate(

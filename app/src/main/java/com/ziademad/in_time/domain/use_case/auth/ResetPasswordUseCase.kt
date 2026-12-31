@@ -16,7 +16,7 @@ class ResetPasswordUseCase(private val repository: AuthRepository) {
         if (confirmPassword.isBlank()) {
             return Result.failure(IllegalArgumentException("Confirm Password is required"))
         }
-        if (code.length != 4) {
+        if (code.length != 4 || !code.all(Char::isDigit)) {
             return Result.failure(IllegalArgumentException("OTP must be 4 numbers"))
         }
         if (password != confirmPassword) {

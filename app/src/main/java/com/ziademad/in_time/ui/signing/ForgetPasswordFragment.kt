@@ -18,7 +18,9 @@ import com.ziademad.in_time.viewmodels.AuthViewModel
 class ForgetPasswordFragment : Fragment() {
     private var _binding: FragmentForgetPasswordBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: AuthViewModel by viewModels { AuthViewModelFactory(requireContext()) }
+    private val viewModel: AuthViewModel by viewModels {
+        AuthViewModelFactory(requireContext().applicationContext)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -30,62 +32,47 @@ class ForgetPasswordFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         sendOTPButton()
         observeForgetPasswordState()
     }
 
     private fun sendOTPButton() {
         binding.sendOTPButton.setOnClickListener {
-
             val email = binding.emailEditText.text.toString().trim()
-
             binding.emailTextInputLayout.error = null
-
-            if (!validateInput(email)) {
-                return@setOnClickListener
-            }
-
-            setLoading(true)
-
+            if (!validateInput(email)) return@setOnClickListener
             viewModel.forgetPassword(email)
         }
     }
 
     private fun observeForgetPasswordState() {
         viewModel.forgetPasswordState.observe(viewLifecycleOwner) { state ->
-
             when (state) {
                 ForgetPasswordUiState.Idle -> Unit
                 ForgetPasswordUiState.Loading -> setLoading(true)
                 is ForgetPasswordUiState.Success -> {
+                    viewModel.consumeForgetPasswordState()
                     setLoading(false)
                     val email = binding.emailEditText.text.toString().trim()
                     findNavController().navigate(
-                        ForgetPasswordFragmentDirections.actionForgetPasswordFragmentToResetPasswordFragment(
-                            email
-                        )
+                        ForgetPasswordFragmentDirections
+                            .actionForgetPasswordFragmentToResetPasswordFragment(email)
                     )
                 }
-
-
                 is ForgetPasswordUiState.Error -> {
                     setLoading(false)
-                    binding.emailTextInputLayout.error = getString(R.string.email_not_registered)
+                    binding.emailTextInputLayout.error = state.message
                 }
             }
         }
     }
 
     private fun validateInput(email: String): Boolean {
-
-        val emailValidationResult = AuthValidator.validateEmail(email)
-
-        if (emailValidationResult != AuthValidator.VALIDATED) {
-            binding.emailTextInputLayout.error = emailValidationResult
+        val result = AuthValidator.validateEmail(email)
+        if (result != AuthValidator.VALIDATED) {
+            binding.emailTextInputLayout.error = result
             return false
         }
-
         return true
     }
 
@@ -93,10 +80,7 @@ class ForgetPasswordFragment : Fragment() {
         binding.sendOTPButton.isEnabled = !isLoading
         binding.progressBar.isVisible = isLoading
         binding.touchOverlay.isVisible = isLoading
-        binding.sendOTPButton.text = when {
-            isLoading -> ""
-            else -> getString(R.string.send_otp)
-        }
+        binding.sendOTPButton.text = if (isLoading) "" else getString(R.string.send_otp)
     }
 
     override fun onDestroyView() {

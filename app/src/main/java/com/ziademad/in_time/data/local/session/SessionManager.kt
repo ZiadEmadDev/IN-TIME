@@ -1,44 +1,43 @@
 package com.ziademad.in_time.data.local.session
 
 import android.content.Context
+import com.ziademad.in_time.domain.repository.session.SessionRepository
 
-class SessionManager(context: Context) {
+class SessionManager(context: Context) : SessionRepository {
 
     private val secureTokenStorage = SecureTokenStorage(context.applicationContext)
 
-    suspend fun saveAccessToken(token: String) {
+    override suspend fun saveAccessToken(token: String) {
         secureTokenStorage.saveAccessToken(token)
     }
 
-    suspend fun getAccessToken(): String? {
-        return secureTokenStorage.getAccessToken()
-    }
+    override suspend fun getAccessToken(): String? = secureTokenStorage.getAccessToken()
 
-    suspend fun clearAccessToken() {
+    override suspend fun clearAccessToken() {
         secureTokenStorage.clearAccessToken()
     }
 
-    suspend fun saveRefreshToken(token: String) {
+    override suspend fun saveRefreshToken(token: String) {
         secureTokenStorage.saveRefreshToken(token)
     }
 
-    suspend fun getRefreshToken(): String? {
-        return secureTokenStorage.getRefreshToken()
-    }
+    override suspend fun getRefreshToken(): String? = secureTokenStorage.getRefreshToken()
 
-    suspend fun clearRefreshToken() {
+    override suspend fun clearRefreshToken() {
         secureTokenStorage.clearRefreshToken()
     }
 
-    suspend fun saveTokens(accessToken: String, refreshToken: String) {
+    override suspend fun saveTokens(accessToken: String, refreshToken: String) {
         secureTokenStorage.saveTokens(accessToken, refreshToken)
     }
 
-    suspend fun clearTokens() {
+    override suspend fun clearTokens() {
         secureTokenStorage.clearTokens()
     }
 
-    suspend fun isSessionEmpty(): Boolean {
-        return getAccessToken().isNullOrEmpty()
+    override suspend fun isSessionEmpty(): Boolean {
+        val accessToken = getAccessToken()
+        val refreshToken = getRefreshToken()
+        return accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()
     }
 }

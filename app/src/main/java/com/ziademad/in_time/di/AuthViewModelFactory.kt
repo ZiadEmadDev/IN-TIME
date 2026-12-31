@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.ziademad.in_time.data.local.session.SessionManager
 import com.ziademad.in_time.data.repository.auth.AuthRepositoryImpl
 import com.ziademad.in_time.domain.use_case.auth.ActiveAccountUseCase
+import com.ziademad.in_time.domain.use_case.auth.ChangePasswordUseCase
 import com.ziademad.in_time.domain.use_case.auth.ForgetPasswordUseCase
 import com.ziademad.in_time.domain.use_case.auth.ResendActivationCodeUseCase
 import com.ziademad.in_time.domain.use_case.auth.ResetPasswordUseCase
@@ -14,30 +15,28 @@ import com.ziademad.in_time.domain.use_case.auth.SignUpUseCase
 import com.ziademad.in_time.network.api.InTimeApi
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
-class AuthViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
+class AuthViewModelFactory(context: Context) : ViewModelProvider.Factory {
+
+    private val sessionRepository = SessionManager(context.applicationContext)
+    private val authRepository = AuthRepositoryImpl(InTimeApi.retrofitService, sessionRepository)
 
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (!modelClass.isAssignableFrom(AuthViewModel::class.java)) {
             throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }
 
-        val sessionManager = SessionManager(context.applicationContext)
-        val repository = AuthRepositoryImpl(InTimeApi.retrofitService, sessionManager)
-        val signInUseCase = SignInUseCase(repository)
-        val signUpUseCase = SignUpUseCase(repository)
-        val forgetPasswordUseCase = ForgetPasswordUseCase(repository)
-        val activeAccountUseCase = ActiveAccountUseCase(repository)
-        val resendActivationCodeUseCase = ResendActivationCodeUseCase(repository)
-        val resetPasswordUseCase = ResetPasswordUseCase(repository)
+        val viewModel = AuthViewModel(
+            sessionRepository = sessionRepository,
+            signInUseCase = SignInUseCase(authRepository),
+            signUpUseCase = SignUpUseCase(authRepository),
+            forgetPasswordUseCase = ForgetPasswordUseCase(authRepository),
+            activeAccountUseCase = ActiveAccountUseCase(authRepository),
+            resendActivationCodeUseCase = ResendActivationCodeUseCase(authRepository),
+            resetPasswordUseCase = ResetPasswordUseCase(authRepository),
+            changePasswordUseCase = ChangePasswordUseCase(authRepository)
+        )
 
-        @Suppress("UNCHECKED_CAST") return AuthViewModel(
-            sessionManager,
-            signInUseCase,
-            signUpUseCase,
-            forgetPasswordUseCase,
-            activeAccountUseCase,
-            resendActivationCodeUseCase,
-            resetPasswordUseCase
-        ) as T
+        @Suppress("UNCHECKED_CAST")
+        return viewModel as T
     }
 }

@@ -8,19 +8,22 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentAccountActivationBinding
 import com.ziademad.in_time.di.AuthViewModelFactory
 import com.ziademad.in_time.ui.signing.ui_state.AccountActivationUiState
+import com.ziademad.in_time.ui.signing.ui_state.ResendActivationCodeUiState
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class AccountActivationFragment : Fragment() {
     private var _binding: FragmentAccountActivationBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: AuthViewModel by viewModels { AuthViewModelFactory(requireContext()) }
+    private val viewModel: AuthViewModel by activityViewModels {
+        AuthViewModelFactory(requireActivity().applicationContext)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,47 +35,59 @@ class AccountActivationFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         setTimer()
-//        resendOTP()
-
         activeAccountButton()
         observeAccountActivationState()
+        observeResendActivationCodeState()
     }
 
     private fun activeAccountButton() {
         binding.activeAccountButton.setOnClickListener {
-
-            val email = requireArguments().getString("email").toString()
+            val email = requireArguments().getString("email").orEmpty()
             val otpCode = binding.otpPin.text.toString()
 
-            if (!validateInput(otpCode)) {
-                return@setOnClickListener
-            }
-
+            if (!validateInput(otpCode)) return@setOnClickListener
             setLoading(true)
-
             viewModel.activeAccount(otpCode, email)
         }
     }
 
     private fun observeAccountActivationState() {
         viewModel.activeAccountState.observe(viewLifecycleOwner) { state ->
-
             when (state) {
                 AccountActivationUiState.Idle -> Unit
                 AccountActivationUiState.Loading -> setLoading(true)
                 is AccountActivationUiState.Success -> {
+                    viewModel.consumeActiveAccountState()
                     setLoading(false)
                     binding.otpPin.setLineColor(Color.GREEN)
-                    showMessage("This account is active now, Sign In")
-                    findNavController().navigate(AccountActivationFragmentDirections.actionAccountActivationFragmentToSignInFragment())
+                    showMessage(state.message)
+                    findNavController().navigate(
+                        AccountActivationFragmentDirections.actionAccountActivationFragmentToSignInFragment()
+                    )
                 }
-
                 is AccountActivationUiState.Error -> {
+                    viewModel.consumeActiveAccountState()
                     setLoading(false)
                     binding.otpPin.setLineColor(Color.RED)
-                    showMessage("Invalid Code, Try again")
+                    showMessage(state.message)
+                }
+            }
+        }
+    }
+
+    private fun observeResendActivationCodeState() {
+        viewModel.resendActivationCodeState.observe(viewLifecycleOwner) { state ->
+            when (state) {
+                ResendActivationCodeUiState.Idle -> Unit
+                ResendActivationCodeUiState.Loading -> showMessage("Sending a new activation code…")
+                is ResendActivationCodeUiState.Success -> {
+                    viewModel.consumeResendActivationCodeState()
+                    showMessage(state.message)
+                }
+                is ResendActivationCodeUiState.Error -> {
+                    viewModel.consumeResendActivationCodeState()
+                    showMessage(state.message)
                 }
             }
         }
@@ -85,29 +100,13 @@ class AccountActivationFragment : Fragment() {
         }
     }
 
-//    private fun resendOTP() {
-//        binding.otpTimer.setOnClickListener {
-//            if (binding.otpTimer.text == "Now") {
-//                val email = requireArguments().getString("email").toString()
-//                viewModel.resendActivationCode(email)
-//                viewModel.message.observe(viewLifecycleOwner) { message ->
-//                    showMessage(message)
-//                }
-//                setTimer()
-//            }
-//        }
-//    }
-
     private fun validateInput(otpCode: String): Boolean {
-
-        val otpCodeValidationResult = AuthValidator.validateOTPCode(otpCode)
-
-        if (otpCodeValidationResult != AuthValidator.VALIDATED) {
+        val result = AuthValidator.validateOTPCode(otpCode)
+        if (result != AuthValidator.VALIDATED) {
             binding.otpPin.setLineColor(Color.RED)
-            showMessage(otpCodeValidationResult)
+            showMessage(result)
             return false
         }
-
         return true
     }
 
@@ -115,10 +114,8 @@ class AccountActivationFragment : Fragment() {
         binding.activeAccountButton.isEnabled = !isLoading
         binding.progressBar.isVisible = isLoading
         binding.touchOverlay.isVisible = isLoading
-        binding.activeAccountButton.text = when {
-            isLoading -> ""
-            else -> getString(R.string.active_account)
-        }
+        binding.activeAccountButton.text =
+            if (isLoading) "" else getString(R.string.active_account)
     }
 
     private fun showMessage(message: String) {

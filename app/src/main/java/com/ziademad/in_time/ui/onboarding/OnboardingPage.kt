@@ -10,16 +10,16 @@ import androidx.viewpager2.widget.ViewPager2
 import com.ziademad.in_time.R
 import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
 import com.ziademad.in_time.databinding.ActivityOnboardingPageBinding
+import com.ziademad.in_time.domain.use_case.onboarding.CompleteOnboardingUseCase
 import com.ziademad.in_time.ui.onboarding.content.OnboardingPageItems
 import com.ziademad.in_time.ui.signing.SigningPage
-import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class OnboardingPage : AppCompatActivity() {
 
     private lateinit var binding: ActivityOnboardingPageBinding
-    private lateinit var onboardingPreferences: OnboardingPreferences
-
+    private lateinit var completeOnboardingUseCase: CompleteOnboardingUseCase
     private var isCompletingOnboarding = false
 
     private val pageChangeCallback = object : ViewPager2.OnPageChangeCallback() {
@@ -30,18 +30,19 @@ class OnboardingPage : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         binding = ActivityOnboardingPageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        onboardingPreferences = OnboardingPreferences(applicationContext)
-
+        completeOnboardingUseCase = CompleteOnboardingUseCase(
+            OnboardingPreferences(applicationContext)
+        )
         setupViewPager()
         setupNavigationButtons()
     }
 
     private fun setupViewPager() {
-        binding.onboardingViewPager.adapter = OnBoardingAdapter(OnboardingPageItems.pages.map { it.imageRes })
+        binding.onboardingViewPager.adapter =
+            OnBoardingAdapter(OnboardingPageItems.pages.map { it.imageRes })
         binding.onboardingViewPager.registerOnPageChangeCallback(pageChangeCallback)
         binding.onboardingDotsIndicator.attachTo(binding.onboardingViewPager)
         updatePageContent(binding.onboardingViewPager.currentItem)
@@ -51,10 +52,8 @@ class OnboardingPage : AppCompatActivity() {
         val safePosition = position.coerceIn(0, OnboardingPageItems.pages.lastIndex)
         val page = OnboardingPageItems.pages[safePosition]
         val isLastPage = safePosition == OnboardingPageItems.pages.lastIndex
-
         binding.appTitle.setText(page.titleRes)
         binding.appDesc.setText(page.descriptionRes)
-
         binding.nextButton.setText(if (isLastPage) R.string.get_started else R.string.next)
         binding.skipButton.visibility = if (isLastPage) View.GONE else View.VISIBLE
     }
@@ -68,10 +67,7 @@ class OnboardingPage : AppCompatActivity() {
                 completeOnboarding()
             }
         }
-
-        binding.skipButton.setOnClickListener {
-            completeOnboarding()
-        }
+        binding.skipButton.setOnClickListener { completeOnboarding() }
     }
 
     private fun completeOnboarding() {
@@ -80,20 +76,20 @@ class OnboardingPage : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                onboardingPreferences.markOnboardingCompleted()
-                navigateToSigningPage()
+                completeOnboardingUseCase()
+                startActivity(Intent(this@OnboardingPage, SigningPage::class.java))
+                finish()
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
-                ensureActive()
                 setCompletingState(false)
-                Toast.makeText(this@OnboardingPage, getString(R.string.onboarding_save_error), Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@OnboardingPage,
+                    getString(R.string.onboarding_save_error),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
-    }
-
-    private fun navigateToSigningPage() {
-        val intent = Intent(this, SigningPage::class.java)
-        startActivity(intent)
-        finish()
     }
 
     private fun setCompletingState(completing: Boolean) {
