@@ -67,8 +67,7 @@ class StartupScreen : AppCompatActivity() {
     private fun showStorageErrorDialog() {
         if (isFinishing || isDestroyed) return
 
-        AlertDialog.Builder(this)
-            .setTitle(R.string.startup_error_title)
+        AlertDialog.Builder(this).setTitle(R.string.startup_error_title)
             .setMessage(R.string.startup_error_message).setCancelable(false)
             .setPositiveButton(R.string.retry) { _, _ -> resolveStartDestination() }
             .setNegativeButton(R.string.close) { _, _ -> finish() }.show()

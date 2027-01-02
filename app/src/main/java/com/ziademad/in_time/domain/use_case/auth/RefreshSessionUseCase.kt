@@ -5,8 +5,8 @@ import com.ziademad.in_time.domain.repository.auth.AuthRepository
 import com.ziademad.in_time.domain.repository.session.SessionRepository
 
 class RefreshSessionUseCase(
-    private val authRepository: AuthRepository,
-    private val sessionRepository: SessionRepository) {
+    private val authRepository: AuthRepository, private val sessionRepository: SessionRepository
+) {
 
     suspend operator fun invoke(): SessionRefreshResult {
         val refreshToken = sessionRepository.getRefreshToken()

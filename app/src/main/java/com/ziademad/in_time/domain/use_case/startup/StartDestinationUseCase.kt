@@ -7,7 +7,8 @@ import kotlinx.coroutines.flow.first
 
 class StartDestinationUseCase(
     private val onboardingRepository: OnboardingRepository,
-    private val refreshSessionUseCase: RefreshSessionUseCase) {
+    private val refreshSessionUseCase: RefreshSessionUseCase
+) {
 
     suspend operator fun invoke(): StartDestination {
         if (!onboardingRepository.isOnboardingCompleted.first()) {
