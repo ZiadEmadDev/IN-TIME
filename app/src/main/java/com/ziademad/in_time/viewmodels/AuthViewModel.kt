@@ -147,15 +147,33 @@ class AuthViewModel(
         else -> AuthError.Unknown(message)
     }
 
-    fun consumeSignInState() { _signInState.value = SignInUiState.Idle }
-    fun consumeSignUpState() { _signUpState.value = SignUpUiState.Idle }
-    fun consumeForgetPasswordState() { _forgetPasswordState.value = ForgetPasswordUiState.Idle }
-    fun consumeActiveAccountState() { _activeAccountState.value = AccountActivationUiState.Idle }
+    fun consumeSignInState() {
+        _signInState.value = SignInUiState.Idle
+    }
+
+    fun consumeSignUpState() {
+        _signUpState.value = SignUpUiState.Idle
+    }
+
+    fun consumeForgetPasswordState() {
+        _forgetPasswordState.value = ForgetPasswordUiState.Idle
+    }
+
+    fun consumeActiveAccountState() {
+        _activeAccountState.value = AccountActivationUiState.Idle
+    }
+
     fun consumeResendActivationCodeState() {
         _resendActivationCodeState.value = ResendActivationCodeUiState.Idle
     }
-    fun consumeResetPasswordState() { _resetPasswordState.value = ResetPasswordUiState.Idle }
-    fun consumeChangePasswordState() { _changePasswordState.value = ChangePasswordUiState.Idle }
+
+    fun consumeResetPasswordState() {
+        _resetPasswordState.value = ResetPasswordUiState.Idle
+    }
+
+    fun consumeChangePasswordState() {
+        _changePasswordState.value = ChangePasswordUiState.Idle
+    }
 
     fun clearSession() {
         viewModelScope.launch { sessionRepository.clearTokens() }

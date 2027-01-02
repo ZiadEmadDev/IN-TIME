@@ -20,20 +20,20 @@
             android:layout_margin="@dimen/dimen_4" />
 
         <TextView
-            android:id="@+id/appTitle"
-            style="@style/Onboarding.Title"
+            android:id="@+id/onboardingTitle"
+            style="@style/TextView.Onboarding.Title.InTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/dimen_4"
-            android:text="@string/onboarding_title_one" />
+            tools:text="@string/onboarding_title_one" />
 
         <TextView
-            android:id="@+id/appDesc"
-            style="@style/Onboarding.Description"
+            android:id="@+id/onboardingDesc"
+            style="@style/TextView.Onboarding.Description.InTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/dimen_4"
-            android:text="@string/onboarding_description_one" />
+            tools:text="@string/onboarding_description_one" />
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/onboardingViewPager"

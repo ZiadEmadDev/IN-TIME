@@ -47,7 +47,7 @@
                     app:strokeColor="@color/primary">
 
                     <TextView
-                        style="@style/TextView.SigningAction.InTime"
+                        style="@style/TextView.Signing.TakeAction.InTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/view_tasks" />

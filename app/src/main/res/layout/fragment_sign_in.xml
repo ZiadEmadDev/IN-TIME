@@ -11,7 +11,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/background_signing_surface"
+        android:background="@drawable/background_signing_window"
         android:orientation="vertical"
         android:padding="@dimen/dimen_16">
 
@@ -38,14 +38,12 @@
                 android:layout_height="0dp"
                 android:layout_weight="1" />
 
-            <include layout="@layout/layout_signing_with" />
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/emailTextInputLayout"
                 style="@style/TextInputLayout.InTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dimen_8"
+                android:layout_marginTop="@dimen/dimen_16"
                 android:autofillHints="emailAddress"
                 android:hint="@string/email"
                 app:startIconDrawable="@drawable/ic_email">
@@ -80,7 +78,7 @@
 
             <TextView
                 android:id="@+id/forgetPasswordButton"
-                style="@style/TextView.SigningAction.InTime"
+                style="@style/TextView.Signing.TakeAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
@@ -88,22 +86,25 @@
                 android:gravity="center_vertical"
                 android:text="@string/forget_password" />
 
+            <include
+                android:id="@+id/signingWithCards"
+                layout="@layout/layout_signing_with" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/dimen_24"
                 android:gravity="center"
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/TextView.NonSigningAction.InTime"
+                    style="@style/TextView.Signing.ActionDetails.InTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/don_t_have_an_account" />
 
                 <TextView
                     android:id="@+id/signUpButton"
-                    style="@style/TextView.SigningAction.InTime"
+                    style="@style/TextView.Signing.TakeAction.InTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -119,7 +120,8 @@
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dimen_16">
 
                 <Button
                     android:id="@+id/signInButton"
@@ -132,8 +134,8 @@
                 <ProgressBar
                     android:id="@+id/progressBar"
                     style="@style/ProgressBar.PurpleButtons.InTime"
-                    android:layout_width="@dimen/progressBar_24"
-                    android:layout_height="@dimen/progressBar_24" />
+                    android:layout_width="@dimen/dimen_progressBar"
+                    android:layout_height="@dimen/dimen_progressBar" />
 
             </FrameLayout>
 

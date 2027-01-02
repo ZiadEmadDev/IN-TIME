@@ -3,8 +3,8 @@
     android:shape="rectangle">
 
     <stroke
-        android:width="@dimen/stroke_width_1"
-        android:color="@color/surface_outline" />
+        android:width="@dimen/signing_stroke_width_1"
+        android:color="@color/window_outline" />
 
     <corners android:radius="@dimen/border_radius_16" />
 

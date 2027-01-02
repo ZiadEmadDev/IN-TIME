@@ -6,7 +6,7 @@
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="transparent">#00000000</color>
-    <color name="semi_transparent">#1A000000</color>
+    <color name="shadow">#1A000000</color>
 
     <!--    Brand (Light)    -->
 
@@ -16,11 +16,10 @@
     <color name="on_secondary">#1A2456</color>
     <color name="thirty">#585A66</color>
 
-    <!--    Window & Surfaces (Light)    -->
+    <!--    Window (Light)    -->
 
     <color name="window_background">#FFFFFF</color>
-    <color name="surface_variant">#F4F6FC</color>
-    <color name="surface_outline">#D6DCF0</color>
+    <color name="window_outline">#D6DCF0</color>
 
     <!--    Buttons (Light)    -->
 
@@ -30,9 +29,14 @@
     <color name="button_on_secondary">#5468E7</color>
     <color name="button_out_secondary">#C7D2FE</color>
 
-    <!-- Signing (Light)    -->
+    <!--    Cards (Light)    -->
 
-    <color name="signing_surface">#FFFFFF</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_outline">#D6DCF0</color>
+
+    <!--    Lines (Light)    -->
+
+    <color name="line_background">#DCE3FF</color>
 
 
     <color name="red">#D20000</color>
@@ -54,7 +58,6 @@
     <color name="color_text_primary">#5468E7</color>
     <color name="color_text_secondary">#585A66</color>
     <color name="color_text_thirty">#FFFFFF</color>
-    <color name="color_text_forty">#49454F</color>
     <color name="color_text_fifty">#2F394B</color>
     <color name="color_text_sixty">#23235F</color>
 

@@ -10,10 +10,6 @@ interface AuthRepository {
     suspend fun activeAccount(code: String, email: String): Result<String>
     suspend fun resendActivationCode(email: String, password: String): Result<String>
     suspend fun resetPassword(code: String, email: String, password: String, confirmPassword: String): Result<String>
-    suspend fun changePassword(
-        currentPassword: String,
-        newPassword: String,
-        confirmPassword: String
-    ): Result<Unit>
+    suspend fun changePassword(currentPassword: String, newPassword: String, confirmPassword: String): Result<Unit>
     suspend fun refreshSession(refreshToken: String): SessionRefreshResult
 }

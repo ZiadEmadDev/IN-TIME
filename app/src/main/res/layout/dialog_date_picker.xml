@@ -36,7 +36,7 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/TextView.Text4.InTime"
+                        style="@style/TextView.SigningWith.InTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/select_date_and_time"

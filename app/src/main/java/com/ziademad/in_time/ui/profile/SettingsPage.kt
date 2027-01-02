@@ -55,7 +55,7 @@ class SettingsPage : AppCompatActivity() {
             binding.profileAvatar.setImageResource(R.drawable.ic_profile_default)
 
             binding.profileInfoCard.usernameRow.bindInfo(
-                getString(R.string.username), profile.name, R.drawable.ic_profile
+                getString(R.string.name), profile.name, R.drawable.ic_profile
             )
 
             binding.profileInfoCard.titleRow.bindInfo(

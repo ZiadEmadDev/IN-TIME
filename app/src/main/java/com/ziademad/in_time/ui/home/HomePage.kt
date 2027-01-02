@@ -18,14 +18,14 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.ActivityHomePageBinding
-import com.ziademad.in_time.ui.signing.ChangePasswordPage
-import com.ziademad.in_time.ui.signing.SigningPage
 import com.ziademad.in_time.ui.bindAvatar
 import com.ziademad.in_time.ui.creating_and_updating.CreatingOrUpdatingProjectPage
 import com.ziademad.in_time.ui.creating_and_updating.CreatingOrUpdatingTaskPage
 import com.ziademad.in_time.ui.notification.NotificationActivity
 import com.ziademad.in_time.ui.profile.ProfilePage
 import com.ziademad.in_time.ui.profile.SettingsPage
+import com.ziademad.in_time.ui.signing.ChangePasswordPage
+import com.ziademad.in_time.ui.signing.SigningPage
 import com.ziademad.in_time.viewmodels.HomeViewModel
 
 class HomePage : AppCompatActivity() {

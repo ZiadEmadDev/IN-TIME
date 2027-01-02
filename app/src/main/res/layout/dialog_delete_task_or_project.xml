@@ -26,7 +26,7 @@
             android:src="@drawable/asset_delete_task_project" />
 
         <TextView
-            style="@style/TextView.Text4.InTime"
+            style="@style/TextView.SigningWith.InTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dimen_16"

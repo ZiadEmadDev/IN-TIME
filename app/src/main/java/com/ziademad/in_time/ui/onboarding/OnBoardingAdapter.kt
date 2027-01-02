@@ -7,9 +7,7 @@ import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import com.ziademad.in_time.R
 
-class OnBoardingAdapter(
-    private val imageResources: List<Int>
-) : RecyclerView.Adapter<OnBoardingAdapter.OnBoardingViewHolder>() {
+class OnBoardingAdapter(private val imageResources: List<Int>) : RecyclerView.Adapter<OnBoardingAdapter.OnBoardingViewHolder>() {
 
     class OnBoardingViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val image: ImageView = itemView.findViewById(R.id.onboardingImage)

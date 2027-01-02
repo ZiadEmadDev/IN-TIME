@@ -41,15 +41,15 @@ class ResetPasswordFragment : Fragment() {
         setTimer()
         resetPasswordButton()
         observeResetPasswordState()
-        binding.passwordEditText.transformationMethod = AsteriskPasswordTransformation()
+        binding.newPasswordEditText.transformationMethod = AsteriskPasswordTransformation()
         binding.confirmPasswordEditText.transformationMethod = AsteriskPasswordTransformation()
     }
 
     private fun resetPasswordButton() {
         binding.resetPasswordButton.setOnClickListener {
-            val otpCode = binding.otpPin.text.toString()
+            val otpCode = binding.pinOTP.text.toString()
             val email = requireArguments().getString("email").orEmpty()
-            val password = binding.passwordEditText.text.toString().trim()
+            val password = binding.newPasswordEditText.text.toString().trim()
             val confirmPassword = binding.confirmPasswordEditText.text.toString().trim()
 
             clearErrors()
@@ -68,16 +68,17 @@ class ResetPasswordFragment : Fragment() {
                 is ResetPasswordUiState.Success -> {
                     viewModel.consumeResetPasswordState()
                     setLoading(false)
-                    binding.otpPin.setLineColor(Color.GREEN)
+                    binding.pinOTP.setLineColor(Color.GREEN)
                     showMessage(state.message)
                     findNavController().navigate(
                         ResetPasswordFragmentDirections.actionResetPasswordFragmentToSignInFragment()
                     )
                 }
+
                 is ResetPasswordUiState.Error -> {
                     viewModel.consumeResetPasswordState()
                     setLoading(false)
-                    binding.otpPin.setLineColor(Color.RED)
+                    binding.pinOTP.setLineColor(Color.RED)
                     showMessage(state.error.toDisplayMessage(requireContext()))
                 }
             }
@@ -86,14 +87,14 @@ class ResetPasswordFragment : Fragment() {
 
     private fun setTimer() {
         otpCountdownTimer = OtpCountdownTimer(
-            onTick = { binding.otpTimer.text = it },
-            onCompleted = { binding.otpTimer.text = getString(R.string.resend_otp_in) }
+            onTick = { binding.timerOTP.text = it },
+            onCompleted = { binding.timerOTP.text = getString(R.string.resend_otp_in) }
         ).also(OtpCountdownTimer::start)
     }
 
     private fun clearErrors() {
-        binding.otpPin.error = null
-        binding.passwordTextInputLayout.error = null
+        binding.pinOTP.error = null
+        binding.newPasswordTextInputLayout.error = null
         binding.confirmPasswordTextInputLayout.error = null
     }
 
@@ -103,12 +104,12 @@ class ResetPasswordFragment : Fragment() {
         val confirmPasswordResult = AuthValidator.passwordsMatch(password, confirmPassword)
 
         if (otpResult != AuthValidator.VALIDATED) {
-            binding.otpPin.setLineColor(Color.RED)
+            binding.pinOTP.setLineColor(Color.RED)
             showMessage(otpResult)
             return false
         }
         if (passwordResult != AuthValidator.VALIDATED) {
-            binding.passwordTextInputLayout.error = passwordResult
+            binding.newPasswordEditText.error = passwordResult
             return false
         }
         if (confirmPasswordResult != AuthValidator.VALIDATED) {

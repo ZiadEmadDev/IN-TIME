@@ -1,4 +1,4 @@
-package com.ziademad.in_time.data.local.preferences
+package com.ziademad.in_time.data.repository.onboarding
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -8,7 +8,7 @@ import com.ziademad.in_time.domain.repository.startup.OnboardingRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class OnboardingPreferences(context: Context) : OnboardingRepository {
+class OnboardingRepositoryImpl(context: Context) : OnboardingRepository {
 
     private val dataStore = context.applicationContext.inTimeDataStore
 

@@ -86,7 +86,7 @@
                         android:src="@drawable/ic_home_rank" />
 
                     <TextView
-                        style="@style/TextView.Text4.InTime"
+                        style="@style/TextView.SigningWith.InTime"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"

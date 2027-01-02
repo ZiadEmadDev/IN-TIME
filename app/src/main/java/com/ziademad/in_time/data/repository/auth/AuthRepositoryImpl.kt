@@ -5,6 +5,7 @@ import com.ziademad.in_time.data.remote.dto.auth.activate_account.ActivateAccoun
 import com.ziademad.in_time.data.remote.dto.auth.activate_account.ActivateAccountResponseDto
 import com.ziademad.in_time.data.remote.dto.auth.forget_password.ForgetPasswordRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.forget_password.ForgetPasswordResponseDto
+import com.ziademad.in_time.data.remote.dto.auth.refresh_token.RefreshTokenRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.resend_activation_code.ResendActivationCodeRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.resend_activation_code.ResendActivationCodeResponseDto
 import com.ziademad.in_time.data.remote.dto.auth.reset_password.ResetPasswordRequestDto
@@ -21,7 +22,6 @@ import com.ziademad.in_time.domain.model.auth.SessionRefreshResult
 import com.ziademad.in_time.domain.repository.auth.AuthRepository
 import com.ziademad.in_time.domain.repository.session.SessionRepository
 import com.ziademad.in_time.network.api.InTimeApiServices
-import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordRequest
 import com.ziademad.in_time.network.profile.change_password.ChangePasswordResponse
 import kotlinx.coroutines.CancellationException
@@ -45,7 +45,9 @@ class AuthRepositoryImpl(
 
             val body = response.body()
             val session = body?.toDomain()
-                ?: return@safeApiCall serverFailure(body?.message ?: "Sign in failed. Please try again.")
+                ?: return@safeApiCall serverFailure(
+                    body?.message ?: "Sign in failed. Please try again."
+                )
 
             sessionRepository.saveTokens(session.accessToken, session.refreshToken)
             Result.success(session)
@@ -195,7 +197,7 @@ class AuthRepositoryImpl(
 
     override suspend fun refreshSession(refreshToken: String): SessionRefreshResult {
         return try {
-            val response = apiService.refreshToken(RefreshTokenRequest(refreshToken))
+            val response = apiService.refreshToken(RefreshTokenRequestDto(refreshToken))
             if (!response.isSuccessful) {
                 return if (response.code() == 401 || response.code() == 403) {
                     SessionRefreshResult.InvalidRefreshToken
@@ -254,6 +256,7 @@ class AuthRepositoryImpl(
             "\"newpassword\" contains an invalid value" -> AuthError.PasswordMustBeDifferent
             "invalid otp", "invalid otp code", "wrong otp", "invalid verification code" ->
                 AuthError.InvalidOtp
+
             else -> when (statusCode) {
                 401, 403 -> AuthError.Unauthorized
                 else -> AuthError.Server(message ?: "Request failed. Please try again.")

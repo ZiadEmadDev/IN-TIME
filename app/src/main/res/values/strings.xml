@@ -6,7 +6,7 @@
     <string name="in">In</string>
     <string name="time">Time</string>
 
-    <!--    Onboarding    -->
+    <!--    Onboarding Pages    -->
 
     <string name="onboarding_title_one">Make every moment count</string>
     <string name="onboarding_title_two">Bring your day into focus</string>
@@ -22,9 +22,9 @@
 
     <string name="onboarding_save_error">Couldn\'t save your progress. Please try again.</string>
 
-    <!--    Signing    -->
+    <!--    Signing Pages    -->
 
-    <string name="or">OR</string>
+    <string name="or">Or</string>
     <string name="google">Google</string>
     <string name="facebook">Facebook</string>
 
@@ -41,7 +41,7 @@
 
     <string name="create_account">Create Account</string>
     <string name="join_us_and_start_your_journey">Join us and Start your journey</string>
-    <string name="username">Username</string>
+    <string name="name">Name</string>
     <string name="phone">Phone</string>
     <string name="already_have_an_account">Already have an account?</string>
     <string name="sign_up">Sign Up</string>
@@ -56,6 +56,7 @@
 
     <string name="active_account">Active Account</string>
     <string name="enter_the_otp_we_just_sent_to_you_then_active_your_account">Enter the OTP we just sent to you, then active your account</string>
+    <string name="now">Now</string>
     <string name="resend_otp_in">Resend OTP </string>
 
     <!--    Reset Password    -->
@@ -118,7 +119,6 @@
     <string name="leaderboard">Leaderboard</string>
     <string name="are_you_sure_you_want_to_log_out">Are you sure you want to log out?</string>
     <string name="cancel">Cancel</string>
-    <string name="signup"> <u>Sign up</u> </string>
     <string name="upload_cover">upload cover</string>
     <string name="add_new_step">Add New Step Hello</string>
     <string name="task_progress">%s completed</string>
@@ -133,7 +133,6 @@
     <string name="empty_field">Empty Field</string>
     <string name="wrong_password">Wrong Password</string>
     <string name="email_not_registered">Email not registered</string>
-    <string name="password_must_be_unique">Password must be unique</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="update">Update</string>
     <string name="remove">Remove</string>
@@ -195,6 +194,5 @@
     <string name="auth_generic_error">Something went wrong. Please try again.</string>
     <string name="retry">Retry</string>
     <string name="close">Close</string>
-
 
 </resources>

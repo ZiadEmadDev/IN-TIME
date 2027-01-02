@@ -12,8 +12,8 @@ import com.ziademad.in_time.R
 import com.ziademad.in_time.databinding.FragmentForgetPasswordBinding
 import com.ziademad.in_time.di.AuthViewModelFactory
 import com.ziademad.in_time.ui.signing.ui_state.ForgetPasswordUiState
-import com.ziademad.in_time.ui.signing.utils.toDisplayMessage
 import com.ziademad.in_time.ui.signing.utils.AuthValidator
+import com.ziademad.in_time.ui.signing.utils.toDisplayMessage
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class ForgetPasswordFragment : Fragment() {
@@ -60,10 +60,12 @@ class ForgetPasswordFragment : Fragment() {
                             .actionForgetPasswordFragmentToResetPasswordFragment(email)
                     )
                 }
+
                 is ForgetPasswordUiState.Error -> {
                     viewModel.consumeForgetPasswordState()
                     setLoading(false)
-                    binding.emailTextInputLayout.error = state.error.toDisplayMessage(requireContext())
+                    binding.emailTextInputLayout.error =
+                        state.error.toDisplayMessage(requireContext())
                 }
             }
         }

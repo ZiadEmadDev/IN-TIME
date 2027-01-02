@@ -5,10 +5,10 @@ import com.ziademad.in_time.domain.repository.startup.OnboardingRepository
 import com.ziademad.in_time.domain.use_case.auth.RefreshSessionUseCase
 import kotlinx.coroutines.flow.first
 
-class DetermineStartDestinationUseCase(
+class StartDestinationUseCase(
     private val onboardingRepository: OnboardingRepository,
-    private val refreshSessionUseCase: RefreshSessionUseCase
-) {
+    private val refreshSessionUseCase: RefreshSessionUseCase) {
+
     suspend operator fun invoke(): StartDestination {
         if (!onboardingRepository.isOnboardingCompleted.first()) {
             return StartDestination.ONBOARDING

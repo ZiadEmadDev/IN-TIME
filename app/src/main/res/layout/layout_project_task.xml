@@ -52,7 +52,7 @@
                 android:layout_marginEnd="@dimen/standard_10"
                 android:src="@drawable/ic_profile_default"
                 app:civ_border_color="@color/primary"
-                app:civ_border_width="@dimen/stroke_width_1" />
+                app:civ_border_width="@dimen/signing_stroke_width_1" />
 
             <TextView
                 android:id="@+id/taskMemberName"

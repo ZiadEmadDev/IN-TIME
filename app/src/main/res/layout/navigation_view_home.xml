@@ -30,7 +30,7 @@
 
             <TextView
                 android:id="@+id/profileName"
-                style="@style/TextView.SigningAction.InTime"
+                style="@style/TextView.Signing.TakeAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -51,7 +51,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/view_height_1"
             android:layout_marginHorizontal="@dimen/dimen_16"
-            android:background="@color/surface_outline" />
+            android:background="@color/window_outline" />
 
         <TextView
             android:id="@+id/profile"

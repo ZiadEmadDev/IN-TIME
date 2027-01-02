@@ -11,6 +11,7 @@ fun AuthError.toDisplayMessage(context: Context): String = when (val error = thi
     AuthError.EmailAlreadyExists -> context.getString(R.string.this_email_already_exists)
     AuthError.PasswordMustBeDifferent ->
         context.getString(R.string.must_be_different_from_the_current_password)
+
     AuthError.InvalidOtp -> context.getString(R.string.auth_invalid_otp)
     AuthError.Unauthorized -> context.getString(R.string.auth_session_expired)
     AuthError.Network -> context.getString(R.string.auth_network_error)

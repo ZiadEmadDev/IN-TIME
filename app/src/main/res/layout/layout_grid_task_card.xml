@@ -39,7 +39,7 @@
 
             <TextView
                 android:id="@+id/taskName"
-                style="@style/TextView.Text4.InTime"
+                style="@style/TextView.SigningWith.InTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -51,7 +51,7 @@
 
             <TextView
                 android:id="@+id/taskTag"
-                style="@style/TextView.SigningAction.InTime"
+                style="@style/TextView.Signing.TakeAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"

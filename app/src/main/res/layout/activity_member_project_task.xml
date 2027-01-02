@@ -67,7 +67,7 @@
 
                     <TextView
                         android:id="@+id/taskDuration"
-                        style="@style/TextView.Text4.InTime"
+                        style="@style/TextView.SigningWith.InTime"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -113,7 +113,7 @@
                         android:src="@drawable/asset_no_steps_found" />
 
                     <TextView
-                        style="@style/TextView.NonSigningAction.InTime"
+                        style="@style/TextView.Signing.ActionDetails.InTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/dimen_16"

@@ -12,8 +12,8 @@ import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_in.SignInResponseDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpRequestDto
 import com.ziademad.in_time.data.remote.dto.auth.sign_up.SignUpResponseDto
-import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenRequest
-import com.ziademad.in_time.network.auth.refresh_token.RefreshTokenResponse
+import com.ziademad.in_time.data.remote.dto.auth.refresh_token.RefreshTokenRequestDto
+import com.ziademad.in_time.data.remote.dto.auth.refresh_token.RefreshTokenResponseDto
 import com.ziademad.in_time.network.auth.sign_out.SignOutRequest
 import com.ziademad.in_time.network.auth.sign_out.SignOutResponse
 import com.ziademad.in_time.network.notification.NotificationResponse
@@ -144,7 +144,7 @@ interface InTimeApiServices {
     ): Response<ResetPasswordResponseDto>
 
     @POST(REFRESH_TOKEN_URL)
-    suspend fun refreshToken(@Body request: RefreshTokenRequest): Response<RefreshTokenResponse>
+    suspend fun refreshToken(@Body request: RefreshTokenRequestDto): Response<RefreshTokenResponseDto>
 
     @POST(SIGN_OUT_URL)
     suspend fun signOut(@Body request: SignOutRequest): Response<SignOutResponse>

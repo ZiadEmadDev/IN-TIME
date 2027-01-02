@@ -16,7 +16,7 @@ class OtpCountdownTimer(
             override fun onTick(millisUntilFinished: Long) {
                 val minutes = TimeUnit.MILLISECONDS.toMinutes(millisUntilFinished)
                 val seconds = TimeUnit.MILLISECONDS.toSeconds(millisUntilFinished) -
-                    TimeUnit.MINUTES.toSeconds(minutes)
+                        TimeUnit.MINUTES.toSeconds(minutes)
                 onTick(String.format(Locale.ROOT, "in %02d:%02d", minutes, seconds))
             }
 

@@ -15,9 +15,9 @@ import com.ziademad.in_time.databinding.FragmentAccountActivationBinding
 import com.ziademad.in_time.di.AuthViewModelFactory
 import com.ziademad.in_time.ui.signing.ui_state.AccountActivationUiState
 import com.ziademad.in_time.ui.signing.ui_state.ResendActivationCodeUiState
+import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.ui.signing.utils.OtpCountdownTimer
 import com.ziademad.in_time.ui.signing.utils.toDisplayMessage
-import com.ziademad.in_time.ui.signing.utils.AuthValidator
 import com.ziademad.in_time.viewmodels.AuthViewModel
 
 class AccountActivationFragment : Fragment() {
@@ -47,7 +47,7 @@ class AccountActivationFragment : Fragment() {
     private fun activeAccountButton() {
         binding.activeAccountButton.setOnClickListener {
             val email = requireArguments().getString("email").orEmpty()
-            val otpCode = binding.otpPin.text.toString()
+            val otpCode = binding.pinOTP.text.toString()
 
             if (!validateInput(otpCode)) return@setOnClickListener
             setLoading(true)
@@ -63,16 +63,17 @@ class AccountActivationFragment : Fragment() {
                 is AccountActivationUiState.Success -> {
                     viewModel.consumeActiveAccountState()
                     setLoading(false)
-                    binding.otpPin.setLineColor(Color.GREEN)
+                    binding.pinOTP.setLineColor(Color.GREEN)
                     showMessage(state.message)
                     findNavController().navigate(
                         AccountActivationFragmentDirections.actionAccountActivationFragmentToSignInFragment()
                     )
                 }
+
                 is AccountActivationUiState.Error -> {
                     viewModel.consumeActiveAccountState()
                     setLoading(false)
-                    binding.otpPin.setLineColor(Color.RED)
+                    binding.pinOTP.setLineColor(Color.RED)
                     showMessage(state.error.toDisplayMessage(requireContext()))
                 }
             }
@@ -88,6 +89,7 @@ class AccountActivationFragment : Fragment() {
                     viewModel.consumeResendActivationCodeState()
                     showMessage(state.message)
                 }
+
                 is ResendActivationCodeUiState.Error -> {
                     viewModel.consumeResendActivationCodeState()
                     showMessage(state.error.toDisplayMessage(requireContext()))
@@ -98,15 +100,15 @@ class AccountActivationFragment : Fragment() {
 
     private fun setTimer() {
         otpCountdownTimer = OtpCountdownTimer(
-            onTick = { binding.otpTimer.text = it },
-            onCompleted = { binding.otpTimer.text = getString(R.string.resend_otp_in) }
+            onTick = { binding.timerOTP.text = it },
+            onCompleted = { binding.timerOTP.text = getString(R.string.resend_otp_in) }
         ).also(OtpCountdownTimer::start)
     }
 
     private fun validateInput(otpCode: String): Boolean {
         val result = AuthValidator.validateOTPCode(otpCode)
         if (result != AuthValidator.VALIDATED) {
-            binding.otpPin.setLineColor(Color.RED)
+            binding.pinOTP.setLineColor(Color.RED)
             showMessage(result)
             return false
         }

@@ -49,7 +49,6 @@ class SecureTokenStorage(context: Context) {
     }
 
     suspend fun saveTokens(accessToken: String, refreshToken: String) {
-        // Encrypt first, then persist both values in one DataStore transaction.
         val encryptedAccessToken = TokenCipher.encrypt(accessToken)
         val encryptedRefreshToken = TokenCipher.encrypt(refreshToken)
         dataStore.edit { preferences ->
@@ -114,8 +113,7 @@ private object TokenCipher {
 
     private fun getExistingSecretKey(): SecretKey = synchronized(keyLock) {
         val keyStore = loadKeyStore()
-        val key = keyStore.getKey(KEY_ALIAS, null)
-            ?: throw GeneralSecurityException("Token encryption key is unavailable.")
+        val key = keyStore.getKey(KEY_ALIAS, null) ?: throw GeneralSecurityException("Token encryption key is unavailable.")
         key as? SecretKey ?: throw GeneralSecurityException("Invalid token encryption key.")
     }
 
@@ -123,19 +121,13 @@ private object TokenCipher {
         val keyStore = loadKeyStore()
         val existingKey = keyStore.getKey(KEY_ALIAS, null)
         if (existingKey != null) {
-            return@synchronized existingKey as? SecretKey
-                ?: throw GeneralSecurityException("Invalid token encryption key.")
+            return@synchronized existingKey as? SecretKey ?: throw GeneralSecurityException("Invalid token encryption key.")
         }
 
-        val keyGenerator = KeyGenerator.getInstance(
-            KeyProperties.KEY_ALGORITHM_AES,
-            ANDROID_KEY_STORE
-        )
+        val keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEY_STORE)
+
         keyGenerator.init(
-            KeyGenParameterSpec.Builder(
-                KEY_ALIAS,
-                KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
-            )
+            KeyGenParameterSpec.Builder(KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
                 .setKeySize(KEY_SIZE_BITS)
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
@@ -145,6 +137,5 @@ private object TokenCipher {
         keyGenerator.generateKey()
     }
 
-    private fun loadKeyStore(): KeyStore =
-        KeyStore.getInstance(ANDROID_KEY_STORE).apply { load(null) }
+    private fun loadKeyStore(): KeyStore = KeyStore.getInstance(ANDROID_KEY_STORE).apply { load(null) }
 }

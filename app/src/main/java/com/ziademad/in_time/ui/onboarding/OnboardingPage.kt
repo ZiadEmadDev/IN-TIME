@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.ziademad.in_time.R
-import com.ziademad.in_time.data.local.preferences.OnboardingPreferences
+import com.ziademad.in_time.data.repository.onboarding.OnboardingRepositoryImpl
 import com.ziademad.in_time.databinding.ActivityOnboardingPageBinding
 import com.ziademad.in_time.domain.use_case.onboarding.CompleteOnboardingUseCase
 import com.ziademad.in_time.ui.onboarding.content.OnboardingPageItems
@@ -33,16 +33,13 @@ class OnboardingPage : AppCompatActivity() {
         binding = ActivityOnboardingPageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        completeOnboardingUseCase = CompleteOnboardingUseCase(
-            OnboardingPreferences(applicationContext)
-        )
+        completeOnboardingUseCase = CompleteOnboardingUseCase(OnboardingRepositoryImpl(applicationContext))
         setupViewPager()
         setupNavigationButtons()
     }
 
     private fun setupViewPager() {
-        binding.onboardingViewPager.adapter =
-            OnBoardingAdapter(OnboardingPageItems.pages.map { it.imageRes })
+        binding.onboardingViewPager.adapter = OnBoardingAdapter(OnboardingPageItems.pages.map { it.imageRes })
         binding.onboardingViewPager.registerOnPageChangeCallback(pageChangeCallback)
         binding.onboardingDotsIndicator.attachTo(binding.onboardingViewPager)
         updatePageContent(binding.onboardingViewPager.currentItem)
@@ -52,8 +49,8 @@ class OnboardingPage : AppCompatActivity() {
         val safePosition = position.coerceIn(0, OnboardingPageItems.pages.lastIndex)
         val page = OnboardingPageItems.pages[safePosition]
         val isLastPage = safePosition == OnboardingPageItems.pages.lastIndex
-        binding.appTitle.setText(page.titleRes)
-        binding.appDesc.setText(page.descriptionRes)
+        binding.onboardingTitle.setText(page.titleRes)
+        binding.onboardingDesc.setText(page.descriptionRes)
         binding.nextButton.setText(if (isLastPage) R.string.get_started else R.string.next)
         binding.skipButton.visibility = if (isLastPage) View.GONE else View.VISIBLE
     }
@@ -83,11 +80,7 @@ class OnboardingPage : AppCompatActivity() {
                 throw exception
             } catch (_: Exception) {
                 setCompletingState(false)
-                Toast.makeText(
-                    this@OnboardingPage,
-                    getString(R.string.onboarding_save_error),
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(this@OnboardingPage, getString(R.string.onboarding_save_error), Toast.LENGTH_SHORT).show()
             }
         }
     }

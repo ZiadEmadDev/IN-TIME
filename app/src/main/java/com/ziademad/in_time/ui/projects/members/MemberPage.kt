@@ -167,7 +167,7 @@ class MemberPage : AppCompatActivity() {
 
     private fun bindMemberInfo(member: MemberRecord) {
         binding.profileInfoCard.usernameRow.bindInfo(
-            getString(R.string.username),
+            getString(R.string.name),
             member.name,
             R.drawable.ic_profile
         )

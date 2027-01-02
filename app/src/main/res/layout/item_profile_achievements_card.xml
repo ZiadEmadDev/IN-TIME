@@ -31,7 +31,7 @@
 
             <TextView
                 android:id="@+id/level"
-                style="@style/TextView.SigningAction.InTime"
+                style="@style/TextView.Signing.TakeAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -39,7 +39,7 @@
                 tools:text="100" />
 
             <TextView
-                style="@style/TextView.Text4.InTime"
+                style="@style/TextView.SigningWith.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -51,7 +51,7 @@
             android:layout_width="1dp"
             android:layout_height="match_parent"
             android:layout_marginVertical="@dimen/dimen_16"
-            android:background="@color/surface_outline" />
+            android:background="@color/window_outline" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -69,7 +69,7 @@
 
             <TextView
                 android:id="@+id/totalPoints"
-                style="@style/TextView.SigningAction.InTime"
+                style="@style/TextView.Signing.TakeAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -77,7 +77,7 @@
                 tools:text="100" />
 
             <TextView
-                style="@style/TextView.Text4.InTime"
+                style="@style/TextView.SigningWith.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -90,7 +90,7 @@
             android:layout_width="1dp"
             android:layout_height="match_parent"
             android:layout_marginVertical="@dimen/dimen_16"
-            android:background="@color/surface_outline" />
+            android:background="@color/window_outline" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -108,7 +108,7 @@
 
             <TextView
                 android:id="@+id/rank"
-                style="@style/TextView.SigningAction.InTime"
+                style="@style/TextView.Signing.TakeAction.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"
@@ -116,7 +116,7 @@
                 tools:text="100" />
 
             <TextView
-                style="@style/TextView.Text4.InTime"
+                style="@style/TextView.SigningWith.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"

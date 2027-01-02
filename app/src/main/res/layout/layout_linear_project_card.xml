@@ -27,7 +27,7 @@
 
             <TextView
                 android:id="@+id/projectName"
-                style="@style/TextView.Text4.InTime"
+                style="@style/TextView.SigningWith.InTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dimen_8"

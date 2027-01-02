@@ -1,14 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!--    Dimens    -->
+
+    <dimen name="dimen_4">4dp</dimen>
+    <dimen name="dimen_8">8dp</dimen>
+    <dimen name="dimen_12">12dp</dimen>
+    <dimen name="dimen_16">16dp</dimen>
+    <dimen name="dimen_20">20dp</dimen>
+    <dimen name="dimen_24">24dp</dimen>
+    <dimen name="dimen_32">32dp</dimen>
+    <dimen name="dimen_48">48dp</dimen>
+    <dimen name="dimen_56">56dp</dimen>
+    <dimen name="dimen_72">72dp</dimen>
+    <dimen name="dimen_80">80dp</dimen>
+    <dimen name="dimen_96">96dp</dimen>
+    <dimen name="dimen_128">128dp</dimen>
+    <dimen name="dimen_160">160dp</dimen>
+    <dimen name="dimen_200">200dp</dimen>
+    <dimen name="dimen_256">256dp</dimen>
+
+    <!--    Texts    -->
+
+    <dimen name="text_12">12sp</dimen>
+    <dimen name="text_16">16sp</dimen>
+    <dimen name="text_24">24sp</dimen>
+    <dimen name="text_32">32sp</dimen>
+    <dimen name="text_48">48sp</dimen>
+
+    <!--    Spacing    -->
+
+    <dimen name="dimen_spacing">4dp</dimen>
+
     <!--    Startup Screen    -->
 
     <dimen name="startup_logo_size">200dp</dimen>
 
-    <!--    Onboarding    -->
+    <!--    Onboarding Page    -->
 
-    <dimen name="onboarding_image_max_size">240dp</dimen>
     <dimen name="onboarding_image_min_size">120dp</dimen>
+    <dimen name="dots_size">8dp</dimen>
 
     <!--    Buttons    -->
 
@@ -16,24 +47,46 @@
     <dimen name="button_stroke_width">1dp</dimen>
     <dimen name="button_text_size">16sp</dimen>
 
+    <!--    Progress Bar    -->
+
+    <dimen name="dimen_progressBar">24dp</dimen>
+
     <!--    Signing Pages    -->
+
+    <!--    Header    -->
 
     <dimen name="signing_header_padding">24dp</dimen>
     <dimen name="signing_header_logo_size">96dp</dimen>
-    <dimen name="signing_surface_corner">24dp</dimen>
 
-    <dimen name="text_input_layout_border_radius_16">16dp</dimen>
+    <!--    Window    -->
+
+    <dimen name="signing_window_corner">24dp</dimen>
+
+    <!--    Card    -->
+
+    <dimen name="card_corner_radius">12dp</dimen>
+
+    <!--    Line    -->
+
+    <dimen name="line_height">1dp</dimen>
+
+    <!--    Text Input Layout    -->
+
+    <dimen name="text_input_layout_border_radius">16dp</dimen>
     <dimen name="text_input_layout_stroke_width">1dp</dimen>
 
+    <!--    OTP    -->
 
-    <dimen name="auth_surface_overlap">172dp</dimen>
-    <dimen name="auth_field_spacing">12dp</dimen>
-    <dimen name="auth_section_spacing">24dp</dimen>
+    <dimen name="otp_stroke_width">1dp</dimen>
+    <dimen name="otp_border_radius">8dp</dimen>
 
+    <!--    -->
+    <!--    -->
+    <!--    -->
 
     <dimen name="page_padding_24">24dp</dimen>
 
-    <dimen name="stroke_width_1">1dp</dimen>
+    <dimen name="signing_stroke_width_1">1dp</dimen>
 
     <dimen name="card_elevation">3dp</dimen>
 
@@ -47,24 +100,6 @@
     <dimen name="view_height_1">1dp</dimen>
     <dimen name="view_height_3">3dp</dimen>
 
-    <dimen name="dimen_4">4dp</dimen>
-    <dimen name="dimen_8">8dp</dimen>
-    <dimen name="dimen_16">16dp</dimen>
-    <dimen name="dimen_24">24dp</dimen>
-    <dimen name="dimen_32">32dp</dimen>
-    <dimen name="dimen_48">48dp</dimen>
-    <dimen name="dimen_72">72dp</dimen>
-    <dimen name="dimen_96">96dp</dimen>
-    <dimen name="dimen_128">128dp</dimen>
-    <dimen name="dimen_160">160dp</dimen>
-    <dimen name="dimen_200">200dp</dimen>
-    <dimen name="dimen_240">240dp</dimen>
-
-    <dimen name="line_space_extra">4sp</dimen>
-
-    <dimen name="text_16">16sp</dimen>
-    <dimen name="text_32">32sp</dimen>
-
     <dimen name="standard_5">5dp</dimen>
     <dimen name="standard_10">10dp</dimen>
     <dimen name="standard_15">15dp</dimen>
@@ -74,13 +109,7 @@
     <dimen name="standard_40">40dp</dimen>
     <dimen name="standard_50">50dp</dimen>
     <dimen name="standard_100">100dp</dimen>
-    <dimen name="dimen_20">20dp</dimen>
-    <dimen name="dimen_56">56dp</dimen>
-    <dimen name="text_12">12sp</dimen>
-    <dimen name="dimen_80">80dp</dimen>
-    <dimen name="dimen_12">12dp</dimen>
-    <dimen name="dimen_256">256dp</dimen>
-    <dimen name="progressBar_24">24dp</dimen>
-    <dimen name="dimen_120">120dp</dimen>
+
+    <dimen name="card_elevation_2">2dp</dimen>
 
 </resources>

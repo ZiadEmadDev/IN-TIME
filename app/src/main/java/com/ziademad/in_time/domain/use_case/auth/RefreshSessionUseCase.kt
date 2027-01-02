@@ -6,8 +6,8 @@ import com.ziademad.in_time.domain.repository.session.SessionRepository
 
 class RefreshSessionUseCase(
     private val authRepository: AuthRepository,
-    private val sessionRepository: SessionRepository
-) {
+    private val sessionRepository: SessionRepository) {
+
     suspend operator fun invoke(): SessionRefreshResult {
         val refreshToken = sessionRepository.getRefreshToken()
         if (refreshToken.isNullOrBlank()) {
@@ -20,6 +20,7 @@ class RefreshSessionUseCase(
                 sessionRepository.clearTokens()
                 result
             }
+
             else -> result
         }
     }
